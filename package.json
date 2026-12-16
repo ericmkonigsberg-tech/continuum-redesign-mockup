@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "build": "tsc -b && vite build && node tools/make-routes.mjs mockup dist && vite build --mode sitepreview --outDir dist/live --emptyOutDir && node tools/make-routes.mjs sitepreview dist/live",
+    "preview": "vite preview",
+    "build:site": "tsc -b && vite build --mode site --outDir dist-site --emptyOutDir && node tools/make-routes.mjs site dist-site"
   },
   "dependencies": {
     "react": "^19.0.0",
