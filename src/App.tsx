@@ -1153,7 +1153,7 @@ function ContinuumIntroOverlay({
       }}
     >
       <style>{`
-        /* Three arrow pieces fly in along the direction each arrow points and meet to form the logo; then the name appears. */
+        /* The three ribbons of the logo fly in from different sides and interlock; then the name appears. */
         @keyframes casIntroPiece {
           0% { opacity: 0; transform: translate(var(--from-x), var(--from-y)) rotate(var(--from-r)) scale(0.9); }
           25% { opacity: 1; }
@@ -1191,9 +1191,9 @@ function ContinuumIntroOverlay({
           position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0;
           animation: casIntroPiece 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
         }
-        .cas-intro-piece-1 { --from-x: 34%; --from-y: -78%; --from-r: -14deg; animation-delay: 0.08s; }
-        .cas-intro-piece-2 { --from-x: 84%; --from-y: 30%; --from-r: 12deg; animation-delay: 0.2s; }
-        .cas-intro-piece-3 { --from-x: -66%; --from-y: 62%; --from-r: -12deg; animation-delay: 0.32s; }
+        .cas-intro-piece-1 { --from-x: -72%; --from-y: 56%; --from-r: -14deg; animation-delay: 0.08s; }
+        .cas-intro-piece-2 { --from-x: 38%; --from-y: -82%; --from-r: 12deg; animation-delay: 0.2s; }
+        .cas-intro-piece-3 { --from-x: 84%; --from-y: 44%; --from-r: -10deg; animation-delay: 0.32s; }
         /* The complete logo fades in over the assembled pieces, which brings in the name */
         .cas-intro-logo { position: relative; opacity: 0; animation: casIntroFull 0.3s ease-out 1.0s forwards; }
         .cas-intro-glint {
