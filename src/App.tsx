@@ -1153,23 +1153,15 @@ function ContinuumIntroOverlay({
       }}
     >
       <style>{`
-        /* The logo draws itself: the ribbon sweeps in clockwise, the name fades in, then a glint passes over. */
-        @property --cas-sweep {
-          syntax: "<angle>";
-          inherits: false;
-          initial-value: 0deg;
+        /* Three arrow pieces fly in along the direction each arrow points and meet to form the logo; then the name appears. */
+        @keyframes casIntroPiece {
+          0% { opacity: 0; transform: translate(var(--from-x), var(--from-y)) rotate(var(--from-r)) scale(0.9); }
+          25% { opacity: 1; }
+          100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
         }
-        @keyframes casIntroSweep {
-          from { --cas-sweep: 0deg; }
-          to { --cas-sweep: 372deg; }
-        }
-        @keyframes casIntroSettle {
-          from { transform: scale(0.94); }
-          to { transform: scale(1); }
-        }
-        @keyframes casIntroName {
-          from { opacity: 1; }
-          to { opacity: 0; }
+        @keyframes casIntroFull {
+          from { opacity: 0; }
+          to { opacity: 1; }
         }
         @keyframes casIntroGlint {
           0% { background-position: 130% 0; opacity: 1; }
@@ -1194,25 +1186,22 @@ function ContinuumIntroOverlay({
         }
         .cas-intro-overlay { animation: casIntroExit 2.15s ease-in-out forwards; }
         .cas-intro-band { animation: casIntroBandExit 2.15s ease-in-out forwards; }
-        .cas-intro-mark { position: relative; animation: casIntroSettle 1.1s ease-out both; }
-        .cas-intro-logo {
-          --cas-sweep: 0deg;
-          -webkit-mask-image: conic-gradient(from 0deg, #000 calc(var(--cas-sweep) - 12deg), transparent var(--cas-sweep));
-          mask-image: conic-gradient(from 0deg, #000 calc(var(--cas-sweep) - 12deg), transparent var(--cas-sweep));
-          animation: casIntroSweep 0.95s cubic-bezier(0.45, 0, 0.3, 1) 0.1s forwards;
+        .cas-intro-mark { position: relative; }
+        .cas-intro-piece {
+          position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0;
+          animation: casIntroPiece 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
         }
-        /* White cover over the name, so the ribbon appears first and the name fades in after it */
-        .cas-intro-name-cover {
-          position: absolute; left: 24%; top: 41%; width: 55%; height: 15%;
-          background: #fff;
-          animation: casIntroName 0.35s ease-out 0.85s forwards;
-        }
+        .cas-intro-piece-1 { --from-x: 34%; --from-y: -78%; --from-r: -14deg; animation-delay: 0.08s; }
+        .cas-intro-piece-2 { --from-x: 84%; --from-y: 30%; --from-r: 12deg; animation-delay: 0.2s; }
+        .cas-intro-piece-3 { --from-x: -66%; --from-y: 62%; --from-r: -12deg; animation-delay: 0.32s; }
+        /* The complete logo fades in over the assembled pieces, which brings in the name */
+        .cas-intro-logo { position: relative; opacity: 0; animation: casIntroFull 0.3s ease-out 1.0s forwards; }
         .cas-intro-glint {
           position: absolute; inset: 0; opacity: 0; pointer-events: none;
           background-image: linear-gradient(105deg, transparent 42%, rgba(255,255,255,0.8) 50%, transparent 58%);
           background-size: 260% 100%; background-repeat: no-repeat;
           mix-blend-mode: screen;
-          animation: casIntroGlint 0.5s ease-in-out 1.1s forwards;
+          animation: casIntroGlint 0.45s ease-in-out 1.2s forwards;
         }
         .cas-intro-rule { transform-origin: center; animation: casIntroRule 0.4s ease-out 0.95s both; }
         .cas-intro-sub { opacity: 0; animation: casIntroWordmark 0.45s ease-out 1.05s forwards; }
@@ -1221,8 +1210,8 @@ function ContinuumIntroOverlay({
             animation: none;
             opacity: 1;
           }
-          .cas-intro-logo { animation: none; -webkit-mask-image: none; mask-image: none; }
-          .cas-intro-name-cover, .cas-intro-glint { display: none; }
+          .cas-intro-logo { animation: none; opacity: 1; }
+          .cas-intro-piece, .cas-intro-glint { display: none; }
         }
       `}</style>
 
@@ -1248,7 +1237,6 @@ function ContinuumIntroOverlay({
             width: isMobile ? 140 : 164,
             height: isMobile ? 140 : 164,
             marginBottom: "14px",
-            overflow: "hidden",
           }}
         >
           <img
@@ -1259,7 +1247,14 @@ function ContinuumIntroOverlay({
             height={isMobile ? 140 : 164}
             style={{ display: "block" }}
           />
-          <div className="cas-intro-name-cover" />
+          {[1, 2, 3].map((n) => (
+            <img
+              key={n}
+              className={`cas-intro-piece cas-intro-piece-${n}`}
+              src={`/continuum-redesign-mockup/logo-piece-${n}.png`}
+              alt=""
+            />
+          ))}
           <div className="cas-intro-glint" />
         </div>
 
