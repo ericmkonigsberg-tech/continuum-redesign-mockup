@@ -2185,7 +2185,7 @@ export default function ContinuumRedesignMockup() {
   const [selectedMemberIdx, setSelectedMemberIdx] = useState<number>(0);
   const [activePillar, setActivePillar] = useState<PillarKey>("data");
   const [insightFilter, setInsightFilter] = useState<InsightCategory>("All");
-  const [selectedInsightId, setSelectedInsightId] = useState<string>(INSIGHTS[0].id);
+  const [selectedInsightId, setSelectedInsightId] = useState<string>(OPEN_LAYOUT ? "" : INSIGHTS[0].id);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
   const [formName, setFormName] = useState("");
@@ -2259,6 +2259,17 @@ export default function ContinuumRedesignMockup() {
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
+  // Version 2 Insights is a grid: when arriving with a document selected, bring its card into view
+  useEffect(() => {
+    if (!OPEN_LAYOUT || page !== "insights" || !selectedInsightId) return;
+    const timer = setTimeout(() => {
+      document.getElementById(`cas-insight-${selectedInsightId}`)?.scrollIntoView({ block: "center" });
+    }, 60);
+    return () => clearTimeout(timer);
+    // only when the page changes, not each time a card is opened
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page]);
+
   // The browser tab shows the current page's title (the mock-up keeps its own fixed title)
   useEffect(() => {
     if (IS_MOCKUP) return;
@@ -2323,6 +2334,100 @@ export default function ContinuumRedesignMockup() {
   // Version 2 centres the page headings on Team and Insights, to match its Advisory Services pages
   const openHead: CSSProperties = OPEN_LAYOUT ? { textAlign: "center", marginLeft: "auto", marginRight: "auto" } : {};
   const openRow: CSSProperties = OPEN_LAYOUT ? { justifyContent: "center" } : {};
+
+  /* ---- Shared styles for the rebuilt Version 2 pages ---- */
+  const v2Band = (background: string): CSSProperties => ({
+    width: "100%",
+    backgroundColor: background,
+    paddingTop: isMobile ? "40px" : "84px",
+    paddingBottom: isMobile ? "40px" : "84px",
+    boxSizing: "border-box",
+  });
+  const v2H1: CSSProperties = {
+    fontFamily: SERIF,
+    fontSize: isMobile ? "30px" : "48px",
+    lineHeight: 1.14,
+    color: BRAND.navy,
+    margin: "0 auto 18px auto",
+    maxWidth: "940px",
+  };
+  const v2H2: CSSProperties = {
+    fontFamily: SERIF,
+    fontSize: isMobile ? "24px" : "36px",
+    lineHeight: 1.2,
+    color: BRAND.navy,
+    textAlign: "center",
+    margin: isMobile ? "0 0 24px 0" : "0 0 44px 0",
+  };
+  const v2H3: CSSProperties = {
+    fontFamily: SERIF,
+    fontSize: isMobile ? "19px" : "22px",
+    lineHeight: 1.3,
+    color: BRAND.navy,
+    margin: "0 0 10px 0",
+  };
+  const v2Lead: CSSProperties = {
+    fontSize: isMobile ? "17px" : "20px",
+    lineHeight: 1.6,
+    color: BRAND.muted,
+  };
+  const v2Body: CSSProperties = { fontSize: isMobile ? "15px" : "16px", lineHeight: 1.65, color: BRAND.muted };
+  const v2Card: CSSProperties = {
+    backgroundColor: BRAND.white,
+    border: `1px solid ${BRAND.border}`,
+    borderRadius: "14px",
+    padding: isMobile ? "22px" : "30px",
+    textAlign: "left",
+  };
+  const v2Number: CSSProperties = {
+    width: "38px",
+    height: "38px",
+    borderRadius: "50%",
+    backgroundColor: BRAND.blue,
+    color: BRAND.white,
+    fontSize: "15px",
+    fontWeight: 700,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: "16px",
+  };
+  const v2Tag: CSSProperties = {
+    fontSize: "12px",
+    fontWeight: 700,
+    letterSpacing: "0.08em",
+    textTransform: "uppercase",
+    color: BRAND.blue,
+    marginBottom: "10px",
+  };
+  const v2Button = (primary: boolean): CSSProperties => ({
+    display: "inline-block",
+    padding: isMobile ? "13px 24px" : "15px 30px",
+    borderRadius: "999px",
+    border: `1px solid ${primary ? BRAND.navy : BRAND.borderStrong}`,
+    backgroundColor: primary ? BRAND.navy : BRAND.white,
+    color: primary ? BRAND.white : BRAND.navy,
+    fontFamily: SANS,
+    fontSize: isMobile ? "15px" : "16px",
+    fontWeight: 600,
+    cursor: "pointer",
+  });
+  const v2TextButton: CSSProperties = {
+    background: "none",
+    border: "none",
+    padding: 0,
+    color: BRAND.blue,
+    fontFamily: SANS,
+    fontSize: "15px",
+    fontWeight: 600,
+    cursor: "pointer",
+    textAlign: "left",
+  };
+  const v2Grid = (columns: number): CSSProperties => ({
+    display: "grid",
+    gridTemplateColumns: isMobile ? "1fr" : `repeat(${columns}, 1fr)`,
+    gap: isMobile ? "16px" : "24px",
+  });
 
   const bandPad: CSSProperties = {
     width: "100%",
@@ -2668,8 +2773,271 @@ export default function ContinuumRedesignMockup() {
           </div>
         )}
 
+        {/* ==================== HOME PAGE, VERSION 2 (open layout) ==================== */}
+        {page === "home" && OPEN_LAYOUT && (
+          <main>
+            {/* Hero */}
+            <section style={{ ...v2Band(BRAND.white), paddingBottom: isMobile ? "28px" : "48px", textAlign: "center" }}>
+              <div style={innerStyle}>
+                <div style={{ ...eyebrowStyle, justifyContent: "center", marginBottom: "18px" }}>
+                  Private Markets Operating Model Transformation
+                </div>
+                <h1
+                  style={{
+                    fontFamily: SERIF,
+                    fontSize: isMobile ? "34px" : "60px",
+                    lineHeight: 1.1,
+                    color: BRAND.navy,
+                    margin: "0 auto 22px auto",
+                    maxWidth: "980px",
+                  }}
+                >
+                  Transforming the infrastructure behind private markets.
+                </h1>
+                <p style={{ ...v2Lead, maxWidth: "820px", margin: "0 auto 30px auto" }}>
+                  Continuum Alternative Services helps private equity and private credit managers build
+                  scalable, controlled and institutional operating platforms across fund accounting,
+                  operations, treasury, technology, data and third-party service providers.
+                </p>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", justifyContent: "center" }}>
+                  <button onClick={() => navigate("contact")} style={v2Button(true)}>
+                    Schedule a Consultation
+                  </button>
+                  <button onClick={() => navigate("services")} style={v2Button(false)}>
+                    Explore Advisory Services →
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            {/* The operating platform diagram */}
+            <section style={{ paddingBottom: isMobile ? "36px" : "72px" }}>
+              <div style={{ ...innerStyle, maxWidth: "760px" }}>
+                <FourPillarsVisual activePillar={activePillar} onSelectPillar={setActivePillar} />
+              </div>
+            </section>
+
+            {/* Positioning statement */}
+            <section style={{ ...v2Band(BRAND.navy), color: BRAND.white, textAlign: "center" }}>
+              <div style={innerStyle}>
+                <p
+                  style={{
+                    fontFamily: SERIF,
+                    fontSize: isMobile ? "20px" : "30px",
+                    lineHeight: 1.4,
+                    margin: "0 auto",
+                    maxWidth: "1000px",
+                  }}
+                >
+                  Continuum looks across the operating platform, not individual functions in isolation,
+                  to identify dependencies, eliminate friction and build infrastructure capable of
+                  supporting growth, complexity and institutional requirements.
+                </p>
+              </div>
+            </section>
+
+            {/* Six core capabilities */}
+            <section style={v2Band(BRAND.grayBg)}>
+              <div style={innerStyle}>
+                <div style={{ ...eyebrowStyle, justifyContent: "center" }}>Advisory Services</div>
+                <h2 style={v2H2}>Six Core Capabilities</h2>
+                <div style={v2Grid(3)}>
+                  {HOME_CAPABILITIES.map((cap, idx) => (
+                    <div
+                      key={cap.id}
+                      onClick={() => navigate("services", cap.id)}
+                      {...pressable(() => navigate("services", cap.id))}
+                      style={{ ...v2Card, cursor: "pointer" }}
+                    >
+                      <div style={v2Number}>{idx + 1}</div>
+                      <h3 style={v2H3}>{cap.title}</h3>
+                      <p style={{ ...v2Body, margin: "0 0 16px 0" }}>{cap.summary}</p>
+                      <div style={{ fontSize: "15px", fontWeight: 600, color: BRAND.blue }}>View service →</div>
+                    </div>
+                  ))}
+                </div>
+                <div style={{ textAlign: "center", marginTop: isMobile ? "24px" : "40px" }}>
+                  <button onClick={() => navigate("services")} style={v2Button(false)}>
+                    View all advisory services →
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            {/* The operating platform, stage by stage */}
+            <section style={{ ...v2Band(BRAND.white), textAlign: "center" }}>
+              <div style={innerStyle}>
+                <h2 style={v2H2}>Built Around the Private Markets Operating Platform</h2>
+                <div
+                  style={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    gap: isMobile ? "8px" : "10px",
+                  }}
+                >
+                  {PLATFORM_STAGES.map((stage, idx) => (
+                    <div key={stage.label} style={{ display: "flex", alignItems: "center", gap: isMobile ? "8px" : "10px" }}>
+                      <span
+                        style={{
+                          padding: isMobile ? "10px 16px" : "14px 24px",
+                          borderRadius: "999px",
+                          backgroundColor: BRAND.blueSoft,
+                          color: BRAND.navy,
+                          fontSize: isMobile ? "14px" : "17px",
+                          fontWeight: 600,
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {stage.label}
+                      </span>
+                      {idx < PLATFORM_STAGES.length - 1 && (
+                        <span aria-hidden="true" style={{ color: BRAND.blue, fontSize: "20px" }}>
+                          ›
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* Recent work */}
+            <section style={v2Band(BRAND.grayBg)}>
+              <div style={innerStyle}>
+                <div style={{ ...eyebrowStyle, justifyContent: "center" }}>Selected Engagements</div>
+                <h2 style={v2H2}>Recent Work for Institutional Managers</h2>
+                <div style={v2Grid(3)}>
+                  {CASE_VIGNETTES.map((item) => (
+                    <div key={item.title} style={{ ...v2Card, display: "flex", flexDirection: "column" }}>
+                      <div style={v2Tag}>{item.tag}</div>
+                      <h3 style={v2H3}>{item.title}</h3>
+                      <p style={{ ...v2Body, margin: "0 0 18px 0", flexGrow: 1 }}>{item.detail}</p>
+                      <button
+                        onClick={() => {
+                          setSelectedInsightId(item.insightId);
+                          setInsightFilter("All");
+                          navigate("insights");
+                        }}
+                        style={v2TextButton}
+                      >
+                        Read the use case →
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* The team */}
+            <section style={{ ...v2Band(BRAND.white), textAlign: "center" }}>
+              <div style={innerStyle}>
+                <div style={{ ...eyebrowStyle, justifyContent: "center" }}>Senior Leadership</div>
+                <h2 style={v2H2}>The Continuum Team</h2>
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(6, 1fr)",
+                    gap: isMobile ? "20px 12px" : "24px",
+                  }}
+                >
+                  {TEAM_MEMBERS.map((member, idx) => (
+                    <div
+                      key={member.name}
+                      onClick={() => {
+                        setSelectedMemberIdx(idx);
+                        navigate("team");
+                      }}
+                      {...pressable(() => {
+                        setSelectedMemberIdx(idx);
+                        navigate("team");
+                      })}
+                      style={{ cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center" }}
+                    >
+                      <PrincipalAvatar member={member} size={isMobile ? 120 : 148} />
+                      <div style={{ fontFamily: SERIF, fontSize: "18px", fontWeight: 700, color: BRAND.navy, marginTop: "14px" }}>
+                        {member.name}
+                      </div>
+                      <div style={{ fontSize: "14px", color: BRAND.blue, fontWeight: 600, marginTop: "2px" }}>
+                        {member.role}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div style={{ marginTop: isMobile ? "24px" : "40px" }}>
+                  <button onClick={() => navigate("team")} style={v2Button(false)}>
+                    Meet the team →
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            {/* White papers */}
+            <section style={v2Band(BRAND.grayBg)}>
+              <div style={innerStyle}>
+                <div style={{ ...eyebrowStyle, justifyContent: "center" }}>Insights &amp; Perspectives</div>
+                <h2 style={v2H2}>White Papers</h2>
+                <div style={v2Grid(3)}>
+                  {INSIGHTS.filter((a) => a.category === "White Papers")
+                    .slice(0, 3)
+                    .map((article) => (
+                      <div
+                        key={article.id}
+                        onClick={() => {
+                          setSelectedInsightId(article.id);
+                          setInsightFilter("White Papers");
+                          navigate("insights");
+                        }}
+                        {...pressable(() => {
+                          setSelectedInsightId(article.id);
+                          setInsightFilter("White Papers");
+                          navigate("insights");
+                        })}
+                        style={{ ...v2Card, cursor: "pointer" }}
+                      >
+                        <div style={v2Tag}>{article.date}</div>
+                        <h3 style={v2H3}>{article.title}</h3>
+                        <div style={{ fontSize: "15px", fontWeight: 600, color: BRAND.blue }}>Read summary →</div>
+                      </div>
+                    ))}
+                </div>
+                <div style={{ textAlign: "center", marginTop: isMobile ? "24px" : "40px" }}>
+                  <button
+                    onClick={() => {
+                      setInsightFilter("All");
+                      navigate("insights");
+                    }}
+                    style={v2Button(false)}
+                  >
+                    Explore all Insights →
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            {/* Closing prompt */}
+            <section style={{ ...v2Band(BRAND.navy), color: BRAND.white, textAlign: "center" }}>
+              <div style={innerStyle}>
+                <h2 style={{ ...v2H2, color: BRAND.white, marginBottom: "12px" }}>
+                  Building an Institutional Operating Platform?
+                </h2>
+                <p style={{ fontSize: isMobile ? "16px" : "19px", color: "#CBD5E1", margin: "0 0 28px 0" }}>
+                  Talk to Continuum about your fund operations, treasury or technology.
+                </p>
+                <button
+                  onClick={() => navigate("contact")}
+                  style={{ ...v2Button(true), backgroundColor: BRAND.white, color: BRAND.navy, borderColor: BRAND.white }}
+                >
+                  Start a Conversation →
+                </button>
+              </div>
+            </section>
+          </main>
+        )}
+
         {/* ==================== HOME PAGE ==================== */}
-        {page === "home" && (
+        {page === "home" && !OPEN_LAYOUT && (
           <main style={{ width: "100%" }}>
             <section
               style={{
@@ -4366,8 +4734,103 @@ export default function ContinuumRedesignMockup() {
           </main>
         )}
 
+        {/* ==================== PARTNERSHIPS PAGE, VERSION 2 (open layout) ==================== */}
+        {page === "partnerships" && OPEN_LAYOUT && (
+          <main>
+            <section style={{ ...v2Band(BRAND.white), textAlign: "center" }}>
+              <div style={innerStyle}>
+                <div style={{ ...eyebrowStyle, justifyContent: "center" }}>Strategic Partnerships</div>
+                <h1 style={v2H1}>Strategic Partners. Expanded Capabilities. Greater Value.</h1>
+                <p style={{ ...v2Lead, maxWidth: "860px", margin: "0 auto 26px auto" }}>
+                  Our strategic partners provide specialized expertise across critical areas of the private
+                  markets operating platform. By combining deep practitioner experience with a trusted
+                  network of partners, we deliver a clear, independent view of operational models,
+                  technology, data, treasury, and financial infrastructure.
+                </p>
+                <p
+                  style={{
+                    fontFamily: SERIF,
+                    fontSize: isMobile ? "19px" : "24px",
+                    color: BRAND.blue,
+                    margin: 0,
+                  }}
+                >
+                  One network. More solutions. Better outcomes.
+                </p>
+              </div>
+            </section>
+
+            <section style={v2Band(BRAND.grayBg)}>
+              <div style={innerStyle}>
+                {/* The seven categories are listed below, so the diagram is left out on small screens. */}
+                {!isMobile && (
+                  <div style={{ maxWidth: "820px", margin: "0 auto 48px auto" }}>
+                    <PartnerEcosystemVisual />
+                  </div>
+                )}
+                <div style={v2Grid(4)}>
+                  {PARTNER_BENEFITS.map(([title, text]) => (
+                    <div key={title} style={{ ...v2Card, textAlign: "center" }}>
+                      <h3 style={v2H3}>{title}</h3>
+                      <p style={{ ...v2Body, margin: 0 }}>{text}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            <section style={v2Band(BRAND.white)}>
+              <div style={innerStyle}>
+                <h2 style={v2H2}>Partner Categories</h2>
+                <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: isMobile ? "12px" : "20px" }}>
+                  {PARTNER_CATEGORIES.map((cat, idx) => (
+                    <div
+                      key={cat.title}
+                      style={{
+                        ...v2Card,
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "16px",
+                        boxSizing: "border-box",
+                        width: isMobile ? "100%" : "calc((100% - 40px) / 3)",
+                      }}
+                    >
+                      <div style={{ ...v2Number, marginBottom: 0, flexShrink: 0 }}>{idx + 1}</div>
+                      <div style={{ fontSize: isMobile ? "16px" : "18px", fontWeight: 600, color: BRAND.navy, lineHeight: 1.35 }}>
+                        {cat.title}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            <section style={{ ...v2Band(BRAND.navy), color: BRAND.white }}>
+              <div style={innerStyle}>
+                <h2 style={{ ...v2H2, color: BRAND.white }}>Delivering Value Through Partnership</h2>
+                <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: isMobile ? "22px" : "36px 48px" }}>
+                  {PARTNER_VALUES.map(([title, text]) => (
+                    <div
+                      key={title}
+                      style={{
+                        boxSizing: "border-box",
+                        width: isMobile ? "100%" : "calc((100% - 96px) / 3)",
+                        borderTop: `2px solid ${BRAND.blueLight}`,
+                        paddingTop: "16px",
+                      }}
+                    >
+                      <h3 style={{ ...v2H3, color: BRAND.white }}>{title}</h3>
+                      <p style={{ fontSize: "16px", lineHeight: 1.6, color: "#CBD5E1", margin: 0 }}>{text}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </main>
+        )}
+
         {/* ==================== PARTNERSHIPS PAGE ==================== */}
-        {page === "partnerships" && (
+        {page === "partnerships" && !OPEN_LAYOUT && (
           <main style={bandPad}>
             <div style={innerStyle}>
               <div
@@ -4502,8 +4965,105 @@ export default function ContinuumRedesignMockup() {
           </main>
         )}
 
+        {/* ==================== TEAM PAGE, VERSION 2 (open layout) ==================== */}
+        {page === "team" && OPEN_LAYOUT && (
+          <main>
+            <section style={{ ...v2Band(BRAND.white), textAlign: "center" }}>
+              <div style={innerStyle}>
+                <div style={{ ...eyebrowStyle, justifyContent: "center" }}>Leadership Team</div>
+                <h1 style={v2H1}>Senior Private Markets Practitioners</h1>
+                <p style={{ ...v2Lead, margin: isMobile ? "0 0 28px 0" : "0 0 48px 0" }}>
+                  Select a team member to read their full biography.
+                </p>
+                <div style={v2Grid(3)}>
+                  {TEAM_MEMBERS.map((member, idx) => {
+                    const selected = idx === selectedMemberIdx;
+                    return (
+                      <button
+                        key={member.name}
+                        aria-pressed={selected}
+                        onClick={() => {
+                          setSelectedMemberIdx(idx);
+                          document.getElementById("cas-bio")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                        }}
+                        style={{
+                          ...v2Card,
+                          cursor: "pointer",
+                          display: "flex",
+                          flexDirection: "column",
+                          alignItems: "center",
+                          fontFamily: SANS,
+                          borderColor: selected ? BRAND.blue : BRAND.border,
+                          boxShadow: selected ? `0 0 0 2px ${BRAND.blue}` : "none",
+                        }}
+                      >
+                        <PrincipalAvatar member={member} size={isMobile ? 150 : 190} />
+                        <div style={{ fontFamily: SERIF, fontSize: "22px", fontWeight: 700, color: BRAND.navy, marginTop: "18px" }}>
+                          {member.name}
+                        </div>
+                        <div style={{ fontSize: "15px", color: BRAND.blue, fontWeight: 600, marginTop: "4px" }}>
+                          {member.role}
+                        </div>
+                        <div style={{ fontSize: "14.5px", color: BRAND.muted, lineHeight: 1.5, marginTop: "8px", textAlign: "center" }}>
+                          {member.focus}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
+
+            <section id="cas-bio" style={{ ...v2Band(BRAND.grayBg), scrollMarginTop: "12px" }}>
+              <div
+                style={{
+                  ...innerStyle,
+                  maxWidth: "1120px",
+                  display: "flex",
+                  flexDirection: isMobile ? "column" : "row",
+                  gap: isMobile ? "20px" : "48px",
+                  alignItems: "flex-start",
+                }}
+              >
+                <PrincipalAvatar member={TEAM_MEMBERS[selectedMemberIdx]} size={isMobile ? 160 : 280} />
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontSize: "15px", fontWeight: 600, color: BRAND.blue, marginBottom: "8px" }}>
+                    {TEAM_MEMBERS[selectedMemberIdx].role} · {TEAM_MEMBERS[selectedMemberIdx].focus}
+                  </div>
+                  <h2
+                    style={{
+                      fontFamily: SERIF,
+                      fontSize: isMobile ? "26px" : "36px",
+                      color: BRAND.navy,
+                      margin: "0 0 18px 0",
+                    }}
+                  >
+                    {TEAM_MEMBERS[selectedMemberIdx].name}
+                    {TEAM_MEMBERS[selectedMemberIdx].credentials
+                      ? `, ${TEAM_MEMBERS[selectedMemberIdx].credentials}`
+                      : ""}
+                  </h2>
+                  {TEAM_MEMBERS[selectedMemberIdx].bio.map((para) => (
+                    <p
+                      key={para}
+                      style={{
+                        fontSize: isMobile ? "16px" : "17px",
+                        lineHeight: 1.7,
+                        color: BRAND.ink,
+                        margin: "0 0 16px 0",
+                      }}
+                    >
+                      {para}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </main>
+        )}
+
         {/* ==================== TEAM PAGE ==================== */}
-        {page === "team" && (
+        {page === "team" && !OPEN_LAYOUT && (
           <main style={bandPad}>
             <div style={innerStyle}>
               <div style={{ ...eyebrowStyle, ...openRow }}>Leadership Team</div>
@@ -4619,8 +5179,130 @@ export default function ContinuumRedesignMockup() {
           </main>
         )}
 
+        {/* ==================== INSIGHTS PAGE, VERSION 2 (open layout) ==================== */}
+        {page === "insights" && OPEN_LAYOUT && (
+          <main>
+            <section style={{ ...v2Band(BRAND.white), paddingBottom: isMobile ? "20px" : "32px", textAlign: "center" }}>
+              <div style={innerStyle}>
+                <div style={{ ...eyebrowStyle, justifyContent: "center" }}>Insights &amp; Research</div>
+                <h1 style={v2H1}>Institutional Perspectives on Private Markets Operations</h1>
+                <p style={{ ...v2Lead, margin: "0 0 28px 0" }}>
+                  White papers and use cases from the Continuum Insights library.
+                </p>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", justifyContent: "center" }}>
+                  {insightCategories.map((cat) => {
+                    const active = insightFilter === cat;
+                    return (
+                      <button
+                        key={cat}
+                        aria-pressed={active}
+                        onClick={() => setInsightFilter(cat)}
+                        style={{
+                          padding: "9px 20px",
+                          borderRadius: "999px",
+                          border: `1px solid ${active ? BRAND.navy : BRAND.borderStrong}`,
+                          backgroundColor: active ? BRAND.navy : BRAND.white,
+                          color: active ? BRAND.white : BRAND.navy,
+                          fontSize: "15px",
+                          fontWeight: 600,
+                          cursor: "pointer",
+                        }}
+                      >
+                        {cat}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
+
+            <section style={{ ...v2Band(BRAND.grayBg), paddingTop: isMobile ? "28px" : "48px" }}>
+              <div style={innerStyle}>
+                <div style={{ ...v2Grid(3), alignItems: "start" }}>
+                  {filteredInsights.map((article) => {
+                    const open = article.id === selectedInsightId;
+                    return (
+                      <article
+                        key={article.id}
+                        id={`cas-insight-${article.id}`}
+                        style={{
+                          ...v2Card,
+                          borderColor: open ? BRAND.blue : BRAND.border,
+                          boxShadow: open ? `0 0 0 2px ${BRAND.blue}` : "none",
+                          scrollMarginTop: "24px",
+                        }}
+                      >
+                        <div style={v2Tag}>
+                          {article.category === "Use Cases" ? "Use Case" : "White Paper"} · {article.date}
+                        </div>
+                        <h2 style={v2H3}>{article.title}</h2>
+                        <p style={{ ...v2Body, margin: "0 0 16px 0" }}>{article.summary}</p>
+                        {open && (
+                          <div
+                            style={{
+                              borderLeft: `3px solid ${BRAND.navy}`,
+                              paddingLeft: "16px",
+                              marginBottom: "18px",
+                            }}
+                          >
+                            <div
+                              style={{
+                                fontSize: "12px",
+                                fontWeight: 700,
+                                letterSpacing: "0.08em",
+                                textTransform: "uppercase",
+                                color: BRAND.navy,
+                                marginBottom: "8px",
+                              }}
+                            >
+                              Key Points
+                            </div>
+                            <ul style={{ ...v2Body, margin: 0, paddingLeft: "18px" }}>
+                              {article.points.map((t) => (
+                                <li key={t} style={{ marginBottom: "8px" }}>
+                                  {t}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: "10px 18px", alignItems: "center" }}>
+                          <a
+                            href={article.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{ ...v2Button(true), padding: "10px 20px", fontSize: "14.5px", textDecoration: "none" }}
+                          >
+                            Open the PDF ↗
+                          </a>
+                          <button
+                            aria-expanded={open}
+                            onClick={() => setSelectedInsightId(open ? "" : article.id)}
+                            style={v2TextButton}
+                          >
+                            {open ? "Hide key points" : "Key points"}
+                          </button>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
+
+            <section style={{ ...v2Band(BRAND.white), textAlign: "center" }}>
+              <div style={innerStyle}>
+                <h2 style={{ ...v2H2, marginBottom: "20px" }}>Discuss a topic with our team</h2>
+                <button onClick={() => navigate("contact")} style={v2Button(true)}>
+                  Start a Conversation →
+                </button>
+              </div>
+            </section>
+          </main>
+        )}
+
         {/* ==================== INSIGHTS PAGE ==================== */}
-        {page === "insights" && (
+        {page === "insights" && !OPEN_LAYOUT && (
           <main style={bandPad}>
             <div style={innerStyle}>
               <div style={{ ...eyebrowStyle, ...openRow }}>Insights &amp; Research</div>
