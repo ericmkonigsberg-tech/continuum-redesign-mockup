@@ -1899,6 +1899,19 @@ export default function ContinuumRedesignMockup() {
 
   const isMobile = narrowScreen || viewport === "mobile";
 
+  // Tablets in portrait keep the desktop page layout but use the compact menu, because the full menu does not fit.
+  const [mediumScreen, setMediumScreen] = useState<boolean>(
+    () => typeof window !== "undefined" && window.matchMedia("(max-width: 1000px)").matches,
+  );
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 1000px)");
+    const update = () => setMediumScreen(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  const compactNav = isMobile || mediumScreen;
+
   const navigate = (next: PageId, serviceId?: string) => {
     setPage(next);
     if (serviceId) setSelectedServiceId(serviceId);
@@ -2169,7 +2182,7 @@ export default function ContinuumRedesignMockup() {
               </div>
             </button>
 
-            {!isMobile ? (
+            {!compactNav ? (
               <nav aria-label="Primary" style={{ display: "flex", alignItems: "center", gap: "18px" }}>
                 {navItems.map((item) => {
                   const active = page === item.id;
@@ -2233,7 +2246,7 @@ export default function ContinuumRedesignMockup() {
         </header>
 
         {/* Mobile Drawer */}
-        {isMobile && mobileMenuOpen && (
+        {compactNav && mobileMenuOpen && (
           <div
             style={{
               backgroundColor: BRAND.grayBg,
