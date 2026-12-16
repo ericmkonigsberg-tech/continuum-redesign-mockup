@@ -2339,8 +2339,8 @@ export default function ContinuumRedesignMockup() {
   const v2Band = (background: string): CSSProperties => ({
     width: "100%",
     backgroundColor: background,
-    paddingTop: isMobile ? "40px" : "84px",
-    paddingBottom: isMobile ? "40px" : "84px",
+    paddingTop: isMobile ? "36px" : "64px",
+    paddingBottom: isMobile ? "36px" : "64px",
     boxSizing: "border-box",
   });
   const v2H1: CSSProperties = {
@@ -2357,7 +2357,7 @@ export default function ContinuumRedesignMockup() {
     lineHeight: 1.2,
     color: BRAND.navy,
     textAlign: "center",
-    margin: isMobile ? "0 0 24px 0" : "0 0 44px 0",
+    margin: isMobile ? "0 0 22px 0" : "0 0 34px 0",
   };
   const v2H3: CSSProperties = {
     fontFamily: SERIF,
@@ -2860,45 +2860,6 @@ export default function ContinuumRedesignMockup() {
                   <button onClick={() => navigate("services")} style={v2Button(false)}>
                     View all advisory services →
                   </button>
-                </div>
-              </div>
-            </section>
-
-            {/* The operating platform, stage by stage */}
-            <section style={{ ...v2Band(BRAND.white), textAlign: "center" }}>
-              <div style={innerStyle}>
-                <h2 style={v2H2}>Built Around the Private Markets Operating Platform</h2>
-                <div
-                  style={{
-                    display: "flex",
-                    flexWrap: "wrap",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    gap: isMobile ? "8px" : "10px",
-                  }}
-                >
-                  {PLATFORM_STAGES.map((stage, idx) => (
-                    <div key={stage.label} style={{ display: "flex", alignItems: "center", gap: isMobile ? "8px" : "10px" }}>
-                      <span
-                        style={{
-                          padding: isMobile ? "10px 16px" : "14px 24px",
-                          borderRadius: "999px",
-                          backgroundColor: BRAND.blueSoft,
-                          color: BRAND.navy,
-                          fontSize: isMobile ? "14px" : "17px",
-                          fontWeight: 600,
-                          whiteSpace: "nowrap",
-                        }}
-                      >
-                        {stage.label}
-                      </span>
-                      {idx < PLATFORM_STAGES.length - 1 && (
-                        <span aria-hidden="true" style={{ color: BRAND.blue, fontSize: "20px" }}>
-                          ›
-                        </span>
-                      )}
-                    </div>
-                  ))}
                 </div>
               </div>
             </section>
@@ -4968,14 +4929,34 @@ export default function ContinuumRedesignMockup() {
         {/* ==================== TEAM PAGE, VERSION 2 (open layout) ==================== */}
         {page === "team" && OPEN_LAYOUT && (
           <main>
-            <section style={{ ...v2Band(BRAND.white), textAlign: "center" }}>
+            <section style={{ ...v2Band(BRAND.white), paddingBottom: isMobile ? "24px" : "40px", textAlign: "center" }}>
               <div style={innerStyle}>
                 <div style={{ ...eyebrowStyle, justifyContent: "center" }}>Leadership Team</div>
                 <h1 style={v2H1}>Senior Private Markets Practitioners</h1>
-                <p style={{ ...v2Lead, margin: isMobile ? "0 0 28px 0" : "0 0 48px 0" }}>
-                  Select a team member to read their full biography.
-                </p>
-                <div style={v2Grid(3)}>
+                <p style={{ ...v2Lead, margin: 0 }}>Select a team member to read their full biography.</p>
+              </div>
+            </section>
+
+            <section style={{ ...v2Band(BRAND.grayBg), paddingTop: isMobile ? "28px" : "56px" }}>
+              <div
+                style={{
+                  ...innerStyle,
+                  display: "flex",
+                  flexDirection: isMobile ? "column" : "row",
+                  gap: isMobile ? "20px" : "32px",
+                  alignItems: "flex-start",
+                }}
+              >
+                {/* Who: always visible beside the biography */}
+                <div
+                  style={{
+                    width: isMobile ? "100%" : "360px",
+                    flexShrink: 0,
+                    display: "grid",
+                    gridTemplateColumns: isMobile ? "1fr 1fr" : "1fr",
+                    gap: isMobile ? "10px" : "12px",
+                  }}
+                >
                   {TEAM_MEMBERS.map((member, idx) => {
                     const selected = idx === selectedMemberIdx;
                     return (
@@ -4984,65 +4965,96 @@ export default function ContinuumRedesignMockup() {
                         aria-pressed={selected}
                         onClick={() => {
                           setSelectedMemberIdx(idx);
-                          document.getElementById("cas-bio")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                          if (isMobile) {
+                            document.getElementById("cas-bio")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                          }
                         }}
                         style={{
-                          ...v2Card,
-                          cursor: "pointer",
                           display: "flex",
-                          flexDirection: "column",
+                          flexDirection: isMobile ? "column" : "row",
                           alignItems: "center",
+                          gap: isMobile ? "8px" : "16px",
+                          padding: isMobile ? "14px 8px" : "14px 18px",
+                          borderRadius: "14px",
+                          border: `1px solid ${selected ? BRAND.navy : BRAND.border}`,
+                          backgroundColor: selected ? BRAND.navy : BRAND.white,
                           fontFamily: SANS,
-                          borderColor: selected ? BRAND.blue : BRAND.border,
-                          boxShadow: selected ? `0 0 0 2px ${BRAND.blue}` : "none",
+                          cursor: "pointer",
+                          textAlign: isMobile ? "center" : "left",
                         }}
                       >
-                        <PrincipalAvatar member={member} size={isMobile ? 150 : 190} />
-                        <div style={{ fontFamily: SERIF, fontSize: "22px", fontWeight: 700, color: BRAND.navy, marginTop: "18px" }}>
-                          {member.name}
-                        </div>
-                        <div style={{ fontSize: "15px", color: BRAND.blue, fontWeight: 600, marginTop: "4px" }}>
-                          {member.role}
-                        </div>
-                        <div style={{ fontSize: "14.5px", color: BRAND.muted, lineHeight: 1.5, marginTop: "8px", textAlign: "center" }}>
-                          {member.focus}
+                        <PrincipalAvatar member={member} size={isMobile ? 72 : 64} />
+                        <div style={{ minWidth: 0 }}>
+                          <div
+                            style={{
+                              fontFamily: SERIF,
+                              fontSize: isMobile ? "16px" : "19px",
+                              fontWeight: 700,
+                              color: selected ? BRAND.white : BRAND.navy,
+                            }}
+                          >
+                            {member.name}
+                          </div>
+                          <div
+                            style={{
+                              fontSize: isMobile ? "13px" : "14px",
+                              fontWeight: 600,
+                              color: selected ? "#CBD5E1" : BRAND.blue,
+                              marginTop: "2px",
+                            }}
+                          >
+                            {member.role}
+                          </div>
                         </div>
                       </button>
                     );
                   })}
                 </div>
-              </div>
-            </section>
 
-            <section id="cas-bio" style={{ ...v2Band(BRAND.grayBg), scrollMarginTop: "12px" }}>
-              <div
-                style={{
-                  ...innerStyle,
-                  maxWidth: "1120px",
-                  display: "flex",
-                  flexDirection: isMobile ? "column" : "row",
-                  gap: isMobile ? "20px" : "48px",
-                  alignItems: "flex-start",
-                }}
-              >
-                <PrincipalAvatar member={TEAM_MEMBERS[selectedMemberIdx]} size={isMobile ? 160 : 280} />
-                <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: "15px", fontWeight: 600, color: BRAND.blue, marginBottom: "8px" }}>
-                    {TEAM_MEMBERS[selectedMemberIdx].role} · {TEAM_MEMBERS[selectedMemberIdx].focus}
-                  </div>
-                  <h2
+                {/* The selected biography */}
+                <div
+                  id="cas-bio"
+                  style={{
+                    ...v2Card,
+                    flexGrow: 1,
+                    minWidth: 0,
+                    padding: isMobile ? "22px" : "40px",
+                    scrollMarginTop: "12px",
+                  }}
+                >
+                  <div
                     style={{
-                      fontFamily: SERIF,
-                      fontSize: isMobile ? "26px" : "36px",
-                      color: BRAND.navy,
-                      margin: "0 0 18px 0",
+                      display: "flex",
+                      flexDirection: isMobile ? "column" : "row",
+                      gap: isMobile ? "16px" : "28px",
+                      alignItems: isMobile ? "flex-start" : "center",
+                      marginBottom: isMobile ? "18px" : "28px",
                     }}
                   >
-                    {TEAM_MEMBERS[selectedMemberIdx].name}
-                    {TEAM_MEMBERS[selectedMemberIdx].credentials
-                      ? `, ${TEAM_MEMBERS[selectedMemberIdx].credentials}`
-                      : ""}
-                  </h2>
+                    <PrincipalAvatar member={TEAM_MEMBERS[selectedMemberIdx]} size={isMobile ? 150 : 200} />
+                    <div style={{ minWidth: 0 }}>
+                      <h2
+                        style={{
+                          fontFamily: SERIF,
+                          fontSize: isMobile ? "26px" : "36px",
+                          lineHeight: 1.15,
+                          color: BRAND.navy,
+                          margin: "0 0 8px 0",
+                        }}
+                      >
+                        {TEAM_MEMBERS[selectedMemberIdx].name}
+                        {TEAM_MEMBERS[selectedMemberIdx].credentials
+                          ? `, ${TEAM_MEMBERS[selectedMemberIdx].credentials}`
+                          : ""}
+                      </h2>
+                      <div style={{ fontSize: "16px", fontWeight: 600, color: BRAND.blue }}>
+                        {TEAM_MEMBERS[selectedMemberIdx].role}
+                      </div>
+                      <div style={{ fontSize: "15px", color: BRAND.muted, marginTop: "4px", lineHeight: 1.5 }}>
+                        {TEAM_MEMBERS[selectedMemberIdx].focus}
+                      </div>
+                    </div>
+                  </div>
                   {TEAM_MEMBERS[selectedMemberIdx].bio.map((para) => (
                     <p
                       key={para}
