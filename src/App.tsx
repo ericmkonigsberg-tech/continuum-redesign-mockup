@@ -1,9 +1,21 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type KeyboardEvent } from "react";
 
 type PageId = "home" | "services" | "partnerships" | "team" | "insights" | "contact";
 type ViewportMode = "desktop" | "mobile";
 type PillarKey = "data" | "processes" | "technology" | "people";
 type InsightCategory = "All" | "White Papers" | "Use Cases";
+
+/** Makes a clickable card reachable and operable from the keyboard. */
+const pressable = (action: () => void) => ({
+  role: "button" as const,
+  tabIndex: 0,
+  onKeyDown: (e: KeyboardEvent) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      action();
+    }
+  },
+});
 
 const BRAND = {
   navy: "#0F1F3D",
@@ -22,7 +34,7 @@ const BRAND = {
   border: "#E2E8F0",
   borderStrong: "#CBD5E1",
   ink: "#1E293B",
-  muted: "#64748B",
+  muted: "#56647A",
   successBg: "#ECFDF5",
   successBorder: "#A7F3D0",
   successInk: "#065F46",
@@ -52,12 +64,17 @@ interface Service {
   processHeading?: string;
   process?: [string, string][];
   value?: string[];
+  /** Capability cards with a navy title band, to vary the look between services. */
+  banded?: boolean;
+  /** Insights documents that show this service in practice. */
+  related?: string[];
 }
 
 /* The seven advisory services on continuumaltservices.com, transcribed from its service pages. */
 const SERVICES: Service[] = [
   {
     "id": "ai-automation",
+    "related": ["wp-ai-private-credit", "wp-ai-not-a-bubble"],
     "num": "01",
     "title": "AI Modernization",
     "headline": "Transforming Operations. Strengthening Controls. Enabling Scale.",
@@ -124,6 +141,7 @@ const SERVICES: Service[] = [
   },
   {
     "id": "fund-admin",
+    "related": ["uc-fund-administration-platform", "uc-fund-admin-transitions"],
     "num": "02",
     "title": "Fund Administration",
     "headline": "Accurate Data. Reliable Reporting. Institutional Confidence.",
@@ -141,7 +159,7 @@ const SERVICES: Service[] = [
       ],
       [
         "Institutional Readiness",
-        "Built for LPs, auditors and ICs."
+        "Built for LPs, auditors and investment committees (ICs)."
       ],
       [
         "Operational Efficiency",
@@ -200,6 +218,7 @@ const SERVICES: Service[] = [
   },
   {
     "id": "treasury",
+    "banded": true,
     "num": "03",
     "title": "Treasury",
     "headline": "Strategic Treasury. Optimized Liquidity.",
@@ -237,7 +256,7 @@ const SERVICES: Service[] = [
         "title": "Treasury Operations & Controls",
         "bullets": [
           "Strengthen day-to-day operations and cash controls",
-          "Payments, approvals and SoD",
+          "Payments, approvals and segregation of duties (SoD)",
           "Exception management and audit readiness"
         ]
       },
@@ -261,6 +280,7 @@ const SERVICES: Service[] = [
   },
   {
     "id": "fund-accounting",
+    "related": ["uc-service-platform-assessment", "uc-private-credit-operating-model"],
     "num": "04",
     "title": "Accounting & Operations",
     "headline": "Operational Excellence.",
@@ -282,7 +302,7 @@ const SERVICES: Service[] = [
       },
       {
         "title": "Financial Reporting & Disclosures",
-        "desc": "Timely, accurate financial statements and investor reporting, regulatory filings and DDQs.",
+        "desc": "Timely, accurate financial statements and investor reporting, regulatory filings and due diligence questionnaires (DDQs).",
         "bullets": []
       },
       {
@@ -304,6 +324,7 @@ const SERVICES: Service[] = [
   },
   {
     "id": "technology-data",
+    "related": ["uc-fintech-platform-advisory"],
     "num": "05",
     "title": "Technology",
     "headline": "Technology Thinks Ahead. Insight That Drives Value.",
@@ -388,6 +409,8 @@ const SERVICES: Service[] = [
   },
   {
     "id": "operating-model",
+    "banded": true,
+    "related": ["uc-private-credit-operating-model", "uc-global-asset-manager-coo"],
     "num": "06",
     "title": "Middle/Back Office",
     "fullTitle": "Middle/Back Office Operating Model & Institutional Readiness",
@@ -408,7 +431,7 @@ const SERVICES: Service[] = [
       {
         "title": "Governance & Controls",
         "bullets": [
-          "Build robust control frameworks, approval matrices, SoD models, and exception management processes.",
+          "Build robust control frameworks, approval matrices, segregation of duties (SoD) models, and exception management processes.",
           "Enhance compliance and audit readiness."
         ]
       },
@@ -479,6 +502,7 @@ const SERVICES: Service[] = [
   },
   {
     "id": "investment-diligence",
+    "related": ["uc-credit-technology-diligence", "uc-service-platform-assessment"],
     "num": "07",
     "title": "Investment & Operating Diligence",
     "headline": "Clarity. Confidence. Control.",
@@ -515,7 +539,7 @@ const SERVICES: Service[] = [
       },
       {
         "title": "Risk & Controls",
-        "desc": "Assess control environment, SoD, access, exception management, and risk.",
+        "desc": "Assess control environment, segregation of duties (SoD), access, exception management, and risk.",
         "bullets": []
       },
       {
@@ -553,7 +577,7 @@ const SERVICES: Service[] = [
       ],
       [
         "Support Decision",
-        "Provide Q&A, IC-ready narratives, and ongoing diligence support."
+        "Provide Q&A, investment committee-ready narratives, and ongoing diligence support."
       ]
     ],
     "value": [
@@ -786,7 +810,7 @@ const PARTNER_CATEGORIES = [
   },
   {
     "short": "Accounting & Loan GL",
-    "title": "Accounting, G/L, Partnership Accounting & Loan Management Systems"
+    "title": "Accounting, General Ledger (G/L), Partnership Accounting & Loan Management Systems"
   },
   {
     "short": "Data & Intelligence",
@@ -1542,6 +1566,8 @@ function FourPillarsVisual({
             <g
               key={node.key}
               onClick={() => onSelectPillar(node.key)}
+              {...pressable(() => onSelectPillar(node.key))}
+              aria-label={`Show the ${node.key} pillar`}
               style={{ cursor: "pointer" }}
             >
               <circle
@@ -2537,6 +2563,7 @@ export default function ContinuumRedesignMockup() {
                     <div
                       key={cap.id}
                       onClick={() => navigate("services", cap.id)}
+                      {...pressable(() => navigate("services", cap.id))}
                       style={{
                         border: `1px solid ${BRAND.border}`,
                         borderRadius: "5px",
@@ -2644,17 +2671,6 @@ export default function ContinuumRedesignMockup() {
                         padding: "14px 12px",
                       }}
                     >
-                      <div
-                        style={{
-                          fontSize: "10px",
-                          fontWeight: 700,
-                          color: BRAND.blue,
-                          fontFamily: "monospace",
-                          marginBottom: "6px",
-                        }}
-                      >
-                        STEP {stage.step}
-                      </div>
                       <div
                         style={{
                           fontFamily: SERIF,
@@ -2833,6 +2849,10 @@ export default function ContinuumRedesignMockup() {
                         setSelectedMemberIdx(idx);
                         navigate("team");
                       }}
+                      {...pressable(() => {
+                        setSelectedMemberIdx(idx);
+                        navigate("team");
+                      })}
                       style={{
                         backgroundColor: BRAND.white,
                         border: `1px solid ${BRAND.border}`,
@@ -2926,6 +2946,11 @@ export default function ContinuumRedesignMockup() {
                         setInsightFilter("White Papers");
                         navigate("insights");
                       }}
+                      {...pressable(() => {
+                        setSelectedInsightId(article.id);
+                        setInsightFilter("White Papers");
+                        navigate("insights");
+                      })}
                       style={{
                         backgroundColor: BRAND.grayBg,
                         border: `1px solid ${BRAND.border}`,
@@ -3064,7 +3089,15 @@ export default function ContinuumRedesignMockup() {
                   alignItems: "start",
                 }}
               >
-                <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "6px",
+                    position: isMobile ? "static" : "sticky",
+                    top: "16px",
+                  }}
+                >
                   {SERVICES.map((svc) => {
                     const active = svc.id === activeService.id;
                     return (
@@ -3245,9 +3278,11 @@ export default function ContinuumRedesignMockup() {
                         style={{
                           backgroundColor: BRAND.white,
                           border: `1px solid ${BRAND.border}`,
-                          borderTop: `2px solid ${BRAND.blue}`,
+                          borderTop: activeService.banded
+                            ? `1px solid ${BRAND.navy}`
+                            : `2px solid ${BRAND.blue}`,
                           borderRadius: "4px",
-                          padding: "16px",
+                          padding: activeService.banded ? "0 16px 16px" : "16px",
                           gridColumn:
                             !isMobile &&
                             activeService.caps.length % 3 !== 0 &&
@@ -3258,26 +3293,39 @@ export default function ContinuumRedesignMockup() {
                         }}
                       >
                         <div
-                          style={{
-                            fontFamily: "monospace",
-                            fontSize: "11px",
-                            color: BRAND.blue,
-                            marginBottom: "4px",
-                          }}
+                          style={
+                            activeService.banded
+                              ? {
+                                  backgroundColor: BRAND.navy,
+                                  margin: "0 -16px 12px -16px",
+                                  padding: "12px 16px",
+                                  borderRadius: "3px 3px 0 0",
+                                }
+                              : undefined
+                          }
                         >
-                          {String(idx + 1).padStart(2, "0")}
+                          <div
+                            style={{
+                              fontFamily: "monospace",
+                              fontSize: "11px",
+                              color: activeService.banded ? BRAND.blueLight : BRAND.blue,
+                              marginBottom: "4px",
+                            }}
+                          >
+                            {String(idx + 1).padStart(2, "0")}
+                          </div>
+                          <h3
+                            style={{
+                              fontFamily: SERIF,
+                              fontSize: "16px",
+                              lineHeight: 1.3,
+                              color: activeService.banded ? BRAND.white : BRAND.navy,
+                              margin: activeService.banded ? 0 : "0 0 8px 0",
+                            }}
+                          >
+                            {cap.title}
+                          </h3>
                         </div>
-                        <h3
-                          style={{
-                            fontFamily: SERIF,
-                            fontSize: "16px",
-                            lineHeight: 1.3,
-                            color: BRAND.navy,
-                            margin: "0 0 8px 0",
-                          }}
-                        >
-                          {cap.title}
-                        </h3>
                         {cap.desc && (
                           <p
                             style={{
@@ -3322,7 +3370,7 @@ export default function ContinuumRedesignMockup() {
                           margin: 0,
                           padding: 0,
                           display: "grid",
-                          gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(6, 1fr)",
+                          gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(3, 1fr)",
                           gap: "10px",
                         }}
                       >
@@ -3409,6 +3457,62 @@ export default function ContinuumRedesignMockup() {
                           <li key={v}>{v}</li>
                         ))}
                       </ul>
+                    </div>
+                  )}
+
+                  {activeService.related && (
+                    <div style={{ marginTop: "24px" }}>
+                      <div style={{ ...eyebrowStyle, marginBottom: "10px" }}>Related Insights</div>
+                      <div
+                        style={{
+                          display: "grid",
+                          gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
+                          gap: "12px",
+                        }}
+                      >
+                        {INSIGHTS.filter((a) => activeService.related?.includes(a.id)).map((article) => (
+                          <button
+                            key={article.id}
+                            onClick={() => {
+                              setSelectedInsightId(article.id);
+                              setInsightFilter("All");
+                              navigate("insights");
+                            }}
+                            style={{
+                              textAlign: "left",
+                              backgroundColor: BRAND.white,
+                              border: `1px solid ${BRAND.border}`,
+                              borderLeft: `3px solid ${BRAND.blue}`,
+                              borderRadius: "4px",
+                              padding: "12px 14px",
+                              cursor: "pointer",
+                            }}
+                          >
+                            <div
+                              style={{
+                                fontSize: "11px",
+                                fontWeight: 700,
+                                letterSpacing: "0.06em",
+                                textTransform: "uppercase",
+                                color: BRAND.blue,
+                                marginBottom: "4px",
+                              }}
+                            >
+                              {article.category === "Use Cases" ? "Use Case" : "White Paper"}
+                            </div>
+                            <div
+                              style={{
+                                fontFamily: SERIF,
+                                fontSize: "14.5px",
+                                lineHeight: 1.35,
+                                color: BRAND.navy,
+                              }}
+                            >
+                              {article.title} →
+                            </div>
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   )}
 
