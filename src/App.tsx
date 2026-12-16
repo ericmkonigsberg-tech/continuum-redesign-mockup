@@ -2923,7 +2923,7 @@ export default function ContinuumRedesignMockup() {
                       })}
                       style={{ cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center" }}
                     >
-                      <PrincipalAvatar member={member} size={isMobile ? 120 : 148} />
+                      <PrincipalAvatar member={member} size={isMobile ? 120 : 132} />
                       <div style={{ fontFamily: SERIF, fontSize: "18px", fontWeight: 700, color: BRAND.navy, marginTop: "14px" }}>
                         {member.name}
                       </div>
