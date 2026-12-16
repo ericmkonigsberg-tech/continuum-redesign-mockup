@@ -320,6 +320,8 @@ const APPROACH_PHASES = [
 
 interface TeamMember {
   name: string;
+  /** Professional designations; shown in the detail view only so the name lists stay consistent. */
+  credentials?: string;
   role: string;
   focus: string;
   initials: string;
@@ -360,7 +362,8 @@ const TEAM_MEMBERS: TeamMember[] = [
     bio: "Founder and Principal of Elevenscale with 20+ years of alternative investment technology leadership across private equity, private credit, hedge funds, and fund administration. Previously held senior technology roles at Steadfast Financial, HedgeServ, and Stonegate Global Fund Services.",
   },
   {
-    name: "Eric Konigsberg, FRM, PRM, CPM",
+    name: "Eric Konigsberg",
+    credentials: "FRM, PRM, CPM",
     role: "Senior Advisor",
     focus: "Alternative Investments & Operating Strategy",
     initials: "EK",
@@ -380,7 +383,8 @@ const TEAM_MEMBERS: TeamMember[] = [
     bio: "30+ years in investment-management technology, portfolio accounting, and operations transformation. Previously led global multi-year platform implementations at SimCorp and held transformation leadership roles at OppenheimerFunds, EY, and Sapient Global Markets.",
   },
   {
-    name: "Michael F. James, MBA",
+    name: "Michael F. James",
+    credentials: "MBA",
     role: "Senior Advisor",
     focus: "Fund Accounting & Financial Operations",
     initials: "MJ",
@@ -624,27 +628,28 @@ const INSIGHTS: InsightArticle[] = [
   },
 ];
 
+/* Homepage engagement cards: real use cases from the Insights library (ids match INSIGHTS). */
 const CASE_VIGNETTES = [
   {
     tag: "Private Credit Manager",
-    metric: "Illustrative",
-    title: "Accelerated Quarterly NAV Close & Hardened Cash Controls",
+    insightId: "uc-private-credit-operating-model",
+    title: "Private Credit Operating Model Transformation",
     detail:
-      "Redesigned administrator oversight, automated daily cash and loan reconciliations, and established borrowing-base governance across a multi-strategy credit platform.",
+      "A six-week discovery assessment of the middle and back office, aimed at accelerating quarterly NAV and investor reporting across more than 20 funds and vehicles.",
   },
   {
-    tag: "Middle-Market PE Sponsor",
-    metric: "Illustrative",
-    title: "De-Risked Fund Administrator Transition",
+    tag: "Global Professional Services Firm",
+    insightId: "uc-fund-administration-platform",
+    title: "Institutional Fund Administration Platform Transformation",
     detail:
-      "Led vendor RFP, parallel close governance, and data migration.",
+      "Platform architecture, technology vendor RFPs, a daily private credit NAV operating model and complex client onboarding for a new fund administration business.",
   },
   {
-    tag: "Alternative Asset Manager",
-    metric: "Illustrative",
-    title: "Enterprise Data & Governed AI Roadmap",
+    tag: "Global Asset Manager",
+    insightId: "uc-global-asset-manager-coo",
+    title: "COO & Strategic Operations Consulting",
     detail:
-      "Unified portfolio, accounting, and treasury data feeds and deployed human-in-the-loop exception management for investor reporting.",
+      "Hands-on oversight of all non-investment functions, a front-to-back operating model redesign, administrator consolidation and new fund launches.",
   },
 ];
 
@@ -1446,169 +1451,85 @@ function TechLoopVisual() {
   );
 }
 
+const CONTROL_VIEWS: Record<string, { title: string; measures: { k: string; v: string }[] }> = {
+  "operating-model": {
+    title: "MIDDLE & BACK OFFICE READINESS SCORECARD",
+    measures: [
+      { k: "NAV Accuracy", v: "Accuracy of published NAV" },
+      { k: "Reconciliation Coverage", v: "Share of reconciliations automated" },
+      { k: "Break Resolution", v: "Time to clear exceptions" },
+      { k: "Close Timeliness", v: "Close delivered to calendar" },
+    ],
+  },
+  "fund-accounting": {
+    title: "NAV CLOSE CONTROL VIEW",
+    measures: [
+      { k: "Reporting Timeliness", v: "On-time LP and close delivery" },
+      { k: "Reconciliation Breaks", v: "Daily exception triage" },
+      { k: "Data Quality", v: "Validated across administrator and GL" },
+    ],
+  },
+  treasury: {
+    title: "TREASURY & LIQUIDITY CONTROL VIEW",
+    measures: [
+      { k: "Cash Position", v: "Multi-entity daily visibility" },
+      { k: "Facility Utilization", v: "Drawn versus available, by facility" },
+      { k: "Covenant Headroom", v: "Monitored against each agreement" },
+    ],
+  },
+  "fund-admin": {
+    title: "ADMINISTRATOR OVERSIGHT SCORECARD",
+    measures: [
+      { k: "SLA Adherence", v: "Measured against contracted service levels" },
+      { k: "Deliverable Timeliness", v: "NAV packages and investor reporting" },
+      { k: "Issue Resolution", v: "Escalations tracked to closure" },
+    ],
+  },
+};
+
+/** What each control view measures. Deliberately shows no figures: the mock-up has no verified results to quote. */
 function ExecutiveDashboardPreview({ capabilityId }: { capabilityId: string }) {
-  if (capabilityId === "treasury") {
-    return (
+  const view = CONTROL_VIEWS[capabilityId];
+  if (!view) return null;
+  return (
+    <div
+      style={{
+        backgroundColor: BRAND.navy,
+        color: BRAND.white,
+        borderRadius: "6px",
+        padding: "18px",
+        marginBottom: "20px",
+      }}
+    >
       <div
         style={{
-          backgroundColor: BRAND.navy,
-          color: BRAND.white,
-          borderRadius: "6px",
-          padding: "18px",
-          marginBottom: "20px",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          borderBottom: `1px solid ${BRAND.navySoft}`,
+          paddingBottom: "10px",
+          marginBottom: "14px",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            borderBottom: `1px solid ${BRAND.navySoft}`,
-            paddingBottom: "10px",
-            marginBottom: "14px",
-          }}
-        >
-          <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.06em" }}>
-            TREASURY &amp; LIQUIDITY CONTROL VIEW
-          </span>
-          <span style={{ fontSize: "11px", color: BRAND.blueLight }}>Illustrative Institutional KPIs</span>
-        </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "12px" }}>
-          <div style={{ backgroundColor: BRAND.navyMuted, padding: "12px", borderRadius: "4px" }}>
-            <div style={{ fontSize: "10.5px", color: "#CBD5E1" }}>Total Cash Position</div>
-            <div style={{ fontFamily: SERIF, fontSize: "20px", fontWeight: 700, marginTop: "4px" }}>
-              $2.48B
-            </div>
-            <div style={{ fontSize: "11px", color: BRAND.blueLight, marginTop: "2px" }}>
-              Multi-entity live visibility
-            </div>
-          </div>
-          <div style={{ backgroundColor: BRAND.navyMuted, padding: "12px", borderRadius: "4px" }}>
-            <div style={{ fontSize: "10.5px", color: "#CBD5E1" }}>Facility Utilization</div>
-            <div style={{ fontFamily: SERIF, fontSize: "20px", fontWeight: 700, marginTop: "4px" }}>
-              38%
-            </div>
-            <div style={{ fontSize: "11px", color: BRAND.blueLight, marginTop: "2px" }}>
-              $1.24B drawn / $3.24B avail.
-            </div>
-          </div>
-          <div style={{ backgroundColor: BRAND.navyMuted, padding: "12px", borderRadius: "4px" }}>
-            <div style={{ fontSize: "10.5px", color: "#CBD5E1" }}>Covenant Headroom</div>
-            <div style={{ fontFamily: SERIF, fontSize: "20px", fontWeight: 700, marginTop: "4px" }}>
-              Compliant
-            </div>
-            <div style={{ fontSize: "11px", color: BRAND.blueLight, marginTop: "2px" }}>
-              2.1x leverage · 4.7x coverage
-            </div>
-          </div>
-        </div>
+        <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.06em" }}>{view.title}</span>
+        <span style={{ fontSize: "11px", color: BRAND.blueLight }}>What We Measure</span>
       </div>
-    );
-  }
-
-  if (capabilityId === "fund-accounting" || capabilityId === "fund-admin") {
-    return (
       <div
         style={{
-          backgroundColor: BRAND.navy,
-          color: BRAND.white,
-          borderRadius: "6px",
-          padding: "18px",
-          marginBottom: "20px",
+          display: "grid",
+          gridTemplateColumns: `repeat(${view.measures.length}, 1fr)`,
+          gap: "12px",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            borderBottom: `1px solid ${BRAND.navySoft}`,
-            paddingBottom: "10px",
-            marginBottom: "14px",
-          }}
-        >
-          <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.06em" }}>
-            NAV &amp; ADMINISTRATOR OVERSIGHT DASHBOARD
-          </span>
-          <span style={{ fontSize: "11px", color: BRAND.blueLight }}>Illustrative Control Scorecard</span>
-        </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "12px" }}>
-          <div style={{ backgroundColor: BRAND.navyMuted, padding: "12px", borderRadius: "4px" }}>
-            <div style={{ fontSize: "10.5px", color: "#CBD5E1" }}>Reporting Timeliness</div>
-            <div style={{ fontFamily: SERIF, fontSize: "20px", fontWeight: 700, marginTop: "4px" }}>
-              98.4%
-            </div>
-            <div style={{ fontSize: "11px", color: BRAND.blueLight, marginTop: "2px" }}>
-              On-time LP &amp; close delivery
-            </div>
+        {view.measures.map((m) => (
+          <div key={m.k} style={{ backgroundColor: BRAND.navyMuted, padding: "12px", borderRadius: "4px" }}>
+            <div style={{ fontFamily: SERIF, fontSize: "16px", fontWeight: 700, lineHeight: 1.25 }}>{m.k}</div>
+            <div style={{ fontSize: "11px", color: BRAND.blueLight, marginTop: "4px" }}>{m.v}</div>
           </div>
-          <div style={{ backgroundColor: BRAND.navyMuted, padding: "12px", borderRadius: "4px" }}>
-            <div style={{ fontSize: "10.5px", color: "#CBD5E1" }}>Open Reconciliation Breaks</div>
-            <div style={{ fontFamily: SERIF, fontSize: "20px", fontWeight: 700, marginTop: "4px" }}>
-              -42%
-            </div>
-            <div style={{ fontSize: "11px", color: BRAND.blueLight, marginTop: "2px" }}>
-              Daily exception triage
-            </div>
-          </div>
-          <div style={{ backgroundColor: BRAND.navyMuted, padding: "12px", borderRadius: "4px" }}>
-            <div style={{ fontSize: "10.5px", color: "#CBD5E1" }}>Data Quality Score</div>
-            <div style={{ fontFamily: SERIF, fontSize: "20px", fontWeight: 700, marginTop: "4px" }}>
-              99.2%
-            </div>
-            <div style={{ fontSize: "11px", color: BRAND.blueLight, marginTop: "2px" }}>
-              Validated across admin &amp; GL
-            </div>
-          </div>
-        </div>
+        ))}
       </div>
-    );
-  }
-
-  if (capabilityId === "operating-model") {
-    return (
-      <div
-        style={{
-          backgroundColor: BRAND.navy,
-          color: BRAND.white,
-          borderRadius: "6px",
-          padding: "18px",
-          marginBottom: "20px",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            borderBottom: `1px solid ${BRAND.navySoft}`,
-            paddingBottom: "10px",
-            marginBottom: "14px",
-          }}
-        >
-          <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.06em" }}>
-            MIDDLE &amp; BACK OFFICE READINESS SCORECARD
-          </span>
-          <span style={{ fontSize: "11px", color: BRAND.blueLight }}>Illustrative Target Benchmarks</span>
-        </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "10px" }}>
-          {[
-            { k: "99.6%", v: "NAV Accuracy" },
-            { k: "98.1%", v: "Auto-Rec Rate" },
-            { k: "96.7%", v: "Break Resolution" },
-            { k: "97.7%", v: "Close Timeliness" },
-          ].map((m) => (
-            <div key={m.v} style={{ backgroundColor: BRAND.navyMuted, padding: "10px", borderRadius: "4px" }}>
-              <div style={{ fontFamily: SERIF, fontSize: "18px", fontWeight: 700 }}>{m.k}</div>
-              <div style={{ fontSize: "10.5px", color: "#CBD5E1", marginTop: "2px" }}>{m.v}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  return null;
+    </div>
+  );
 }
 
 function CapabilityIcon({ id }: { id: string }) {
@@ -1933,14 +1854,14 @@ function EngagementReadinessVisual() {
           lineHeight: 1.35,
         }}
       >
-        Every inquiry is reviewed directly by a Continuum Managing Director or Senior Advisor.
+        Every inquiry is reviewed directly by Continuum&apos;s Founder or a Senior Advisor.
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
         {[
-          { k: "24 Hours", v: "Principal response" },
+          { k: "Senior-Led", v: "Principal response" },
           { k: "Confidential", v: "NDA-ready discovery" },
           { k: "Vendor-Agnostic", v: "Objective advice" },
-          { k: "New York & US", v: "National coverage" },
+          { k: "New York, NY", v: "Where we are based" },
         ].map((item) => (
           <div
             key={item.k}
@@ -2690,7 +2611,7 @@ export default function ContinuumRedesignMockup() {
             {/* Representative Outcomes */}
             <section style={{ ...bandPad, backgroundColor: BRAND.white }}>
               <div style={innerStyle}>
-                <div style={eyebrowStyle}>Illustrative Engagements</div>
+                <div style={eyebrowStyle}>Selected Engagements</div>
                 <h2
                   style={{
                     fontFamily: SERIF,
@@ -2699,7 +2620,7 @@ export default function ContinuumRedesignMockup() {
                     margin: "0 0 24px 0",
                   }}
                 >
-                  Typical Engagements for Institutional Managers
+                  Recent Work for Institutional Managers
                 </h2>
                 <div
                   style={{
@@ -2716,6 +2637,8 @@ export default function ContinuumRedesignMockup() {
                         border: `1px solid ${BRAND.border}`,
                         borderRadius: "5px",
                         padding: "20px",
+                        display: "flex",
+                        flexDirection: "column",
                       }}
                     >
                       <div
@@ -2740,7 +2663,7 @@ export default function ContinuumRedesignMockup() {
                           {item.tag}
                         </span>
                         <span style={{ fontSize: "11px", fontWeight: 700, color: BRAND.navy }}>
-                          {item.metric}
+                          Use Case
                         </span>
                       </div>
                       <h3
@@ -2754,9 +2677,31 @@ export default function ContinuumRedesignMockup() {
                       >
                         {item.title}
                       </h3>
-                      <p style={{ fontSize: "13px", lineHeight: 1.6, color: BRAND.muted, margin: 0 }}>
+                      <p
+                        style={{ fontSize: "13px", lineHeight: 1.6, color: BRAND.muted, margin: "0 0 14px 0" }}
+                      >
                         {item.detail}
                       </p>
+                      <button
+                        onClick={() => {
+                          setSelectedInsightId(item.insightId);
+                          setInsightFilter("All");
+                          navigate("insights");
+                        }}
+                        style={{
+                          marginTop: "auto",
+                          alignSelf: "flex-start",
+                          background: "none",
+                          border: "none",
+                          padding: 0,
+                          color: BRAND.blue,
+                          fontSize: "12px",
+                          fontWeight: 600,
+                          cursor: "pointer",
+                        }}
+                      >
+                        Read the use case →
+                      </button>
                     </div>
                   ))}
                 </div>
@@ -3781,6 +3726,9 @@ export default function ContinuumRedesignMockup() {
                     }}
                   >
                     {TEAM_MEMBERS[selectedMemberIdx].name}
+                    {TEAM_MEMBERS[selectedMemberIdx].credentials
+                      ? `, ${TEAM_MEMBERS[selectedMemberIdx].credentials}`
+                      : ""}
                   </h2>
                   <p style={{ fontSize: "14px", lineHeight: 1.65, color: BRAND.ink, margin: 0 }}>
                     {TEAM_MEMBERS[selectedMemberIdx].bio}
