@@ -1121,7 +1121,7 @@ function ContinuumIntroOverlay({
   onComplete: () => void;
 }) {
   useEffect(() => {
-    const timer = setTimeout(onComplete, 2900);
+    const timer = setTimeout(onComplete, 5000);
     // Any click, key press or scroll ends the intro straight away.
     const dismiss = () => onComplete();
     const events = ["pointerdown", "keydown", "wheel", "touchmove"] as const;
@@ -1191,32 +1191,33 @@ function ContinuumIntroOverlay({
         }
         /* Two-stage exit: the logo panel fades first, then the plain background, so the logo never overlaps page text. */
         @keyframes casIntroBandExit {
-          0%, 76% { opacity: 1; }
-          90%, 100% { opacity: 0; }
+          0%, 82% { opacity: 1; }
+          93%, 100% { opacity: 0; }
         }
+        /* The whole intro fades away over about a second, so the homepage comes up through it */
         @keyframes casIntroExit {
-          0%, 88% { opacity: 1; }
+          0%, 82% { opacity: 1; }
           100% { opacity: 0; }
         }
-        .cas-intro-overlay { animation: casIntroExit 2.9s ease-in-out forwards; }
-        .cas-intro-band { animation: casIntroBandExit 2.9s ease-in-out forwards; }
+        .cas-intro-overlay { animation: casIntroExit 5s ease-in-out forwards; }
+        .cas-intro-band { animation: casIntroBandExit 5s ease-in-out forwards; }
         .cas-intro-mark { position: relative; }
-        .cas-intro-vector { position: absolute; inset: 0; overflow: visible; animation: casIntroVectorOut 0.3s ease-in 1.75s forwards; }
+        .cas-intro-vector { position: absolute; inset: 0; overflow: visible; animation: casIntroVectorOut 0.45s ease-in 3.0s forwards; }
         .cas-intro-ribbon {
           opacity: 0; transform-origin: 82px 82px;
-          animation: casIntroRibbon 1.15s cubic-bezier(0.22, 0.9, 0.3, 1) forwards;
+          animation: casIntroRibbon 1.9s cubic-bezier(0.22, 0.9, 0.3, 1) forwards;
         }
-        .cas-intro-ribbon-1 { --spin: -200deg; animation-delay: 0.05s; }
-        .cas-intro-ribbon-2 { --spin: -160deg; animation-delay: 0.2s; }
-        .cas-intro-ribbon-3 { --spin: -230deg; animation-delay: 0.35s; }
-        .cas-intro-arrow { opacity: 0; animation: casIntroArrow 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) forwards; }
-        .cas-intro-ribbon-2 .cas-intro-arrow { --ax: 0px; --ay: -34px; animation-delay: 1.05s; }
-        .cas-intro-ribbon-3 .cas-intro-arrow { --ax: 34px; --ay: 18px; animation-delay: 1.2s; }
-        .cas-intro-sheen { opacity: 0; transform-origin: 82px 82px; animation: casIntroSheen 0.6s ease-in-out 1.3s forwards; }
+        .cas-intro-ribbon-1 { --spin: -200deg; animation-delay: 0.1s; }
+        .cas-intro-ribbon-2 { --spin: -160deg; animation-delay: 0.4s; }
+        .cas-intro-ribbon-3 { --spin: -230deg; animation-delay: 0.7s; }
+        .cas-intro-arrow { opacity: 0; animation: casIntroArrow 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) forwards; }
+        .cas-intro-ribbon-2 .cas-intro-arrow { --ax: 0px; --ay: -34px; animation-delay: 1.85s; }
+        .cas-intro-ribbon-3 .cas-intro-arrow { --ax: 34px; --ay: 18px; animation-delay: 2.1s; }
+        .cas-intro-sheen { opacity: 0; transform-origin: 82px 82px; animation: casIntroSheen 0.95s ease-in-out 2.4s forwards; }
         /* The original artwork fades in over the drawing, which brings in the name and the gloss */
-        .cas-intro-logo { position: relative; opacity: 0; animation: casIntroFull 0.4s ease-out 1.65s forwards; }
-        .cas-intro-rule { transform-origin: center; animation: casIntroRule 0.4s ease-out 1.7s both; }
-        .cas-intro-sub { opacity: 0; animation: casIntroWordmark 0.45s ease-out 1.8s forwards; }
+        .cas-intro-logo { position: relative; opacity: 0; animation: casIntroFull 0.6s ease-out 2.85s forwards; }
+        .cas-intro-rule { transform-origin: center; animation: casIntroRule 0.5s ease-out 3.0s both; }
+        .cas-intro-sub { opacity: 0; animation: casIntroWordmark 0.55s ease-out 3.15s forwards; }
         @media (prefers-reduced-motion: reduce) {
           .cas-intro-mark, .cas-intro-rule, .cas-intro-sub {
             animation: none;
@@ -1246,8 +1247,8 @@ function ContinuumIntroOverlay({
         <div
           className="cas-intro-mark"
           style={{
-            width: isMobile ? 140 : 164,
-            height: isMobile ? 140 : 164,
+            width: isMobile ? 176 : 216,
+            height: isMobile ? 176 : 216,
             marginBottom: "14px",
           }}
         >
@@ -1255,8 +1256,8 @@ function ContinuumIntroOverlay({
             className="cas-intro-logo"
             src={LOGO_URL}
             alt=""
-            width={isMobile ? 140 : 164}
-            height={isMobile ? 140 : 164}
+            width={isMobile ? 176 : 216}
+            height={isMobile ? 176 : 216}
             style={{ display: "block" }}
           />
           <svg
@@ -1317,7 +1318,7 @@ function ContinuumIntroOverlay({
         <div
           className="cas-intro-rule"
           style={{
-            width: "72px",
+            width: "96px",
             height: "1.5px",
             backgroundColor: BRAND.blue,
             margin: "12px 0",
@@ -1327,7 +1328,7 @@ function ContinuumIntroOverlay({
         <div
           className="cas-intro-sub"
           style={{
-            fontSize: isMobile ? "12px" : "14px",
+            fontSize: isMobile ? "14px" : "17px",
             fontWeight: 600,
             letterSpacing: "0.24em",
             textTransform: "uppercase",
