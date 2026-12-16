@@ -730,6 +730,8 @@ function ContinuumIntroOverlay({
         alignItems: "center",
         justifyContent: "flex-start",
         paddingTop: isMobile ? "72px" : "104px",
+        paddingLeft: isMobile ? 0 : "clamp(24px, 4vw, 64px)",
+        paddingRight: isMobile ? 0 : "clamp(24px, 4vw, 64px)",
         boxSizing: "border-box",
       }}
     >
@@ -812,6 +814,9 @@ function ContinuumIntroOverlay({
       <div
         style={{
           width: "100%",
+          /* Match the page content column (innerStyle), not the full screen */
+          maxWidth: isMobile ? "none" : "calc(1320px - 2 * clamp(24px, 4vw, 64px))",
+          borderRadius: isMobile ? 0 : "6px",
           backgroundColor: BRAND.navyDeep,
           borderTop: `1px solid ${BRAND.navySoft}`,
           borderBottom: `1px solid ${BRAND.navySoft}`,
