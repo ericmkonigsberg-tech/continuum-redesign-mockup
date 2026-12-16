@@ -437,13 +437,26 @@ interface InsightArticle {
 }
 
 const INSIGHTS_BASE = "/continuum-redesign-mockup/insights/";
-const WHITE_PAPERS_FOLDER = "https://www.continuumaltservices.com/tools-and-tips/a22a114b-12c6-4752-9585-d68677a7201b";
 
-/* Use cases: PDFs from the Insights library on continuumaltservices.com, hosted in public/insights.
+/* PDFs from the Insights library on continuumaltservices.com, hosted in public/insights.
    Titles are each document's own heading; summaries are written from the document text;
-   dates are each file's "last updated" month on the current site.
-   White papers: files not yet added, so they still link to the folder on the current site. */
+   dates are each file's "last updated" month on the current site. */
 const INSIGHTS: InsightArticle[] = [
+  {
+    id: "wp-ai-private-credit",
+    category: "White Papers",
+    title: "AI and the Future of Private Credit Operating Models",
+    date: "October 2026",
+    url: INSIGHTS_BASE + "ai-and-the-future-of-private-credit-operating-models.pdf",
+    hosted: true,
+    summary:
+      "Argues that private credit has outgrown linear, headcount-driven operations, and that AI pays off only when embedded in a governed operating platform, not deployed as a standalone assistant.",
+    points: [
+      "AI suits reading credit agreements, notices and borrower packages and proposing structured events; rules engines should still do the calculations and authorized people should still approve.",
+      "Works through operating scenarios including delayed-draw loans, revolvers, amendments, borrowing-base and NAV facilities, NAV close and investor reporting.",
+      "Sets out an illustrative, testable business case and the conditions under which conventional process redesign should take precedence over AI.",
+    ],
+  },
   {
     id: "uc-private-credit-operating-model",
     category: "Use Cases",
@@ -472,6 +485,66 @@ const INSIGHTS: InsightArticle[] = [
       "Workstreams covered platform architecture, technology vendor RFPs, a daily private credit pricing and NAV operating model, and complex client onboarding.",
       "A central finding: platform design has to come before technology selection, and daily NAV is an operating model challenge, not only an accounting speed problem.",
       "Continuum recommended a phased, architecture-led strategy. The document notes it does not represent completed implementation outcomes.",
+    ],
+  },
+  {
+    id: "wp-ai-not-a-bubble",
+    category: "White Papers",
+    title: "The AI Value Gap Is Not a Bubble: It's an Execution Problem",
+    date: "January 2026",
+    url: INSIGHTS_BASE + "ai-value-gap-is-not-a-bubble.pdf",
+    hosted: true,
+    summary:
+      "Makes the case that the gap between AI investment and realized returns reflects weak execution, not weak technology.",
+    points: [
+      "Three root causes: AI initiatives disconnected from operating models, unclear governance and accountability, and AI treated as a technology program.",
+      "Proposes an execution framework built on operating context, human capability and governance, and outcome-driven deployment.",
+      "Describes three engagement models, from a readiness diagnostic to post-close value creation support.",
+    ],
+  },
+  {
+    id: "wp-boutique-advisory",
+    category: "White Papers",
+    title: "The Case for Boutique, Specialist Advisory",
+    date: "January 2026",
+    url: INSIGHTS_BASE + "case-for-boutique-specialist-advisory.pdf",
+    hosted: true,
+    summary:
+      "Explains why private equity and credit platforms are moving from large, generalist consulting firms to senior-led specialist boutiques.",
+    points: [
+      "Traditional consulting relies on large layered teams, long discovery phases and deliverables built for breadth, not action.",
+      "Specialist boutiques concentrate experience: senior practitioners lead and execute the work on narrowly defined operating problems.",
+      "A boutique partner fits best when a platform is scaling faster than its infrastructure or when credit facility, treasury and LP scrutiny are rising.",
+    ],
+  },
+  {
+    id: "wp-senior-led-advisory",
+    category: "White Papers",
+    title: "Senior-Led Advisory in Private Markets",
+    date: "January 2026",
+    url: INSIGHTS_BASE + "senior-led-advisory-in-private-markets.pdf",
+    hosted: true,
+    summary:
+      "A short paper on the structural shift from traditional consulting models toward senior-led, specialist advisory focused on execution and accountability.",
+    points: [
+      "Scale, leverage complexity, regulatory scrutiny and LP expectations have raised the bar for operational excellence.",
+      "Traditional engagements often fall short on senior involvement, execution accountability and depth in treasury, fund finance and administrator operations.",
+      "Key focus areas include treasury governance, liquidity visibility, subscription line and NAV facility administration, vendor oversight and data integrity.",
+    ],
+  },
+  {
+    id: "wp-why-continuum",
+    category: "White Papers",
+    title: "Why Continuum Can Transform Modern Private Markets",
+    date: "January 2026",
+    url: INSIGHTS_BASE + "why-continuum-can-transform-modern-private-markets.pdf",
+    hosted: true,
+    summary:
+      "Sets out why private markets need a new operating paradigm and how Continuum modernizes treasury, credit facility workflows, accounting infrastructure and technology integration.",
+    points: [
+      "Market context: scale and speed have outpaced infrastructure, credit facilities are now central to liquidity, and technology and data remain the weakest link.",
+      "High-impact advisory areas: treasury modernization, credit facility operating architecture, institutional readiness, and fintech and service provider advisory.",
+      "Differentiators include practitioner-led delivery and vendor-neutral recommendations.",
     ],
   },
   {
@@ -548,56 +621,6 @@ const INSIGHTS: InsightArticle[] = [
       "Key insight: scalability challenges are driven more by data fragmentation and process design than by asset scale.",
       "Deliverables included a service catalog, an architecture and data integration blueprint, and a phased launch timeline.",
     ],
-  },
-  {
-    id: "wp-ai-private-credit",
-    category: "White Papers",
-    title: "AI and the Future of Private Credit Operating Models",
-    date: "October 2026",
-    url: WHITE_PAPERS_FOLDER,
-    hosted: false,
-    summary: "",
-    points: [],
-  },
-  {
-    id: "wp-ai-not-a-bubble",
-    category: "White Papers",
-    title: "AI Is Not a Bubble",
-    date: "January 2026",
-    url: WHITE_PAPERS_FOLDER,
-    hosted: false,
-    summary: "",
-    points: [],
-  },
-  {
-    id: "wp-boutique-vs-larger",
-    category: "White Papers",
-    title: "Boutique vs. Larger Players",
-    date: "January 2026",
-    url: WHITE_PAPERS_FOLDER,
-    hosted: false,
-    summary: "",
-    points: [],
-  },
-  {
-    id: "wp-senior-led",
-    category: "White Papers",
-    title: "Senior-Led Specialist Advisory",
-    date: "January 2026",
-    url: WHITE_PAPERS_FOLDER,
-    hosted: false,
-    summary: "",
-    points: [],
-  },
-  {
-    id: "wp-why-continuum",
-    category: "White Papers",
-    title: "Why Continuum Can Transform Modern Private Markets",
-    date: "January 2026",
-    url: WHITE_PAPERS_FOLDER,
-    hosted: false,
-    summary: "",
-    points: [],
   },
 ];
 
