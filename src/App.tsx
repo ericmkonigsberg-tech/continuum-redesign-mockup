@@ -429,102 +429,198 @@ interface InsightArticle {
   category: Exclude<InsightCategory, "All">;
   title: string;
   date: string;
+  /** Direct link to the PDF when hosted here; otherwise the folder on the current site. */
   url: string;
+  hosted: boolean;
+  summary: string;
+  points: string[];
 }
 
-/* Documents currently published in the Insights library on continuumaltservices.com.
-   Titles are cleaned up from the PDF file names; dates are each file's "last updated" month. */
+const INSIGHTS_BASE = "/continuum-redesign-mockup/insights/";
+
+/* PDFs from the Insights library on continuumaltservices.com, hosted in public/insights.
+   Titles are each document's own heading; summaries are written from the document text;
+   dates are each file's "last updated" month on the current site. */
 const INSIGHTS: InsightArticle[] = [
   {
     id: "wp-ai-private-credit",
     category: "White Papers",
     title: "AI and the Future of Private Credit Operating Models",
     date: "October 2026",
-    url: "https://www.continuumaltservices.com/tools-and-tips/a22a114b-12c6-4752-9585-d68677a7201b",
+    url: INSIGHTS_BASE + "ai-and-the-future-of-private-credit-operating-models.pdf",
+    hosted: true,
+    summary:
+      "Argues that private credit has outgrown linear, headcount-driven operations, and that AI pays off only when embedded in a governed operating platform, not deployed as a standalone assistant.",
+    points: [
+      "AI suits reading credit agreements, notices and borrower packages and proposing structured events; rules engines should still do the calculations and authorized people should still approve.",
+      "Works through operating scenarios including delayed-draw loans, revolvers, amendments, borrowing-base and NAV facilities, NAV close and investor reporting.",
+      "Sets out an illustrative, testable business case and the conditions under which conventional process redesign should take precedence over AI.",
+    ],
   },
   {
-    id: "uc-15bn-pe-fund",
+    id: "uc-private-credit-operating-model",
     category: "Use Cases",
-    title: "$15bn Private Equity Fund: Operating Model Transformation",
+    title: "Private Credit Operating Model Transformation",
     date: "October 2026",
-    url: "https://www.continuumaltservices.com/tools-and-tips/ea6005a3-17b9-491a-9d9e-cbbeaf60c5f2",
+    url: INSIGHTS_BASE + "private-credit-operating-model-transformation.pdf",
+    hosted: true,
+    summary:
+      "A six-week discovery assessment of a private credit manager's middle and back office, aimed at accelerating quarterly NAV and investor reporting across more than 20 funds and vehicles.",
+    points: [
+      "The manager was finalizing quarterly NAV around day 60 and wanted NAV by day 30 and investor reporting by day 45.",
+      "Continuum reviewed NAV close, investment operations, treasury and financing, data and technology architecture, investor reporting, and AI opportunities.",
+      "Outputs included a gap and risk register, target-state architecture alternatives, an AI opportunity and control framework, and a phased roadmap. The document notes that benefits are prospective.",
+    ],
   },
   {
-    id: "uc-10bn-private-credit",
+    id: "uc-fund-administration-platform",
     category: "Use Cases",
-    title: "$10bn Private Credit Fund Transformation",
+    title: "Institutional Fund Administration Platform Transformation",
     date: "October 2026",
-    url: "https://www.continuumaltservices.com/tools-and-tips/ea6005a3-17b9-491a-9d9e-cbbeaf60c5f2",
-  },
-  {
-    id: "uc-global-professional-services",
-    category: "Use Cases",
-    title: "Global Professional Services Firm: Private Markets Operating Model Transformation",
-    date: "October 2026",
-    url: "https://www.continuumaltservices.com/tools-and-tips/ea6005a3-17b9-491a-9d9e-cbbeaf60c5f2",
+    url: INSIGHTS_BASE + "fund-administration-platform-transformation.pdf",
+    hosted: true,
+    summary:
+      "Advisory to a global professional services organization building an institutional fund administration platform for private credit, private equity and real estate managers.",
+    points: [
+      "Workstreams covered platform architecture, technology vendor RFPs, a daily private credit pricing and NAV operating model, and complex client onboarding.",
+      "A central finding: platform design has to come before technology selection, and daily NAV is an operating model challenge, not only an accounting speed problem.",
+      "Continuum recommended a phased, architecture-led strategy. The document notes it does not represent completed implementation outcomes.",
+    ],
   },
   {
     id: "wp-ai-not-a-bubble",
     category: "White Papers",
-    title: "AI Is Not a Bubble",
+    title: "The AI Value Gap Is Not a Bubble: It's an Execution Problem",
     date: "January 2026",
-    url: "https://www.continuumaltservices.com/tools-and-tips/a22a114b-12c6-4752-9585-d68677a7201b",
+    url: INSIGHTS_BASE + "ai-value-gap-is-not-a-bubble.pdf",
+    hosted: true,
+    summary:
+      "Makes the case that the gap between AI investment and realized returns reflects weak execution, not weak technology.",
+    points: [
+      "Three root causes: AI initiatives disconnected from operating models, unclear governance and accountability, and AI treated as a technology program.",
+      "Proposes an execution framework built on operating context, human capability and governance, and outcome-driven deployment.",
+      "Describes three engagement models, from a readiness diagnostic to post-close value creation support.",
+    ],
   },
   {
-    id: "wp-boutique-vs-larger",
+    id: "wp-boutique-advisory",
     category: "White Papers",
-    title: "Boutique vs. Larger Players",
+    title: "The Case for Boutique, Specialist Advisory",
     date: "January 2026",
-    url: "https://www.continuumaltservices.com/tools-and-tips/a22a114b-12c6-4752-9585-d68677a7201b",
+    url: INSIGHTS_BASE + "case-for-boutique-specialist-advisory.pdf",
+    hosted: true,
+    summary:
+      "Explains why private equity and credit platforms are moving from large, generalist consulting firms to senior-led specialist boutiques.",
+    points: [
+      "Traditional consulting relies on large layered teams, long discovery phases and deliverables built for breadth, not action.",
+      "Specialist boutiques concentrate experience: senior practitioners lead and execute the work on narrowly defined operating problems.",
+      "A boutique partner fits best when a platform is scaling faster than its infrastructure or when credit facility, treasury and LP scrutiny are rising.",
+    ],
   },
   {
-    id: "wp-senior-led",
+    id: "wp-senior-led-advisory",
     category: "White Papers",
-    title: "Senior-Led Specialist Advisory",
+    title: "Senior-Led Advisory in Private Markets",
     date: "January 2026",
-    url: "https://www.continuumaltservices.com/tools-and-tips/a22a114b-12c6-4752-9585-d68677a7201b",
+    url: INSIGHTS_BASE + "senior-led-advisory-in-private-markets.pdf",
+    hosted: true,
+    summary:
+      "A short paper on the structural shift from traditional consulting models toward senior-led, specialist advisory focused on execution and accountability.",
+    points: [
+      "Scale, leverage complexity, regulatory scrutiny and LP expectations have raised the bar for operational excellence.",
+      "Traditional engagements often fall short on senior involvement, execution accountability and depth in treasury, fund finance and administrator operations.",
+      "Key focus areas include treasury governance, liquidity visibility, subscription line and NAV facility administration, vendor oversight and data integrity.",
+    ],
   },
   {
     id: "wp-why-continuum",
     category: "White Papers",
     title: "Why Continuum Can Transform Modern Private Markets",
     date: "January 2026",
-    url: "https://www.continuumaltservices.com/tools-and-tips/a22a114b-12c6-4752-9585-d68677a7201b",
+    url: INSIGHTS_BASE + "why-continuum-can-transform-modern-private-markets.pdf",
+    hosted: true,
+    summary:
+      "Sets out why private markets need a new operating paradigm and how Continuum modernizes treasury, credit facility workflows, accounting infrastructure and technology integration.",
+    points: [
+      "Market context: scale and speed have outpaced infrastructure, credit facilities are now central to liquidity, and technology and data remain the weakest link.",
+      "High-impact advisory areas: treasury modernization, credit facility operating architecture, institutional readiness, and fintech and service provider advisory.",
+      "Differentiators include practitioner-led delivery and vendor-neutral recommendations.",
+    ],
   },
   {
-    id: "uc-fund-admin",
+    id: "uc-fund-admin-transitions",
     category: "Use Cases",
-    title: "Fund Administration Use Case",
+    title: "Fund Administrator Onboarding, Transitions & Consolidation",
     date: "January 2026",
-    url: "https://www.continuumaltservices.com/tools-and-tips/ea6005a3-17b9-491a-9d9e-cbbeaf60c5f2",
+    url: INSIGHTS_BASE + "fund-administrator-onboarding-transitions-consolidation.pdf",
+    hosted: true,
+    summary:
+      "How Continuum acts as the independent execution lead when a manager onboards, changes or consolidates fund administrators.",
+    points: [
+      "These projects tend to break down when ownership is fragmented, historical data is migrated without rigorous reconciliation, and parallel runs lack control frameworks.",
+      "Continuum's approach spans transition governance, operating model and control design, data migration and reconciliation, treasury and credit facility continuity, and administrator oversight.",
+      "Typical engagements include first-time onboarding, administrator transitions, multi-administrator consolidations and outsourcing transformations.",
+    ],
   },
   {
-    id: "uc-tier1-asset-manager",
+    id: "uc-global-asset-manager-coo",
     category: "Use Cases",
-    title: "Outsourced Tier 1 Asset Management Firm: $400 Billion Hybrid Private and Liquid Platform",
+    title: "Global Asset Manager: COO & Strategic Operations Consulting",
     date: "January 2026",
-    url: "https://www.continuumaltservices.com/tools-and-tips/ea6005a3-17b9-491a-9d9e-cbbeaf60c5f2",
+    url: INSIGHTS_BASE + "global-asset-manager-coo-strategic-operations.pdf",
+    hosted: true,
+    summary:
+      "COO-level operational leadership and strategic consulting for a tier-one global asset manager's alternatives platform, spanning hedge funds and private and liquid credit.",
+    points: [
+      "The mandate combined hands-on oversight of all non-investment functions with a front-to-back redesign of the operating model.",
+      "Work included a profitability and scale analysis, vendor RFPs, administrator consolidation and the launch of new investment vehicles.",
+      "Key insight: operational complexity and fragmented vendor models, more than asset scale, drove cost and control burden.",
+    ],
   },
   {
-    id: "uc-fintech-private-debt",
+    id: "uc-service-platform-assessment",
     category: "Use Cases",
-    title: "Outsourced Fintech Service Provider Supporting a $400 Billion Private Debt Firm",
+    title: "Independent Operational & Accounting Assessment of a Private Equity Service Platform",
     date: "January 2026",
-    url: "https://www.continuumaltservices.com/tools-and-tips/ea6005a3-17b9-491a-9d9e-cbbeaf60c5f2",
+    url: INSIGHTS_BASE + "private-equity-service-platform-assessment.pdf",
+    hosted: true,
+    summary:
+      "An end-to-end operational and accounting assessment of an outsourced, technology-enabled service provider supporting a large institutional private credit program.",
+    points: [
+      "The review covered front-to-back workflows, from security master and trade capture through reconciliations, accruals, NAV close and financial reporting support.",
+      "Recurring breaks came mainly from delayed or incomplete information from external dependencies, not from asset scale.",
+      "Deliverables included a reconciliation and exception analysis, operating-model recommendations, and an automation and control roadmap.",
+    ],
   },
   {
-    id: "uc-25bn-private-credit",
+    id: "uc-credit-technology-diligence",
     category: "Use Cases",
-    title: "$25 Billion Private Credit Firm",
+    title: "Commercial & Operating Diligence of Credit-Technology Platforms",
     date: "January 2026",
-    url: "https://www.continuumaltservices.com/tools-and-tips/ea6005a3-17b9-491a-9d9e-cbbeaf60c5f2",
+    url: INSIGHTS_BASE + "credit-technology-platform-diligence.pdf",
+    hosted: true,
+    summary:
+      "Independent commercial, product and operating-model diligence for a global private equity sponsor on two technology-enabled service providers in the private credit ecosystem.",
+    points: [
+      "Continuum decomposed end-to-end workflows, including facility onboarding, servicing, covenant testing, valuation and reporting.",
+      "The assessment compared pure software and hybrid service models, cost-to-serve, revenue durability and competitive defensibility.",
+      "Key insight: operational complexity, not asset volume, drives defensibility in private credit infrastructure.",
+    ],
   },
   {
-    id: "uc-fintech-platform",
+    id: "uc-fintech-platform-advisory",
     category: "Use Cases",
-    title: "Fintech Outsourced Platform Advisory",
+    title: "Advisory to a Start-Up Fintech Outsourced Investment Operations Platform",
     date: "January 2026",
-    url: "https://www.continuumaltservices.com/tools-and-tips/ea6005a3-17b9-491a-9d9e-cbbeaf60c5f2",
+    url: INSIGHTS_BASE + "fintech-outsourced-operations-platform-advisory.pdf",
+    hosted: true,
+    summary:
+      "Advisory support for the design, launch and positioning of a start-up fintech and outsourcing platform serving institutional alternative investment clients.",
+    points: [
+      "Scope covered the target operating model, the service offering, system architecture and data strategy, dashboards and client portal design, and an AI roadmap.",
+      "Key insight: scalability challenges are driven more by data fragmentation and process design than by asset scale.",
+      "Deliverables included a service catalog, an architecture and data integration blueprint, and a phased launch timeline.",
+    ],
   },
 ];
 
@@ -634,6 +730,8 @@ function ContinuumIntroOverlay({
         alignItems: "center",
         justifyContent: "flex-start",
         paddingTop: isMobile ? "72px" : "104px",
+        paddingLeft: isMobile ? 0 : "clamp(24px, 4vw, 64px)",
+        paddingRight: isMobile ? 0 : "clamp(24px, 4vw, 64px)",
         boxSizing: "border-box",
       }}
     >
@@ -716,6 +814,9 @@ function ContinuumIntroOverlay({
       <div
         style={{
           width: "100%",
+          /* Match the page content column (innerStyle), not the full screen */
+          maxWidth: isMobile ? "none" : "calc(1320px - 2 * clamp(24px, 4vw, 64px))",
+          borderRadius: isMobile ? 0 : "6px",
           backgroundColor: BRAND.navyDeep,
           borderTop: `1px solid ${BRAND.navySoft}`,
           borderBottom: `1px solid ${BRAND.navySoft}`,
@@ -1234,10 +1335,10 @@ function AiGovernanceVisual({ isMobile }: { isMobile: boolean }) {
 
 function TechLoopVisual() {
   const steps = [
-    { x: 260, y: 42, title: "DECIDE", sub: "Smarter decisions with governed insights" },
-    { x: 430, y: 126, title: "ACT", sub: "Automate & execute with confidence" },
-    { x: 260, y: 210, title: "MEASURE", sub: "Monitor controls & continuously improve" },
-    { x: 90, y: 126, title: "INTEGRATE", sub: "Unify systems & golden-source data" },
+    { x: 260, y: 40, title: "DECIDE", sub: ["Smarter decisions", "with governed insights"] },
+    { x: 436, y: 126, title: "ACT", sub: ["Automate & execute", "with confidence"] },
+    { x: 260, y: 212, title: "MEASURE", sub: ["Monitor controls &", "continuously improve"] },
+    { x: 84, y: 126, title: "INTEGRATE", sub: ["Unify systems &", "golden-source data"] },
   ];
   return (
     <div
@@ -1304,10 +1405,10 @@ function TechLoopVisual() {
         {steps.map((s) => (
           <g key={s.title} transform={`translate(${s.x}, ${s.y})`}>
             <rect
-              x="-86"
-              y="-24"
-              width="172"
-              height="48"
+              x="-78"
+              y="-31"
+              width="156"
+              height="62"
               rx="4"
               fill={BRAND.grayBg}
               stroke={BRAND.navy}
@@ -1315,7 +1416,7 @@ function TechLoopVisual() {
             />
             <text
               x="0"
-              y="-4"
+              y="-11"
               textAnchor="middle"
               fill={BRAND.navy}
               fontSize="11"
@@ -1325,9 +1426,19 @@ function TechLoopVisual() {
             >
               {s.title}
             </text>
-            <text x="0" y="13" textAnchor="middle" fill={BRAND.muted} fontSize="9.5" fontFamily={SANS}>
-              {s.sub}
-            </text>
+            {s.sub.map((line, idx) => (
+              <text
+                key={line}
+                x="0"
+                y={6 + idx * 13}
+                textAnchor="middle"
+                fill={BRAND.muted}
+                fontSize="9.5"
+                fontFamily={SANS}
+              >
+                {line}
+              </text>
+            ))}
           </g>
         ))}
       </svg>
@@ -2839,11 +2950,11 @@ export default function ContinuumRedesignMockup() {
                           {article.title}
                         </h3>
                         <p style={{ fontSize: "12.5px", color: BRAND.muted, lineHeight: 1.55, margin: 0 }}>
-                          PDF · Continuum Insights library
+                          {article.summary}
                         </p>
                       </div>
                       <div style={{ fontSize: "12px", fontWeight: 600, color: BRAND.blue }}>
-                        View document →
+                        Read summary →
                       </div>
                     </div>
                   ))}
@@ -3838,25 +3949,88 @@ export default function ContinuumRedesignMockup() {
                       Published {activeInsight.date} · PDF
                     </div>
 
-                    <p
-                      style={{
-                        fontSize: "14px",
-                        lineHeight: 1.7,
-                        color: BRAND.ink,
-                        margin: "0 0 14px 0",
-                      }}
-                    >
-                      This document is published in the Insights library on the current Continuum
-                      site. A short summary can be added here once it is written from the document.
-                    </p>
-                    <a
-                      href={activeInsight.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      style={{ fontSize: "13px", fontWeight: 600, color: BRAND.blue }}
-                    >
-                      Open in the Insights library ↗
-                    </a>
+                    {activeInsight.hosted ? (
+                      <>
+                        <p
+                          style={{
+                            fontSize: "14px",
+                            lineHeight: 1.7,
+                            color: BRAND.ink,
+                            margin: "0 0 14px 0",
+                          }}
+                        >
+                          {activeInsight.summary}
+                        </p>
+                        <div
+                          style={{
+                            backgroundColor: BRAND.white,
+                            border: `1px solid ${BRAND.border}`,
+                            borderLeft: `3px solid ${BRAND.navy}`,
+                            borderRadius: "4px",
+                            padding: "16px",
+                            margin: "0 0 16px 0",
+                          }}
+                        >
+                          <div
+                            style={{
+                              fontSize: "11.5px",
+                              fontWeight: 700,
+                              textTransform: "uppercase",
+                              letterSpacing: "0.08em",
+                              color: BRAND.navy,
+                              marginBottom: "8px",
+                            }}
+                          >
+                            Key Points
+                          </div>
+                          <ul
+                            style={{
+                              margin: 0,
+                              paddingLeft: "18px",
+                              fontSize: "13px",
+                              lineHeight: 1.6,
+                              color: BRAND.muted,
+                            }}
+                          >
+                            {activeInsight.points.map((t) => (
+                              <li key={t} style={{ marginBottom: "6px" }}>
+                                {t}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <a
+                          href={activeInsight.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          style={{ fontSize: "13px", fontWeight: 600, color: BRAND.blue }}
+                        >
+                          Open the PDF ↗
+                        </a>
+                      </>
+                    ) : (
+                      <>
+                        <p
+                          style={{
+                            fontSize: "14px",
+                            lineHeight: 1.7,
+                            color: BRAND.ink,
+                            margin: "0 0 14px 0",
+                          }}
+                        >
+                          Summary and direct link to follow once this document is added. For now
+                          it is available in the Insights library on the current Continuum site.
+                        </p>
+                        <a
+                          href={activeInsight.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          style={{ fontSize: "13px", fontWeight: 600, color: BRAND.blue }}
+                        >
+                          Open in the Insights library ↗
+                        </a>
+                      </>
+                    )}
 
                     <div style={{ marginTop: "20px" }}>
                       <button
