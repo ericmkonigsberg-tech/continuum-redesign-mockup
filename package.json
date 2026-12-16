@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node tools/make-routes.mjs mockup dist && vite build --mode sitepreview --outDir dist/live --emptyOutDir && node tools/make-routes.mjs sitepreview dist/live",
+    "build": "tsc -b && vite build && node tools/make-routes.mjs mockup dist && vite build --mode sitepreview --outDir dist/live --emptyOutDir && node tools/make-routes.mjs sitepreview dist/live && vite build --mode v2 --outDir dist/v2 --emptyOutDir && node tools/make-routes.mjs v2 dist/v2",
     "preview": "vite preview",
     "build:site": "tsc -b && vite build --mode site --outDir dist-site --emptyOutDir && node tools/make-routes.mjs site dist-site"
   },
