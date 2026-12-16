@@ -5,6 +5,8 @@ import ROUTES from "./routes.json";
 /* Where the site is served from ("/" on its own domain) and whether this is the mock-up or the production build. */
 const BASE = import.meta.env.BASE_URL;
 const IS_MOCKUP = import.meta.env.VITE_SITE_MODE !== "production";
+/* Version 2 of the mock-up uses the more open page layouts. */
+const OPEN_LAYOUT = import.meta.env.VITE_LAYOUT === "open";
 
 type PageId = "home" | "services" | "partnerships" | "team" | "insights" | "contact" | "privacy" | "terms";
 type ViewportMode = "desktop" | "mobile";
@@ -2359,7 +2361,7 @@ export default function ContinuumRedesignMockup() {
             gap: "12px",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
             <span
               style={{
                 fontWeight: 700,
@@ -2370,8 +2372,32 @@ export default function ContinuumRedesignMockup() {
             >
               Redesign Mock-Up
             </span>
-            <span style={{ color: "#CBD5E1" }}>
-              Continuum Alternative Services · With Logo Intro Reveal
+            <span style={{ color: "#CBD5E1" }}>Continuum Alternative Services</span>
+            {/* Switch between the two versions of the mock-up */}
+            <span style={{ display: "inline-flex", gap: "4px", marginLeft: "4px" }}>
+              {[
+                { label: "Version 1", current: !OPEN_LAYOUT, href: OPEN_LAYOUT ? BASE.replace(/v2\/$/, "") : BASE },
+                { label: "Version 2", current: OPEN_LAYOUT, href: OPEN_LAYOUT ? BASE : `${BASE}v2/` },
+              ].map((version) => (
+                <a
+                  key={version.label}
+                  href={version.href}
+                  aria-current={version.current ? "page" : undefined}
+                  style={{
+                    padding: "3px 9px",
+                    borderRadius: "999px",
+                    fontSize: "11px",
+                    fontWeight: 700,
+                    whiteSpace: "nowrap",
+                    textDecoration: "none",
+                    border: `1px solid ${version.current ? BRAND.blueLight : "#334155"}`,
+                    backgroundColor: version.current ? BRAND.blueLight : "transparent",
+                    color: version.current ? BRAND.navy : BRAND.white,
+                  }}
+                >
+                  {version.label}
+                </a>
+              ))}
             </span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
@@ -3282,7 +3308,7 @@ export default function ContinuumRedesignMockup() {
         )}
 
         {/* ==================== SERVICES PAGE ==================== */}
-        {page === "services" && (
+        {page === "services" && !OPEN_LAYOUT && (
           <main style={bandPad}>
             <div style={innerStyle}>
               <div style={eyebrowStyle}>Advisory Services</div>
@@ -3766,6 +3792,548 @@ export default function ContinuumRedesignMockup() {
                 </div>
               </div>
             </div>
+          </main>
+        )}
+
+        {/* ==================== SERVICES PAGE, VERSION 2 (open layout) ==================== */}
+        {page === "services" && OPEN_LAYOUT && (
+          <main>
+            {/* Page heading and the service switcher */}
+            <section style={{ ...bandPad, paddingBottom: isMobile ? "16px" : "24px", textAlign: "center" }}>
+              <div style={innerStyle}>
+                <div style={{ ...eyebrowStyle, justifyContent: "center" }}>Advisory Services</div>
+                <h1
+                  style={{
+                    fontFamily: SERIF,
+                    fontSize: isMobile ? "28px" : "44px",
+                    lineHeight: 1.15,
+                    color: BRAND.navy,
+                    margin: "0 auto 14px auto",
+                    maxWidth: "860px",
+                  }}
+                >
+                  Advisory Services Across the Private Markets Platform
+                </h1>
+                <p
+                  style={{
+                    fontSize: isMobile ? "15px" : "18px",
+                    color: BRAND.muted,
+                    lineHeight: 1.55,
+                    margin: 0,
+                  }}
+                >
+                  Select a service to see its capabilities.
+                </p>
+              </div>
+            </section>
+
+            <div
+              style={{
+                position: "sticky",
+                top: 0,
+                zIndex: 5,
+                backgroundColor: BRAND.white,
+                borderBottom: `1px solid ${BRAND.border}`,
+                padding: isMobile ? "10px 0" : "14px 0",
+              }}
+            >
+              <div
+                style={{
+                  ...innerStyle,
+                  display: "flex",
+                  flexWrap: isMobile ? "nowrap" : "wrap",
+                  overflowX: isMobile ? "auto" : "visible",
+                  justifyContent: isMobile ? "flex-start" : "center",
+                  gap: "8px",
+                }}
+              >
+                {SERVICES.map((svc) => {
+                  const active = svc.id === activeService.id;
+                  return (
+                    <button
+                      key={svc.id}
+                      onClick={() => selectService(svc.id)}
+                      aria-pressed={active}
+                      /* On a phone the switcher scrolls sideways: keep the selected service in view */
+                      ref={
+                        active && isMobile
+                          ? (el: HTMLButtonElement | null) => el?.scrollIntoView({ inline: "center", block: "nearest" })
+                          : undefined
+                      }
+                      style={{
+                        flexShrink: 0,
+                        padding: isMobile ? "8px 14px" : "9px 18px",
+                        borderRadius: "999px",
+                        border: `1px solid ${active ? BRAND.navy : BRAND.borderStrong}`,
+                        backgroundColor: active ? BRAND.navy : BRAND.white,
+                        color: active ? BRAND.white : BRAND.navy,
+                        fontSize: isMobile ? "13px" : "14px",
+                        fontWeight: 600,
+                        cursor: "pointer",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {svc.title}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* The selected service: headline and introduction */}
+            <section
+              style={{
+                paddingTop: isMobile ? "32px" : "64px",
+                paddingBottom: isMobile ? "32px" : "64px",
+                textAlign: "center",
+              }}
+            >
+              <div style={innerStyle}>
+                <div
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "10px",
+                    marginBottom: "14px",
+                  }}
+                >
+                  <div
+                    style={{
+                      width: "40px",
+                      height: "40px",
+                      borderRadius: "50%",
+                      backgroundColor: BRAND.blueSoft,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <CapabilityIcon id={activeService.id} />
+                  </div>
+                  <div style={{ ...eyebrowStyle, marginBottom: 0 }}>
+                    {activeService.fullTitle || activeService.title}
+                  </div>
+                </div>
+                <h2
+                  style={{
+                    fontFamily: SERIF,
+                    fontSize: isMobile ? "26px" : "40px",
+                    lineHeight: 1.18,
+                    color: BRAND.navy,
+                    margin: "0 auto 18px auto",
+                    maxWidth: "900px",
+                  }}
+                >
+                  {activeService.headline}
+                </h2>
+                {activeService.intro.map((para) => (
+                  <p
+                    key={para}
+                    style={{
+                      fontSize: isMobile ? "16px" : "18px",
+                      lineHeight: 1.65,
+                      color: BRAND.ink,
+                      margin: "0 auto 14px auto",
+                      maxWidth: "800px",
+                    }}
+                  >
+                    {para}
+                  </p>
+                ))}
+
+                {activeService.benefits && (
+                  <div
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(4, 1fr)",
+                      gap: isMobile ? "10px" : "16px",
+                      margin: "28px auto 0 auto",
+                      maxWidth: "1040px",
+                      textAlign: "left",
+                    }}
+                  >
+                    {activeService.benefits.map(([title, text]) => (
+                      <div
+                        key={title}
+                        style={{
+                          backgroundColor: BRAND.navy,
+                          color: BRAND.white,
+                          borderRadius: "10px",
+                          padding: isMobile ? "14px" : "20px",
+                        }}
+                      >
+                        <div style={{ fontFamily: SERIF, fontSize: isMobile ? "16px" : "19px", fontWeight: 700 }}>
+                          {title}
+                        </div>
+                        <div style={{ fontSize: "13.5px", lineHeight: 1.5, color: "#CBD5E1", marginTop: "6px" }}>
+                          {text}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {activeService.id === "technology-data" && (
+                  <div style={{ margin: "28px auto 0 auto", maxWidth: "760px", textAlign: "left" }}>
+                    {isMobile ? (
+                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
+                        {TECH_CYCLE.map(([title, text]) => (
+                          <div
+                            key={title}
+                            style={{
+                              backgroundColor: BRAND.white,
+                              border: `1px solid ${BRAND.navy}`,
+                              borderRadius: "8px",
+                              padding: "12px",
+                            }}
+                          >
+                            <div
+                              style={{
+                                fontSize: "12px",
+                                fontWeight: 700,
+                                letterSpacing: "0.06em",
+                                color: BRAND.navy,
+                                marginBottom: "4px",
+                              }}
+                            >
+                              {title}
+                            </div>
+                            <div style={{ fontSize: "12.5px", lineHeight: 1.5, color: BRAND.muted }}>{text}</div>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <TechLoopVisual />
+                    )}
+                  </div>
+                )}
+              </div>
+            </section>
+
+            {/* Capabilities */}
+            <section
+              style={{
+                backgroundColor: BRAND.grayBg,
+                paddingTop: isMobile ? "32px" : "64px",
+                paddingBottom: isMobile ? "32px" : "64px",
+              }}
+            >
+              <div style={innerStyle}>
+                <h3
+                  style={{
+                    fontFamily: SERIF,
+                    fontSize: isMobile ? "22px" : "30px",
+                    lineHeight: 1.2,
+                    color: BRAND.navy,
+                    textAlign: "center",
+                    margin: isMobile ? "0 0 20px 0" : "0 0 36px 0",
+                  }}
+                >
+                  {activeService.capsHeading}
+                </h3>
+                <div
+                  style={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    justifyContent: "center",
+                    gap: isMobile ? "14px" : "22px",
+                  }}
+                >
+                  {activeService.caps.map((cap, idx) => (
+                    <div
+                      key={cap.title}
+                      style={{
+                        backgroundColor: BRAND.white,
+                        border: `1px solid ${BRAND.border}`,
+                        borderRadius: "12px",
+                        padding: isMobile ? "20px" : "26px",
+                        boxSizing: "border-box",
+                        /* Three to a row (four for the eight diligence dimensions); a short last row is centred */
+                        width: isMobile
+                          ? "100%"
+                          : activeService.caps.length === 8
+                            ? "calc((100% - 66px) / 4)"
+                            : "calc((100% - 44px) / 3)",
+                      }}
+                    >
+                      <div
+                        style={{
+                          width: "34px",
+                          height: "34px",
+                          borderRadius: "50%",
+                          backgroundColor: BRAND.blue,
+                          color: BRAND.white,
+                          fontSize: "14px",
+                          fontWeight: 700,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          marginBottom: "14px",
+                        }}
+                      >
+                        {idx + 1}
+                      </div>
+                      <h4
+                        style={{
+                          fontFamily: SERIF,
+                          fontSize: isMobile ? "18px" : "20px",
+                          lineHeight: 1.3,
+                          color: BRAND.navy,
+                          margin: "0 0 10px 0",
+                        }}
+                      >
+                        {cap.title}
+                      </h4>
+                      {cap.desc && (
+                        <p
+                          style={{
+                            fontSize: "15px",
+                            lineHeight: 1.6,
+                            color: BRAND.muted,
+                            margin: cap.bullets.length ? "0 0 10px 0" : 0,
+                          }}
+                        >
+                          {cap.desc}
+                        </p>
+                      )}
+                      {cap.bullets.length > 0 && (
+                        <ul
+                          style={{
+                            margin: 0,
+                            paddingLeft: "18px",
+                            fontSize: "14.5px",
+                            lineHeight: 1.6,
+                            color: BRAND.muted,
+                          }}
+                        >
+                          {cap.bullets.map((b) => (
+                            <li key={b} style={{ marginBottom: "6px" }}>
+                              {b}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* Process */}
+            {activeService.process && (
+              <section
+                style={{
+                  paddingTop: isMobile ? "32px" : "64px",
+                  paddingBottom: isMobile ? "32px" : "64px",
+                }}
+              >
+                <div style={innerStyle}>
+                  <h3
+                    style={{
+                      fontFamily: SERIF,
+                      fontSize: isMobile ? "22px" : "30px",
+                      lineHeight: 1.2,
+                      color: BRAND.navy,
+                      textAlign: "center",
+                      margin: isMobile ? "0 0 20px 0" : "0 0 36px 0",
+                    }}
+                  >
+                    {activeService.processHeading}
+                  </h3>
+                  <ol
+                    style={{
+                      listStyle: "none",
+                      margin: "0 auto",
+                      padding: 0,
+                      maxWidth: "1080px",
+                      display: "grid",
+                      gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
+                      gap: isMobile ? "18px" : "32px 40px",
+                    }}
+                  >
+                    {activeService.process.map(([step, text], idx) => (
+                      <li key={step} style={{ display: "flex", gap: "14px", alignItems: "flex-start" }}>
+                        <div
+                          style={{
+                            flexShrink: 0,
+                            width: "40px",
+                            height: "40px",
+                            borderRadius: "50%",
+                            backgroundColor: BRAND.navy,
+                            color: BRAND.white,
+                            fontSize: "16px",
+                            fontWeight: 700,
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                          }}
+                        >
+                          {idx + 1}
+                        </div>
+                        <div>
+                          <div
+                            style={{
+                              fontSize: "17px",
+                              fontWeight: 700,
+                              color: BRAND.navy,
+                              marginBottom: "4px",
+                            }}
+                          >
+                            {step}
+                          </div>
+                          <div style={{ fontSize: "15px", lineHeight: 1.55, color: BRAND.muted }}>{text}</div>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </section>
+            )}
+
+            {/* The value we deliver */}
+            {activeService.value && (
+              <section
+                style={{
+                  backgroundColor: BRAND.navy,
+                  color: BRAND.white,
+                  paddingTop: isMobile ? "32px" : "56px",
+                  paddingBottom: isMobile ? "32px" : "56px",
+                }}
+              >
+                <div style={innerStyle}>
+                  <h3
+                    style={{
+                      fontFamily: SERIF,
+                      fontSize: isMobile ? "22px" : "30px",
+                      textAlign: "center",
+                      margin: isMobile ? "0 0 18px 0" : "0 0 28px 0",
+                    }}
+                  >
+                    The Value We Deliver
+                  </h3>
+                  <ul
+                    style={{
+                      listStyle: "none",
+                      margin: "0 auto",
+                      padding: 0,
+                      maxWidth: "920px",
+                      display: "grid",
+                      gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
+                      gap: isMobile ? "10px" : "14px 48px",
+                      fontSize: isMobile ? "15.5px" : "17px",
+                      lineHeight: 1.45,
+                    }}
+                  >
+                    {activeService.value.map((v) => (
+                      <li key={v} style={{ display: "flex", gap: "10px", alignItems: "flex-start" }}>
+                        <span aria-hidden="true" style={{ color: BRAND.blueLight, fontWeight: 700 }}>
+                          ✓
+                        </span>
+                        <span>{v}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </section>
+            )}
+
+            {/* Related insights and the next step */}
+            <section
+              style={{
+                paddingTop: isMobile ? "32px" : "64px",
+                paddingBottom: isMobile ? "36px" : "72px",
+                textAlign: "center",
+              }}
+            >
+              <div style={innerStyle}>
+                {activeService.related && (
+                  <div style={{ margin: "0 auto 40px auto", maxWidth: "920px" }}>
+                    <div style={{ ...eyebrowStyle, justifyContent: "center", marginBottom: "14px" }}>Related Insights</div>
+                    <div
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns:
+                          isMobile || activeService.related.length === 1 ? "1fr" : "1fr 1fr",
+                        gap: "16px",
+                        textAlign: "left",
+                      }}
+                    >
+                      {INSIGHTS.filter((a) => activeService.related?.includes(a.id)).map((article) => (
+                        <button
+                          key={article.id}
+                          onClick={() => {
+                            setSelectedInsightId(article.id);
+                            setInsightFilter("All");
+                            navigate("insights");
+                          }}
+                          style={{
+                            textAlign: "left",
+                            backgroundColor: BRAND.white,
+                            border: `1px solid ${BRAND.border}`,
+                            borderLeft: `3px solid ${BRAND.blue}`,
+                            borderRadius: "8px",
+                            padding: "16px 18px",
+                            cursor: "pointer",
+                          }}
+                        >
+                          <div
+                            style={{
+                              fontSize: "11px",
+                              fontWeight: 700,
+                              letterSpacing: "0.06em",
+                              textTransform: "uppercase",
+                              color: BRAND.blue,
+                              marginBottom: "6px",
+                            }}
+                          >
+                            {article.category === "Use Cases" ? "Use Case" : "White Paper"}
+                          </div>
+                          <div
+                            style={{
+                              fontFamily: SERIF,
+                              fontSize: "16px",
+                              lineHeight: 1.35,
+                              color: BRAND.navy,
+                            }}
+                          >
+                            {article.title} →
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <h3
+                  style={{
+                    fontFamily: SERIF,
+                    fontSize: isMobile ? "22px" : "28px",
+                    color: BRAND.navy,
+                    margin: "0 0 16px 0",
+                  }}
+                >
+                  Talk to us about {activeService.title}
+                </h3>
+                <button
+                  onClick={() => {
+                    setFormTopic(activeService.title);
+                    navigate("contact");
+                  }}
+                  style={{
+                    backgroundColor: BRAND.navy,
+                    color: BRAND.white,
+                    border: "none",
+                    borderRadius: "999px",
+                    padding: "14px 28px",
+                    fontSize: "15px",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  Start a Conversation →
+                </button>
+              </div>
+            </section>
           </main>
         )}
 
