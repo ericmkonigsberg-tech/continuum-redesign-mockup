@@ -1,8 +1,35 @@
 import { useCallback, useEffect, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { LOGO_RIBBONS, LOGO_SIZE } from "./logoShapes";
+import ROUTES from "./routes.json";
+
+/* Where the site is served from ("/" on its own domain) and whether this is the mock-up or the production build. */
+const BASE = import.meta.env.BASE_URL;
+const IS_MOCKUP = import.meta.env.VITE_SITE_MODE !== "production";
 
 type PageId = "home" | "services" | "partnerships" | "team" | "insights" | "contact" | "privacy" | "terms";
 type ViewportMode = "desktop" | "mobile";
+
+/* ---- Page addresses: every page, and every advisory service, has its own address ---- */
+const PAGE_ROUTES = ROUTES.pages as Record<PageId, { path: string; title: string; description: string }>;
+const SERVICE_ROUTES = ROUTES.services as Record<string, { slug: string; title: string; description: string }>;
+
+function pathFor(page: PageId, serviceId?: string): string {
+  const pagePath = PAGE_ROUTES[page].path;
+  const servicePath = page === "services" && serviceId && SERVICE_ROUTES[serviceId] ? `/${SERVICE_ROUTES[serviceId].slug}` : "";
+  return BASE + (pagePath ? `${pagePath}${servicePath}/` : "");
+}
+
+function readLocation(): { page: PageId; serviceId?: string } {
+  const path = window.location.pathname;
+  const rest = (path.startsWith(BASE) ? path.slice(BASE.length) : path.replace(/^\//, "")).replace(/\/+$/, "");
+  const [first = "", second] = rest.split("/");
+  const page = (Object.keys(PAGE_ROUTES) as PageId[]).find((id) => PAGE_ROUTES[id].path === first) ?? "home";
+  const serviceId =
+    page === "services" && second
+      ? Object.keys(SERVICE_ROUTES).find((id) => SERVICE_ROUTES[id].slug === second)
+      : undefined;
+  return { page, serviceId };
+}
 type PillarKey = "data" | "processes" | "technology" | "people";
 type InsightCategory = "All" | "White Papers" | "Use Cases";
 
@@ -691,7 +718,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     initials: "JW",
     accent: "#1D63B8",
     photoUrl:
-      "/continuum-redesign-mockup/team/jim-wilk.jpg",
+      BASE + "team/jim-wilk.jpg",
     bio: [
       "Jim Wilk is the Founder of Continuum Alternative Services, where he advises private equity sponsors, private credit funds, and alternative investment managers on operating model transformation, NAV process acceleration, treasury and liquidity optimization, administrator oversight, and technology and data modernization.",
       "Jim brings more than 20 years of experience in private markets operations and treasury, designing and leading institutional-grade operating platforms for private equity, private credit, and other alternative investment strategies. He works with firm leadership and investors to drive scale, control risk, and deliver investor-ready insights.",
@@ -708,7 +735,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     initials: "KA",
     accent: "#2563EB",
     photoUrl:
-      "/continuum-redesign-mockup/team/kelly-adams.jpg",
+      BASE + "team/kelly-adams.jpg",
     bio: [
       "Kelly Adams is a Senior Advisor at Continuum Alternative Services, where he focuses on data governance, technology strategy, platform transformation, and AI-enabled solutions across private markets and alternative investment platforms.",
       "Kelly brings more than 40 years of experience across asset management, financial technology, software development, and data architecture. Throughout his career, he has held senior technology and data leadership roles at Aflac Global Investments, AIG, FX Concepts, Indus Valley Partners, Deutsche Bank, and Morgan Stanley.",
@@ -725,7 +752,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     initials: "AA",
     accent: "#1A325C",
     photoUrl:
-      "/continuum-redesign-mockup/team/adam-alesandro.jpg",
+      BASE + "team/adam-alesandro.jpg",
     bio: [
       "Adam Alesandro is a Strategic Technology Advisor to Continuum Alternative Services and Founder and Principal of Elevenscale, where he focuses on technology strategy, platform architecture, data infrastructure, engineering, automation, and AI-enabled solutions across private markets and alternative investment platforms.",
       "Adam brings more than 20 years of alternative investment technology experience across private equity, private credit, hedge funds, and fund administration. Throughout his career, he has held senior technology leadership roles spanning technology strategy, platform development, systems architecture, data management, integrations, and application development.",
@@ -743,7 +770,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     initials: "EK",
     accent: "#1D63B8",
     photoUrl:
-      "/continuum-redesign-mockup/team/eric-konigsberg.jpg",
+      BASE + "team/eric-konigsberg.jpg",
     bio: [
       "Eric Konigsberg is a Senior Advisor at Continuum Alternative Services, where he focuses on alternative investments, operating-model transformation, investment and operational diligence, and the development of scalable private markets and investment-management platforms.",
       "Eric brings more than 20 years of experience across asset management, alternative investments, investment risk, product development, and business transformation. Throughout his career, he has worked across hedge funds, private equity, private credit, family office, and institutional investment platforms, combining investment expertise with deep experience building the infrastructure, governance, and operating capabilities required to support growth.",
@@ -760,7 +787,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     initials: "ST",
     accent: "#233F70",
     photoUrl:
-      "/continuum-redesign-mockup/team/stuart-thomson.jpg",
+      BASE + "team/stuart-thomson.jpg",
     bio: [
       "Stuart Thomson is a Senior Advisor at Continuum Alternative Services, where he focuses on investment technology, operating-model transformation, platform implementation, and operations across private markets and the broader investment-management industry.",
       "Stuart brings more than 30 years of investment-management technology and operations experience across consulting firms, asset managers, and software vendors. Throughout his career, he has worked across front-, middle-, and back-office functions, with deep expertise in portfolio accounting, performance measurement, data integration, enterprise technology platforms, and program leadership.",
@@ -779,7 +806,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     initials: "MJ",
     accent: "#1D63B8",
     photoUrl:
-      "/continuum-redesign-mockup/team/michael-james.jpg",
+      BASE + "team/michael-james.jpg",
     bio: [
       "Michael F. James is a Senior Advisor at Continuum Alternative Services, where he focuses on fund accounting, financial reporting, operational transformation, and technology-enabled solutions for private markets and the broader investment-management industry.",
       "Michael brings more than 20 years of experience within asset management and capital markets, with deep expertise in fund accounting, financial reporting, and the implementation of technology solutions. Throughout his career, he has led multiple work streams for operational functions and technology initiatives at many of the most complex and prestigious firms in the alternative investment industry, partnering with CFOs, COOs, and CTOs to deliver practical solutions to critical business needs.",
@@ -877,7 +904,7 @@ interface InsightArticle {
   points: string[];
 }
 
-const INSIGHTS_BASE = "/continuum-redesign-mockup/insights/";
+const INSIGHTS_BASE = BASE + "insights/";
 
 /* PDFs from the Insights library on continuumaltservices.com, hosted in public/insights.
    Titles are each document's own heading; summaries are written from the document text;
@@ -1093,9 +1120,9 @@ const CASE_VIGNETTES = [
 /* ==================== REBUILT ORIGINAL CONTINUUM VISUALS ==================== */
 
 /* The Continuum logo, supplied by the Founder. Replace public/logo.png to update it everywhere. */
-const LOGO_URL = "/continuum-redesign-mockup/logo.png";
+const LOGO_URL = BASE + "logo.png";
 /* The same logo without the word in its centre, for small placements beside the firm name. */
-const LOGO_ICON_URL = "/continuum-redesign-mockup/logo-icon.png";
+const LOGO_ICON_URL = BASE + "logo-icon.png";
 
 function ContinuumEmblem({ size = 34, inverted = false }: { size?: number; inverted?: boolean }) {
   if (inverted) {
@@ -2107,7 +2134,7 @@ const LEGAL_PAGES: Record<"privacy" | "terms", { title: string; intro: string; s
 };
 
 export default function ContinuumRedesignMockup() {
-  const [page, setPage] = useState<PageId>("home");
+  const [page, setPage] = useState<PageId>(() => readLocation().page);
   const [viewport, setViewport] = useState<ViewportMode>("desktop");
   const [showIntro, setShowIntro] = useState<boolean>(() => {
     // Play the intro on each arrival at the site, but not when the page is simply reloaded.
@@ -2131,7 +2158,9 @@ export default function ContinuumRedesignMockup() {
     window.addEventListener("pageshow", onPageShow);
     return () => window.removeEventListener("pageshow", onPageShow);
   }, []);
-  const [selectedServiceId, setSelectedServiceId] = useState<string>(SERVICES[0].id);
+  const [selectedServiceId, setSelectedServiceId] = useState<string>(
+    () => readLocation().serviceId ?? SERVICES[0].id,
+  );
   const [selectedMemberIdx, setSelectedMemberIdx] = useState<number>(0);
   const [activePillar, setActivePillar] = useState<PillarKey>("data");
   const [insightFilter, setInsightFilter] = useState<InsightCategory>("All");
@@ -2158,6 +2187,8 @@ export default function ContinuumRedesignMockup() {
   }, []);
 
   const isMobile = narrowScreen || viewport === "mobile";
+  // The framed phone preview is only for viewing the phone layout on a wide screen
+  const framedPreview = !narrowScreen && viewport === "mobile";
 
   // Tablets in portrait keep the desktop page layout but use the compact menu, because the full menu does not fit.
   const [mediumScreen, setMediumScreen] = useState<boolean>(
@@ -2176,12 +2207,43 @@ export default function ContinuumRedesignMockup() {
     setPage(next);
     if (serviceId) setSelectedServiceId(serviceId);
     setMobileMenuOpen(false);
+    const target = pathFor(next, serviceId);
+    if (target !== window.location.pathname) window.history.pushState(null, "", target);
     // Start each page at the top, as a normal page change would
     window.scrollTo(0, 0);
   };
 
+  // Choosing a service in the Advisory Services list changes the address without jumping to the top
+  const selectService = (serviceId: string) => {
+    setSelectedServiceId(serviceId);
+    const target = pathFor("services", serviceId);
+    if (target !== window.location.pathname) window.history.pushState(null, "", target);
+  };
+
+  // Back and Forward buttons, and links opened directly, show the page for the address
+  useEffect(() => {
+    const onPopState = () => {
+      const here = readLocation();
+      setPage(here.page);
+      if (here.serviceId) setSelectedServiceId(here.serviceId);
+      setMobileMenuOpen(false);
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  // The browser tab shows the current page's title (the mock-up keeps its own fixed title)
+  useEffect(() => {
+    if (IS_MOCKUP) return;
+    const onServicePage = page === "services" && window.location.pathname !== pathFor("services");
+    document.title = onServicePage
+      ? `${SERVICE_ROUTES[selectedServiceId]?.title ?? "Advisory Services"} | Continuum Alternative Services`
+      : PAGE_ROUTES[page].title;
+  }, [page, selectedServiceId]);
+
   const replayIntro = () => {
     setPage("home");
+    if (window.location.pathname !== pathFor("home")) window.history.pushState(null, "", pathFor("home"));
     setMobileMenuOpen(false);
     setIntroKey((k) => k + 1);
     setShowIntro(true);
@@ -2190,14 +2252,14 @@ export default function ContinuumRedesignMockup() {
   const containerStyle: CSSProperties = {
     fontFamily: SANS,
     color: BRAND.ink,
-    backgroundColor: isMobile ? BRAND.grayMid : BRAND.white,
+    backgroundColor: framedPreview ? BRAND.grayMid : BRAND.white,
     minHeight: "100%",
     width: "100%",
-    padding: isMobile ? "16px" : 0,
+    padding: framedPreview ? "16px" : 0,
     boxSizing: "border-box",
   };
 
-  const frameStyle: CSSProperties = isMobile
+  const frameStyle: CSSProperties = framedPreview
     ? {
         maxWidth: "410px",
         margin: "0 auto",
@@ -2272,15 +2334,16 @@ export default function ContinuumRedesignMockup() {
 
   return (
     <div style={containerStyle}>
-      {/* Mockup Preview Bar */}
+      {/* Mockup Preview Bar (left out of the production build) */}
+      {IS_MOCKUP && (
       <div
         style={{
           width: "100%",
-          maxWidth: isMobile ? "410px" : "none",
-          margin: isMobile ? "0 auto 12px auto" : 0,
+          maxWidth: framedPreview ? "410px" : "none",
+          margin: framedPreview ? "0 auto 12px auto" : 0,
           backgroundColor: BRAND.navy,
           color: BRAND.white,
-          borderRadius: isMobile ? "6px" : 0,
+          borderRadius: framedPreview ? "6px" : 0,
           fontSize: "12px",
         }}
       >
@@ -2364,6 +2427,7 @@ export default function ContinuumRedesignMockup() {
           </div>
         </div>
       </div>
+      )}
 
       {/* Website Frame */}
       <div style={frameStyle}>
@@ -3266,7 +3330,7 @@ export default function ContinuumRedesignMockup() {
                     return (
                       <button
                         key={svc.id}
-                        onClick={() => setSelectedServiceId(svc.id)}
+                        onClick={() => selectService(svc.id)}
                         aria-pressed={active}
                         style={{
                           textAlign: "left",

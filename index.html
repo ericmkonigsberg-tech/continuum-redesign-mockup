@@ -3,17 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex, nofollow" />
-    <title>Continuum Alternative Services — Redesign Mock-Up</title>
+    <meta name="robots" content="%VITE_ROBOTS%" />
+    <title>%VITE_TITLE%</title>
     <meta name="description" content="Continuum Alternative Services helps private equity and private credit managers build scalable, controlled and institutional operating platforms across fund accounting, operations, treasury, technology, data and third-party service providers." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Continuum Alternative Services" />
     <meta property="og:description" content="Continuum Alternative Services helps private equity and private credit managers build scalable, controlled and institutional operating platforms across fund accounting, operations, treasury, technology, data and third-party service providers." />
-    <!-- Share image and URL use the mock-up address; change both when the site moves to its own domain. -->
-    <meta property="og:url" content="https://ericmkonigsberg-tech.github.io/continuum-redesign-mockup/" />
-    <meta property="og:image" content="https://ericmkonigsberg-tech.github.io/continuum-redesign-mockup/share.png" />
+    <!-- The site address comes from the .env file for the build mode -->
+    <meta property="og:url" content="%VITE_SITE_URL%" />
+    <meta property="og:image" content="%VITE_SITE_URL%share.png" />
+    <link rel="canonical" href="%VITE_SITE_URL%" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/png" href="/continuum-redesign-mockup/favicon.png" />
+    <link rel="icon" type="image/png" href="%BASE_URL%favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
