@@ -12,7 +12,8 @@ from PIL import Image
 from scipy import ndimage as ndi
 
 SRC = "public/logo.png"
-SCALE = 8
+UNITS = 164        # the drawing is written in a 164-unit square, whatever size the image is
+WORK = 1312        # shapes are traced on a copy this many pixels wide
 THRESHOLD = 185
 # One point inside each shape (fractions of the image), grouped by ribbon. "arrow" marks arrowheads.
 RIBBONS = [
@@ -22,8 +23,10 @@ RIBBONS = [
 ]
 
 im = Image.open(SRC).convert("RGB")
-w, h = im.size
-big_im = im.resize((w * SCALE, h * SCALE), Image.BICUBIC)
+w0, h0 = im.size
+SCALE = WORK // UNITS
+w = h = UNITS
+big_im = im.resize((WORK, WORK * h0 // w0), Image.LANCZOS)
 big = np.asarray(big_im).astype(int)
 smooth = ndi.gaussian_filter(big.min(axis=2).astype(float), SCALE * 0.45)
 labels, _ = ndi.label(smooth < THRESHOLD)
