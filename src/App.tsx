@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { LOGO_RIBBONS, LOGO_SIZE } from "./logoShapes";
 
 type PageId = "home" | "services" | "partnerships" | "team" | "insights" | "contact";
@@ -1911,21 +1911,31 @@ function PartnerEcosystemVisual() {
   );
 }
 
-/* While this is a mock-up the logo intro plays on every page load. Set to false before launch to play it once per visitor. */
-const INTRO_EVERY_LOAD = true;
-
 export default function ContinuumRedesignMockup() {
   const [page, setPage] = useState<PageId>("home");
   const [viewport, setViewport] = useState<ViewportMode>("desktop");
   const [showIntro, setShowIntro] = useState<boolean>(() => {
-    if (INTRO_EVERY_LOAD) return true;
+    // Play the intro on each arrival at the site, but not when the page is simply reloaded.
     try {
-      return window.localStorage.getItem("cas-intro-seen") !== "1";
+      const [entry] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+      return entry?.type !== "reload";
     } catch {
       return true;
     }
   });
   const [introKey, setIntroKey] = useState<number>(0);
+  const hideIntro = useCallback(() => setShowIntro(false), []);
+  // Coming back with the browser's Back button can restore the page without reloading it; play the intro then too.
+  useEffect(() => {
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        setIntroKey((k) => k + 1);
+        setShowIntro(true);
+      }
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
   const [selectedServiceId, setSelectedServiceId] = useState<string>(SERVICES[0].id);
   const [selectedMemberIdx, setSelectedMemberIdx] = useState<number>(0);
   const [activePillar, setActivePillar] = useState<PillarKey>("data");
@@ -2164,14 +2174,7 @@ export default function ContinuumRedesignMockup() {
           <ContinuumIntroOverlay
             key={introKey}
             isMobile={isMobile}
-            onComplete={() => {
-              try {
-                window.localStorage.setItem("cas-intro-seen", "1");
-              } catch {
-                /* storage unavailable: the intro simply plays again next load */
-              }
-              setShowIntro(false);
-            }}
+            onComplete={hideIntro}
           />
         )}
 
