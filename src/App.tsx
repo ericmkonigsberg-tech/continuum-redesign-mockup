@@ -1,4 +1,5 @@
 import { useEffect, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { LOGO_RIBBONS, LOGO_SIZE } from "./logoShapes";
 
 type PageId = "home" | "services" | "partnerships" | "team" | "insights" | "contact";
 type ViewportMode = "desktop" | "mobile";
@@ -1120,7 +1121,7 @@ function ContinuumIntroOverlay({
   onComplete: () => void;
 }) {
   useEffect(() => {
-    const timer = setTimeout(onComplete, 2150);
+    const timer = setTimeout(onComplete, 2900);
     // Any click, key press or scroll ends the intro straight away.
     const dismiss = () => onComplete();
     const events = ["pointerdown", "keydown", "wheel", "touchmove"] as const;
@@ -1153,19 +1154,32 @@ function ContinuumIntroOverlay({
       }}
     >
       <style>{`
-        /* The three ribbons of the logo fly in from different sides and interlock; then the name appears. */
-        @keyframes casIntroPiece {
-          0% { opacity: 0; transform: translate(var(--from-x), var(--from-y)) rotate(var(--from-r)) scale(0.9); }
-          25% { opacity: 1; }
-          100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+        /* A redrawn copy of the logo: its three ribbons spiral in and interlock, the arrowheads shoot into place,
+           a sheen runs once around the hexagon, then the original artwork fades in over the drawing. */
+        @keyframes casIntroRibbon {
+          0% { opacity: 0; transform: rotate(var(--spin)) scale(2.3); }
+          18% { opacity: 1; }
+          72% { opacity: 1; transform: rotate(7deg) scale(0.96); }
+          100% { opacity: 1; transform: rotate(0deg) scale(1); }
+        }
+        @keyframes casIntroArrow {
+          0% { opacity: 0; transform: translate(var(--ax), var(--ay)); }
+          60% { opacity: 1; transform: translate(calc(var(--ax) * -0.12), calc(var(--ay) * -0.12)); }
+          100% { opacity: 1; transform: translate(0, 0); }
+        }
+        @keyframes casIntroSheen {
+          0% { opacity: 0; transform: rotate(-20deg); }
+          12% { opacity: 1; }
+          88% { opacity: 1; }
+          100% { opacity: 0; transform: rotate(350deg); }
         }
         @keyframes casIntroFull {
           from { opacity: 0; }
           to { opacity: 1; }
         }
-        @keyframes casIntroGlint {
-          0% { background-position: 130% 0; opacity: 1; }
-          100% { background-position: -30% 0; opacity: 1; }
+        @keyframes casIntroVectorOut {
+          from { opacity: 1; }
+          to { opacity: 0; }
         }
         @keyframes casIntroWordmark {
           from { opacity: 0; transform: translateY(8px); }
@@ -1184,34 +1198,32 @@ function ContinuumIntroOverlay({
           0%, 88% { opacity: 1; }
           100% { opacity: 0; }
         }
-        .cas-intro-overlay { animation: casIntroExit 2.15s ease-in-out forwards; }
-        .cas-intro-band { animation: casIntroBandExit 2.15s ease-in-out forwards; }
+        .cas-intro-overlay { animation: casIntroExit 2.9s ease-in-out forwards; }
+        .cas-intro-band { animation: casIntroBandExit 2.9s ease-in-out forwards; }
         .cas-intro-mark { position: relative; }
-        .cas-intro-piece {
-          position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0;
-          animation: casIntroPiece 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        .cas-intro-vector { position: absolute; inset: 0; overflow: visible; animation: casIntroVectorOut 0.3s ease-in 1.75s forwards; }
+        .cas-intro-ribbon {
+          opacity: 0; transform-origin: 82px 82px;
+          animation: casIntroRibbon 1.15s cubic-bezier(0.22, 0.9, 0.3, 1) forwards;
         }
-        .cas-intro-piece-1 { --from-x: -72%; --from-y: 56%; --from-r: -14deg; animation-delay: 0.08s; }
-        .cas-intro-piece-2 { --from-x: 38%; --from-y: -82%; --from-r: 12deg; animation-delay: 0.2s; }
-        .cas-intro-piece-3 { --from-x: 84%; --from-y: 44%; --from-r: -10deg; animation-delay: 0.32s; }
-        /* The complete logo fades in over the assembled pieces, which brings in the name */
-        .cas-intro-logo { position: relative; opacity: 0; animation: casIntroFull 0.3s ease-out 1.0s forwards; }
-        .cas-intro-glint {
-          position: absolute; inset: 0; opacity: 0; pointer-events: none;
-          background-image: linear-gradient(105deg, transparent 42%, rgba(255,255,255,0.8) 50%, transparent 58%);
-          background-size: 260% 100%; background-repeat: no-repeat;
-          mix-blend-mode: screen;
-          animation: casIntroGlint 0.45s ease-in-out 1.2s forwards;
-        }
-        .cas-intro-rule { transform-origin: center; animation: casIntroRule 0.4s ease-out 0.95s both; }
-        .cas-intro-sub { opacity: 0; animation: casIntroWordmark 0.45s ease-out 1.05s forwards; }
+        .cas-intro-ribbon-1 { --spin: -200deg; animation-delay: 0.05s; }
+        .cas-intro-ribbon-2 { --spin: -160deg; animation-delay: 0.2s; }
+        .cas-intro-ribbon-3 { --spin: -230deg; animation-delay: 0.35s; }
+        .cas-intro-arrow { opacity: 0; animation: casIntroArrow 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) forwards; }
+        .cas-intro-ribbon-2 .cas-intro-arrow { --ax: 0px; --ay: -34px; animation-delay: 1.05s; }
+        .cas-intro-ribbon-3 .cas-intro-arrow { --ax: 34px; --ay: 18px; animation-delay: 1.2s; }
+        .cas-intro-sheen { opacity: 0; transform-origin: 82px 82px; animation: casIntroSheen 0.6s ease-in-out 1.3s forwards; }
+        /* The original artwork fades in over the drawing, which brings in the name and the gloss */
+        .cas-intro-logo { position: relative; opacity: 0; animation: casIntroFull 0.4s ease-out 1.65s forwards; }
+        .cas-intro-rule { transform-origin: center; animation: casIntroRule 0.4s ease-out 1.7s both; }
+        .cas-intro-sub { opacity: 0; animation: casIntroWordmark 0.45s ease-out 1.8s forwards; }
         @media (prefers-reduced-motion: reduce) {
           .cas-intro-mark, .cas-intro-rule, .cas-intro-sub {
             animation: none;
             opacity: 1;
           }
           .cas-intro-logo { animation: none; opacity: 1; }
-          .cas-intro-piece, .cas-intro-glint { display: none; }
+          .cas-intro-vector { display: none; }
         }
       `}</style>
 
@@ -1247,15 +1259,59 @@ function ContinuumIntroOverlay({
             height={isMobile ? 140 : 164}
             style={{ display: "block" }}
           />
-          {[1, 2, 3].map((n) => (
-            <img
-              key={n}
-              className={`cas-intro-piece cas-intro-piece-${n}`}
-              src={`/continuum-redesign-mockup/logo-piece-${n}.png`}
-              alt=""
-            />
-          ))}
-          <div className="cas-intro-glint" />
+          <svg
+            className="cas-intro-vector"
+            viewBox={`0 0 ${LOGO_SIZE} ${LOGO_SIZE}`}
+            width="100%"
+            height="100%"
+            aria-hidden="true"
+          >
+            <defs>
+              {LOGO_RIBBONS.flat().map((shape, i) => (
+                <linearGradient
+                  key={i}
+                  id={`cas-logo-grad-${i}`}
+                  gradientUnits="userSpaceOnUse"
+                  x1={shape.x1}
+                  y1={shape.y1}
+                  x2={shape.x2}
+                  y2={shape.y2}
+                >
+                  {shape.stops.map(([offset, colour]) => (
+                    <stop key={offset} offset={offset} stopColor={colour} />
+                  ))}
+                </linearGradient>
+              ))}
+              <clipPath id="cas-logo-clip">
+                {LOGO_RIBBONS.flat().map((shape, i) => (
+                  <path key={i} d={shape.d} />
+                ))}
+              </clipPath>
+              <linearGradient id="cas-logo-sheen" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#fff" stopOpacity="0" />
+                <stop offset="0.5" stopColor="#fff" stopOpacity="0.85" />
+                <stop offset="1" stopColor="#fff" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            {LOGO_RIBBONS.map((ribbon, r) => {
+              const before = LOGO_RIBBONS.slice(0, r).reduce((n, shapes) => n + shapes.length, 0);
+              return (
+                <g key={r} className={`cas-intro-ribbon cas-intro-ribbon-${r + 1}`}>
+                  {ribbon.map((shape, i) => (
+                    <path
+                      key={i}
+                      className={shape.kind === "arrow" && r > 0 ? "cas-intro-arrow" : undefined}
+                      d={shape.d}
+                      fill={`url(#cas-logo-grad-${before + i})`}
+                    />
+                  ))}
+                </g>
+              );
+            })}
+            <g clipPath="url(#cas-logo-clip)">
+              <path className="cas-intro-sheen" d="M82 82 L66 -40 L98 -40 Z" fill="url(#cas-logo-sheen)" />
+            </g>
+          </svg>
         </div>
 
         <div
