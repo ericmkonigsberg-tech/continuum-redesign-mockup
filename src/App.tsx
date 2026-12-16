@@ -1474,10 +1474,10 @@ function FourPillarsVisual({
   return (
     <div
       style={{
-        backgroundColor: BRAND.grayBg,
-        border: `1px solid ${BRAND.border}`,
+        backgroundColor: OPEN_LAYOUT ? "transparent" : BRAND.grayBg,
+        border: OPEN_LAYOUT ? "none" : `1px solid ${BRAND.border}`,
         borderRadius: "6px",
-        padding: "18px",
+        padding: OPEN_LAYOUT ? 0 : "18px",
       }}
     >
       <svg
@@ -1884,11 +1884,11 @@ function PartnerEcosystemVisual() {
         height: "auto",
         display: "block",
         borderRadius: "6px",
-        border: `1px solid ${BRAND.border}`,
-        backgroundColor: BRAND.grayBg,
+        border: OPEN_LAYOUT ? "none" : `1px solid ${BRAND.border}`,
+        backgroundColor: OPEN_LAYOUT ? "transparent" : BRAND.grayBg,
       }}
     >
-      <rect width="560" height="330" fill={BRAND.grayBg} />
+      <rect width="560" height="330" fill={OPEN_LAYOUT ? "transparent" : BRAND.grayBg} />
       <circle
         cx="280"
         cy="165"
@@ -2610,8 +2610,8 @@ export default function ContinuumRedesignMockup() {
           <div
             style={{
               ...innerStyle,
-              paddingTop: isMobile ? "14px" : "16px",
-              paddingBottom: isMobile ? "14px" : "16px",
+              paddingTop: isMobile ? "14px" : OPEN_LAYOUT ? "20px" : "16px",
+              paddingBottom: isMobile ? "14px" : OPEN_LAYOUT ? "20px" : "16px",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
@@ -2662,7 +2662,7 @@ export default function ContinuumRedesignMockup() {
             </button>
 
             {!compactNav ? (
-              <nav aria-label="Primary" style={{ display: "flex", alignItems: "center", gap: "18px" }}>
+              <nav aria-label="Primary" style={{ display: "flex", alignItems: "center", gap: OPEN_LAYOUT ? "26px" : "18px" }}>
                 {navItems.map((item) => {
                   const active = page === item.id;
                   return (
@@ -2675,7 +2675,7 @@ export default function ContinuumRedesignMockup() {
                         border: "none",
                         borderBottom: active ? `2px solid ${BRAND.blue}` : "2px solid transparent",
                         padding: "6px 0",
-                        fontSize: "13px",
+                        fontSize: OPEN_LAYOUT ? "15px" : "13px",
                         fontWeight: active ? 700 : 500,
                         color: active ? BRAND.navy : BRAND.muted,
                         cursor: "pointer",
@@ -2692,9 +2692,9 @@ export default function ContinuumRedesignMockup() {
                     backgroundColor: BRAND.navy,
                     color: BRAND.white,
                     border: "none",
-                    borderRadius: "4px",
-                    padding: "9px 14px",
-                    fontSize: "12.5px",
+                    borderRadius: OPEN_LAYOUT ? "999px" : "4px",
+                    padding: OPEN_LAYOUT ? "12px 22px" : "9px 14px",
+                    fontSize: OPEN_LAYOUT ? "14.5px" : "12.5px",
                     fontWeight: 600,
                     cursor: "pointer",
                     whiteSpace: "nowrap",
@@ -2710,9 +2710,9 @@ export default function ContinuumRedesignMockup() {
                 style={{
                   backgroundColor: BRAND.grayBg,
                   border: `1px solid ${BRAND.border}`,
-                  borderRadius: "4px",
-                  padding: "6px 12px",
-                  fontSize: "12px",
+                  borderRadius: OPEN_LAYOUT ? "999px" : "4px",
+                  padding: OPEN_LAYOUT ? "9px 18px" : "6px 12px",
+                  fontSize: OPEN_LAYOUT ? "14px" : "12px",
                   fontWeight: 600,
                   color: BRAND.navy,
                   cursor: "pointer",
@@ -2745,7 +2745,7 @@ export default function ContinuumRedesignMockup() {
                   background: "none",
                   border: "none",
                   padding: "8px 0",
-                  fontSize: "14px",
+                  fontSize: OPEN_LAYOUT ? "16px" : "14px",
                   fontWeight: page === item.id ? 700 : 500,
                   color: page === item.id ? BRAND.blue : BRAND.navy,
                   cursor: "pointer",
@@ -2761,9 +2761,9 @@ export default function ContinuumRedesignMockup() {
                 backgroundColor: BRAND.navy,
                 color: BRAND.white,
                 border: "none",
-                borderRadius: "4px",
-                padding: "10px 14px",
-                fontSize: "13px",
+                borderRadius: OPEN_LAYOUT ? "999px" : "4px",
+                padding: OPEN_LAYOUT ? "13px 18px" : "10px 14px",
+                fontSize: OPEN_LAYOUT ? "15px" : "13px",
                 fontWeight: 600,
                 cursor: "pointer",
               }}
@@ -2841,6 +2841,39 @@ export default function ContinuumRedesignMockup() {
               <div style={innerStyle}>
                 <div style={{ ...eyebrowStyle, justifyContent: "center" }}>Advisory Services</div>
                 <h2 style={v2H2}>Six Core Capabilities</h2>
+                {isMobile ? (
+                  <div style={{ ...v2Card, padding: "6px 18px" }}>
+                    {HOME_CAPABILITIES.map((cap, idx) => (
+                      <button
+                        key={cap.id}
+                        onClick={() => navigate("services", cap.id)}
+                        style={{
+                          width: "100%",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "14px",
+                          padding: "14px 0",
+                          background: "none",
+                          border: "none",
+                          borderTop: idx === 0 ? "none" : `1px solid ${BRAND.border}`,
+                          fontFamily: SANS,
+                          textAlign: "left",
+                          cursor: "pointer",
+                        }}
+                      >
+                        <span style={{ ...v2Number, width: "32px", height: "32px", marginBottom: 0, flexShrink: 0 }}>
+                          {idx + 1}
+                        </span>
+                        <span style={{ fontFamily: SERIF, fontSize: "17px", fontWeight: 700, color: BRAND.navy, flexGrow: 1 }}>
+                          {cap.title}
+                        </span>
+                        <span aria-hidden="true" style={{ color: BRAND.blue, fontSize: "18px" }}>
+                          →
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                ) : (
                 <div style={v2Grid(3)}>
                   {HOME_CAPABILITIES.map((cap, idx) => (
                     <div
@@ -2856,37 +2889,11 @@ export default function ContinuumRedesignMockup() {
                     </div>
                   ))}
                 </div>
+                )}
                 <div style={{ textAlign: "center", marginTop: isMobile ? "24px" : "40px" }}>
                   <button onClick={() => navigate("services")} style={v2Button(false)}>
                     View all advisory services →
                   </button>
-                </div>
-              </div>
-            </section>
-
-            {/* Recent work */}
-            <section style={v2Band(BRAND.grayBg)}>
-              <div style={innerStyle}>
-                <div style={{ ...eyebrowStyle, justifyContent: "center" }}>Selected Engagements</div>
-                <h2 style={v2H2}>Recent Work for Institutional Managers</h2>
-                <div style={v2Grid(3)}>
-                  {CASE_VIGNETTES.map((item) => (
-                    <div key={item.title} style={{ ...v2Card, display: "flex", flexDirection: "column" }}>
-                      <div style={v2Tag}>{item.tag}</div>
-                      <h3 style={v2H3}>{item.title}</h3>
-                      <p style={{ ...v2Body, margin: "0 0 18px 0", flexGrow: 1 }}>{item.detail}</p>
-                      <button
-                        onClick={() => {
-                          setSelectedInsightId(item.insightId);
-                          setInsightFilter("All");
-                          navigate("insights");
-                        }}
-                        style={v2TextButton}
-                      >
-                        Read the use case →
-                      </button>
-                    </div>
-                  ))}
                 </div>
               </div>
             </section>
@@ -2899,7 +2906,7 @@ export default function ContinuumRedesignMockup() {
                 <div
                   style={{
                     display: "grid",
-                    gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(6, 1fr)",
+                    gridTemplateColumns: isMobile ? "1fr 1fr" : mediumScreen ? "repeat(3, 1fr)" : "repeat(6, 1fr)",
                     gap: isMobile ? "20px 12px" : "24px",
                   }}
                 >
@@ -2916,7 +2923,7 @@ export default function ContinuumRedesignMockup() {
                       })}
                       style={{ cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center" }}
                     >
-                      <PrincipalAvatar member={member} size={isMobile ? 120 : 148} />
+                      <PrincipalAvatar member={member} size={isMobile ? 120 : 132} />
                       <div style={{ fontFamily: SERIF, fontSize: "18px", fontWeight: 700, color: BRAND.navy, marginTop: "14px" }}>
                         {member.name}
                       </div>
@@ -2934,32 +2941,46 @@ export default function ContinuumRedesignMockup() {
               </div>
             </section>
 
-            {/* White papers */}
+            {/* Use cases and a white paper, in one band */}
             <section style={v2Band(BRAND.grayBg)}>
               <div style={innerStyle}>
                 <div style={{ ...eyebrowStyle, justifyContent: "center" }}>Insights &amp; Perspectives</div>
-                <h2 style={v2H2}>White Papers</h2>
+                <h2 style={v2H2}>Recent Work and White Papers</h2>
                 <div style={v2Grid(3)}>
-                  {INSIGHTS.filter((a) => a.category === "White Papers")
-                    .slice(0, 3)
-                    .map((article) => (
-                      <div
-                        key={article.id}
+                  {CASE_VIGNETTES.slice(0, 2).map((item) => (
+                    <div key={item.title} style={{ ...v2Card, display: "flex", flexDirection: "column" }}>
+                      <div style={v2Tag}>Use Case · {item.tag}</div>
+                      <h3 style={v2H3}>{item.title}</h3>
+                      <p style={{ ...v2Body, margin: "0 0 18px 0", flexGrow: 1 }}>{item.detail}</p>
+                      <button
                         onClick={() => {
-                          setSelectedInsightId(article.id);
-                          setInsightFilter("White Papers");
+                          setSelectedInsightId(item.insightId);
+                          setInsightFilter("All");
                           navigate("insights");
                         }}
-                        {...pressable(() => {
-                          setSelectedInsightId(article.id);
-                          setInsightFilter("White Papers");
-                          navigate("insights");
-                        })}
-                        style={{ ...v2Card, cursor: "pointer" }}
+                        style={v2TextButton}
                       >
-                        <div style={v2Tag}>{article.date}</div>
+                        Read the use case →
+                      </button>
+                    </div>
+                  ))}
+                  {INSIGHTS.filter((a) => a.category === "White Papers")
+                    .slice(0, 1)
+                    .map((article) => (
+                      <div key={article.id} style={{ ...v2Card, display: "flex", flexDirection: "column" }}>
+                        <div style={v2Tag}>White Paper · {article.date}</div>
                         <h3 style={v2H3}>{article.title}</h3>
-                        <div style={{ fontSize: "15px", fontWeight: 600, color: BRAND.blue }}>Read summary →</div>
+                        <p style={{ ...v2Body, margin: "0 0 18px 0", flexGrow: 1 }}>{article.summary}</p>
+                        <button
+                          onClick={() => {
+                            setSelectedInsightId(article.id);
+                            setInsightFilter("All");
+                            navigate("insights");
+                          }}
+                          style={v2TextButton}
+                        >
+                          Read the white paper →
+                        </button>
                       </div>
                     ))}
                 </div>
@@ -5669,17 +5690,18 @@ export default function ContinuumRedesignMockup() {
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: isMobile ? "1fr" : "1fr 1.25fr",
+                  gridTemplateColumns: isMobile || OPEN_LAYOUT ? "1fr" : "1fr 1.25fr",
                   gap: sp("32px"),
                   alignItems: "start",
+                  ...(OPEN_LAYOUT ? { maxWidth: "860px", margin: "0 auto" } : {}),
                 }}
               >
-                <div>
-                  <div style={eyebrowStyle}>Contact Us</div>
+                <div style={OPEN_LAYOUT ? { textAlign: "center" } : undefined}>
+                  <div style={OPEN_LAYOUT ? { ...eyebrowStyle, justifyContent: "center" } : eyebrowStyle}>Contact Us</div>
                   <h1
                     style={{
                       fontFamily: SERIF,
-                      fontSize: isMobile ? fs("24px") : fs("30px"),
+                      fontSize: OPEN_LAYOUT ? (isMobile ? "30px" : "48px") : isMobile ? "24px" : "30px",
                       color: BRAND.navy,
                       margin: sp("0 0 12px 0"),
                     }}
@@ -5688,7 +5710,7 @@ export default function ContinuumRedesignMockup() {
                   </h1>
                   <p
                     style={{
-                      fontSize: fs("14px"),
+                      fontSize: OPEN_LAYOUT ? (isMobile ? "17px" : "20px") : "14px",
                       lineHeight: 1.65,
                       color: BRAND.muted,
                       margin: sp("0 0 20px 0"),
@@ -5701,13 +5723,15 @@ export default function ContinuumRedesignMockup() {
 
                   <div
                     style={{
-                      borderTop: `1px solid ${BRAND.border}`,
-                      paddingTop: sp("14px"),
+                      borderTop: OPEN_LAYOUT ? "none" : `1px solid ${BRAND.border}`,
+                      paddingTop: OPEN_LAYOUT ? 0 : "14px",
                       fontSize: fs("13px"),
                       color: BRAND.ink,
                       display: "flex",
-                      flexDirection: "column",
-                      gap: sp("6px"),
+                      flexDirection: OPEN_LAYOUT && !isMobile ? "row" : "column",
+                      flexWrap: "wrap",
+                      justifyContent: "center",
+                      gap: OPEN_LAYOUT && !isMobile ? "8px 32px" : sp("6px"),
                     }}
                   >
                     <div>
@@ -5740,8 +5764,8 @@ export default function ContinuumRedesignMockup() {
                   style={{
                     backgroundColor: BRAND.grayBg,
                     border: `1px solid ${BRAND.border}`,
-                    borderRadius: "6px",
-                    padding: sp("24px"),
+                    borderRadius: OPEN_LAYOUT ? "14px" : "6px",
+                    padding: OPEN_LAYOUT ? (isMobile ? "22px" : "40px") : "24px",
                   }}
                 >
                   {formSubmitted ? (
@@ -5835,7 +5859,7 @@ export default function ContinuumRedesignMockup() {
                               boxSizing: "border-box",
                               padding: sp("9px 10px"),
                               border: `1px solid ${BRAND.borderStrong}`,
-                              borderRadius: "4px",
+                              borderRadius: OPEN_LAYOUT ? "10px" : "4px",
                               fontSize: fs("13px"),
                               backgroundColor: BRAND.white,
                             }}
@@ -5867,7 +5891,7 @@ export default function ContinuumRedesignMockup() {
                               boxSizing: "border-box",
                               padding: sp("9px 10px"),
                               border: `1px solid ${BRAND.borderStrong}`,
-                              borderRadius: "4px",
+                              borderRadius: OPEN_LAYOUT ? "10px" : "4px",
                               fontSize: fs("13px"),
                               backgroundColor: BRAND.white,
                             }}
@@ -5907,7 +5931,7 @@ export default function ContinuumRedesignMockup() {
                               boxSizing: "border-box",
                               padding: sp("9px 10px"),
                               border: `1px solid ${BRAND.borderStrong}`,
-                              borderRadius: "4px",
+                              borderRadius: OPEN_LAYOUT ? "10px" : "4px",
                               fontSize: fs("13px"),
                               backgroundColor: BRAND.white,
                             }}
@@ -5935,7 +5959,7 @@ export default function ContinuumRedesignMockup() {
                               boxSizing: "border-box",
                               padding: sp("9px 10px"),
                               border: `1px solid ${BRAND.borderStrong}`,
-                              borderRadius: "4px",
+                              borderRadius: OPEN_LAYOUT ? "10px" : "4px",
                               fontSize: fs("13px"),
                               backgroundColor: BRAND.white,
                             }}
@@ -5973,7 +5997,7 @@ export default function ContinuumRedesignMockup() {
                             boxSizing: "border-box",
                             padding: sp("9px 10px"),
                             border: `1px solid ${BRAND.borderStrong}`,
-                            borderRadius: "4px",
+                            borderRadius: OPEN_LAYOUT ? "10px" : "4px",
                             fontSize: fs("13px"),
                             backgroundColor: BRAND.white,
                             fontFamily: SANS,
@@ -5987,8 +6011,8 @@ export default function ContinuumRedesignMockup() {
                           backgroundColor: BRAND.navy,
                           color: BRAND.white,
                           border: "none",
-                          borderRadius: "4px",
-                          padding: sp("11px 18px"),
+                          borderRadius: OPEN_LAYOUT ? "999px" : "4px",
+                          padding: OPEN_LAYOUT ? "15px 30px" : "11px 18px",
                           fontSize: fs("13px"),
                           fontWeight: 600,
                           cursor: "pointer",
