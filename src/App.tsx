@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { LOGO_RIBBONS, LOGO_SIZE } from "./logoShapes";
 
-type PageId = "home" | "services" | "partnerships" | "team" | "insights" | "contact";
+type PageId = "home" | "services" | "partnerships" | "team" | "insights" | "contact" | "privacy" | "terms";
 type ViewportMode = "desktop" | "mobile";
 type PillarKey = "data" | "processes" | "technology" | "people";
 type InsightCategory = "All" | "White Papers" | "Use Cases";
@@ -1923,6 +1923,189 @@ function PartnerEcosystemVisual() {
   );
 }
 
+/* Privacy Policy and Terms of Use. DRAFTS: written to match what this site actually does, pending review by counsel. */
+interface LegalSection {
+  heading: string;
+  paragraphs: string[];
+}
+
+const LEGAL_PAGES: Record<"privacy" | "terms", { title: string; intro: string; sections: LegalSection[] }> = {
+  privacy: {
+    title: "Privacy Policy",
+    intro: "How Continuum Alternative Services LLC handles information collected through this website.",
+    sections: [
+  {
+    "heading": "Who we are",
+    "paragraphs": [
+      "This website is operated by Continuum Alternative Services LLC (\"Continuum\", \"we\", \"us\"), based in New York, NY. This policy explains what information we collect through this website, how we use it, and the choices you have.",
+      "If you have a question about this policy or about your information, email us at info@continuumaltservices.com."
+    ]
+  },
+  {
+    "heading": "Information we collect",
+    "paragraphs": [
+      "Information you send us. When you use the contact form or email us, we receive the details you provide: your name, email address, firm, the topic you select and the content of your message.",
+      "Information collected automatically. Like most websites, the company that hosts this site keeps standard server logs. These can include your IP address, browser type, the pages requested and the date and time of each request.",
+      "Fonts. This site loads its typefaces from Google Fonts. To deliver them, your browser contacts Google's servers, and Google receives your IP address.",
+      "Cookies and tracking. This site does not use advertising cookies and does not track you across other websites."
+    ]
+  },
+  {
+    "heading": "How we use information",
+    "paragraphs": [
+      "We use the information described above to respond to your enquiry, to assess whether and how we can help, to operate and secure the website, and to meet our legal and regulatory obligations.",
+      "We do not sell personal information, and we do not share it with third parties for their advertising."
+    ]
+  },
+  {
+    "heading": "How we share information",
+    "paragraphs": [
+      "We share information only where needed: with service providers that host the website and provide our email and business systems; with our professional advisers; where the law requires it or to protect our rights; and with a successor if our business is reorganised or sold.",
+      "Service providers may use the information only to provide their services to us."
+    ]
+  },
+  {
+    "heading": "How long we keep it",
+    "paragraphs": [
+      "We keep enquiry correspondence for as long as needed to respond and to maintain appropriate business records, and for any longer period the law requires. We then delete it or make it anonymous."
+    ]
+  },
+  {
+    "heading": "Security",
+    "paragraphs": [
+      "We take reasonable steps to protect the information we hold. No method of sending or storing information is completely secure, so please do not send confidential, proprietary or material non-public information through this website or by unencrypted email."
+    ]
+  },
+  {
+    "heading": "Your choices",
+    "paragraphs": [
+      "You can ask us for a copy of the personal information we hold about you, ask us to correct it, or ask us to delete it, by emailing info@continuumaltservices.com. We may need to confirm your identity before acting on a request.",
+      "Depending on where you live, you may have additional rights under local privacy law. We will respond to requests as that law requires."
+    ]
+  },
+  {
+    "heading": "Children",
+    "paragraphs": [
+      "This website is intended for business and professional audiences. It is not directed to children, and we do not knowingly collect personal information from anyone under 18."
+    ]
+  },
+  {
+    "heading": "Links to other websites",
+    "paragraphs": [
+      "This website links to other sites, such as LinkedIn. We are not responsible for the content or privacy practices of websites we do not operate."
+    ]
+  },
+  {
+    "heading": "Visitors from outside the United States",
+    "paragraphs": [
+      "We operate from the United States. If you use this website from another country, your information will be processed in the United States, where data protection laws may differ from those where you live."
+    ]
+  },
+  {
+    "heading": "Changes to this policy",
+    "paragraphs": [
+      "We may update this policy from time to time. The date at the top of the page shows when it was last revised."
+    ]
+  },
+  {
+    "heading": "Contact",
+    "paragraphs": [
+      "Questions or requests about this policy can be sent to info@continuumaltservices.com."
+    ]
+  }
+],
+  },
+  terms: {
+    title: "Terms of Use",
+    intro: "The terms that apply when you use this website.",
+    sections: [
+  {
+    "heading": "Agreement to these terms",
+    "paragraphs": [
+      "These terms govern your use of this website, which is operated by Continuum Alternative Services LLC (\"Continuum\", \"we\", \"us\"). By using the website you agree to them. If you do not agree, please do not use the website."
+    ]
+  },
+  {
+    "heading": "What this website is for",
+    "paragraphs": [
+      "This website provides general information about Continuum and the advisory services we offer to private markets firms. Its content may change without notice and may not be complete or current."
+    ]
+  },
+  {
+    "heading": "No advice and no offer",
+    "paragraphs": [
+      "Nothing on this website is investment, legal, tax, accounting or other professional advice, and you should not rely on it as such.",
+      "Nothing on this website is an offer to sell, or a solicitation of an offer to buy, any security, fund interest or other financial product.",
+      "Using this website, or sending us an enquiry through it, does not create a client, advisory or other professional relationship with Continuum. Any engagement is governed only by a separate written agreement signed by Continuum."
+    ]
+  },
+  {
+    "heading": "White papers and use cases",
+    "paragraphs": [
+      "The white papers and use cases in the Insights section are provided for general information. Use cases describe representative engagements in general terms.",
+      "Past results do not guarantee future outcomes. Every engagement depends on its own facts and circumstances."
+    ]
+  },
+  {
+    "heading": "Ownership of content",
+    "paragraphs": [
+      "The text, graphics, documents, logos and other content on this website belong to Continuum or its licensors and are protected by intellectual property laws.",
+      "You may view, download and print content for your own internal, non-commercial reference. You may not republish, sell or modify it, or remove any notices from it, without our written permission."
+    ]
+  },
+  {
+    "heading": "Acceptable use",
+    "paragraphs": [
+      "You agree not to use this website unlawfully, to attempt to gain unauthorised access to it or to the systems that support it, to interfere with its operation, or to copy its content by automated means without our permission."
+    ]
+  },
+  {
+    "heading": "Information you send us",
+    "paragraphs": [
+      "Please do not send confidential, proprietary or material non-public information through this website. Unless we have agreed otherwise in writing, we are not obliged to treat information you send us through the website as confidential.",
+      "Our Privacy Policy explains how we handle personal information."
+    ]
+  },
+  {
+    "heading": "Links to other websites",
+    "paragraphs": [
+      "This website may link to websites operated by others. We do not control those websites and are not responsible for their content or practices."
+    ]
+  },
+  {
+    "heading": "Disclaimers",
+    "paragraphs": [
+      "This website and its content are provided \"as is\" and \"as available\". To the fullest extent the law allows, Continuum makes no warranties of any kind, express or implied, about the website or its content, including warranties of accuracy, completeness, merchantability, fitness for a particular purpose and non-infringement."
+    ]
+  },
+  {
+    "heading": "Limitation of liability",
+    "paragraphs": [
+      "To the fullest extent the law allows, Continuum and its members, officers, employees and advisors will not be liable for any indirect, incidental, special, consequential or punitive damages, or for any loss of profits or data, arising from your use of, or inability to use, this website or its content."
+    ]
+  },
+  {
+    "heading": "Governing law",
+    "paragraphs": [
+      "These terms are governed by the laws of the State of New York, without regard to its conflict of law rules. Any dispute relating to this website will be brought in the state or federal courts located in New York County, New York."
+    ]
+  },
+  {
+    "heading": "Changes to these terms",
+    "paragraphs": [
+      "We may update these terms from time to time. The date at the top of the page shows when they were last revised. Continuing to use the website after a change means you accept the updated terms."
+    ]
+  },
+  {
+    "heading": "Contact",
+    "paragraphs": [
+      "Questions about these terms can be sent to info@continuumaltservices.com."
+    ]
+  }
+],
+  },
+};
+
 export default function ContinuumRedesignMockup() {
   const [page, setPage] = useState<PageId>("home");
   const [viewport, setViewport] = useState<ViewportMode>("desktop");
@@ -1993,6 +2176,8 @@ export default function ContinuumRedesignMockup() {
     setPage(next);
     if (serviceId) setSelectedServiceId(serviceId);
     setMobileMenuOpen(false);
+    // Start each page at the top, as a normal page change would
+    window.scrollTo(0, 0);
   };
 
   const replayIntro = () => {
@@ -4039,6 +4224,81 @@ export default function ContinuumRedesignMockup() {
           </main>
         )}
 
+        {/* ==================== PRIVACY POLICY / TERMS OF USE ==================== */}
+        {(page === "privacy" || page === "terms") && (
+          <main style={bandPad}>
+            <div style={{ ...innerStyle, maxWidth: "860px" }}>
+              <div style={eyebrowStyle}>Legal</div>
+              <h1
+                style={{
+                  fontFamily: SERIF,
+                  fontSize: isMobile ? "26px" : "34px",
+                  color: BRAND.navy,
+                  margin: "0 0 8px 0",
+                }}
+              >
+                {LEGAL_PAGES[page].title}
+              </h1>
+              <p style={{ fontSize: "15px", lineHeight: 1.6, color: BRAND.muted, margin: "0 0 18px 0" }}>
+                {LEGAL_PAGES[page].intro}
+              </p>
+              <div
+                role="note"
+                style={{
+                  backgroundColor: BRAND.blueSoft,
+                  border: `1px solid ${BRAND.border}`,
+                  borderLeft: `3px solid ${BRAND.blue}`,
+                  borderRadius: "4px",
+                  padding: "12px 14px",
+                  fontSize: "13px",
+                  lineHeight: 1.55,
+                  color: BRAND.navy,
+                  marginBottom: "28px",
+                }}
+              >
+                <strong>Draft for legal review.</strong> This page has not been reviewed by counsel and is not yet in
+                effect. The effective date will be added when it is approved.
+              </div>
+              {LEGAL_PAGES[page].sections.map((section, index) => (
+                <section key={section.heading} style={{ marginBottom: "26px" }}>
+                  <h2
+                    style={{
+                      fontFamily: SERIF,
+                      fontSize: isMobile ? "18px" : "20px",
+                      color: BRAND.navy,
+                      margin: "0 0 8px 0",
+                    }}
+                  >
+                    {index + 1}. {section.heading}
+                  </h2>
+                  {section.paragraphs.map((text) => (
+                    <p
+                      key={text}
+                      style={{ fontSize: "14.5px", lineHeight: 1.7, color: BRAND.ink, margin: "0 0 10px 0" }}
+                    >
+                      {text}
+                    </p>
+                  ))}
+                </section>
+              ))}
+              <button
+                onClick={() => navigate(page === "privacy" ? "terms" : "privacy")}
+                style={{
+                  background: "none",
+                  border: "none",
+                  padding: 0,
+                  color: BRAND.blue,
+                  fontSize: "14px",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                {page === "privacy" ? "Read the Terms of Use →" : "Read the Privacy Policy →"}
+              </button>
+            </div>
+          </main>
+        )}
+
         {/* ==================== CONTACT PAGE ==================== */}
         {page === "contact" && (
           <main style={bandPad}>
@@ -4374,6 +4634,25 @@ export default function ContinuumRedesignMockup() {
                       >
                         Request Consultation
                       </button>
+                      <p style={{ fontSize: "12px", lineHeight: 1.5, color: BRAND.muted, margin: 0 }}>
+                        We use the details you send only to respond to your enquiry. See our{" "}
+                        <button
+                          type="button"
+                          onClick={() => navigate("privacy")}
+                          style={{
+                            background: "none",
+                            border: "none",
+                            padding: 0,
+                            color: BRAND.blue,
+                            fontSize: "12px",
+                            cursor: "pointer",
+                            textDecoration: "underline",
+                          }}
+                        >
+                          Privacy Policy
+                        </button>
+                        .
+                      </p>
                     </form>
                   )}
                 </div>
@@ -4425,7 +4704,25 @@ export default function ContinuumRedesignMockup() {
                 </a>
               </span>
             </div>
-            <div>© 2026 Continuum Alternative Services LLC. All rights reserved.</div>
+            <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap" }}>
+              {(["privacy", "terms"] as const).map((id) => (
+                <button
+                  key={id}
+                  onClick={() => navigate(id)}
+                  style={{
+                    background: "none",
+                    border: "none",
+                    padding: 0,
+                    color: BRAND.blueLight,
+                    fontSize: "12px",
+                    cursor: "pointer",
+                  }}
+                >
+                  {LEGAL_PAGES[id].title}
+                </button>
+              ))}
+              <span>© 2026 Continuum Alternative Services LLC. All rights reserved.</span>
+            </div>
           </div>
         </footer>
       </div>
