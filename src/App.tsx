@@ -1649,8 +1649,8 @@ function FourPillarsVisual({
           backgroundColor: BRAND.white,
           border: `1px solid ${BRAND.border}`,
           borderLeft: `3px solid ${BRAND.blue}`,
-          borderRadius: "4px",
-          padding: "12px 14px",
+          borderRadius: OPEN_LAYOUT ? "12px" : "4px",
+          padding: OPEN_LAYOUT ? "16px 20px" : "12px 14px",
         }}
       >
         <div
@@ -1673,9 +1673,9 @@ function FourPillarsVisual({
           >
             {activeData.label} Pillar · {activeData.headline}
           </span>
-          <span style={{ fontSize: "10.5px", color: BRAND.muted }}>Click nodes to inspect</span>
+          <span style={{ fontSize: OPEN_LAYOUT ? "12px" : "10.5px", color: BRAND.muted }}>Click nodes to inspect</span>
         </div>
-        <p style={{ fontSize: "12.5px", lineHeight: 1.55, color: BRAND.ink, margin: 0 }}>
+        <p style={{ fontSize: OPEN_LAYOUT ? "15px" : "12.5px", lineHeight: 1.55, color: BRAND.ink, margin: 0 }}>
           {activeData.detail}
         </p>
       </div>
@@ -2223,6 +2223,9 @@ export default function ContinuumRedesignMockup() {
     return () => query.removeEventListener("change", update);
   }, []);
   const compactNav = isMobile || mediumScreen;
+  // Version 2 keeps the header in view; not inside the desktop phone-preview frame, which clips it
+  const stickyHeader = OPEN_LAYOUT && !framedPreview;
+  const headerHeight = isMobile ? 75 : 87;
 
   const navigate = (next: PageId, serviceId?: string) => {
     setPage(next);
@@ -2605,6 +2608,8 @@ export default function ContinuumRedesignMockup() {
             width: "100%",
             borderBottom: `1px solid ${BRAND.border}`,
             backgroundColor: BRAND.white,
+            /* Version 2: the menu stays in view on long pages */
+            ...(stickyHeader ? { position: "sticky" as const, top: 0, zIndex: 20 } : {}),
           }}
         >
           <div
@@ -2730,6 +2735,7 @@ export default function ContinuumRedesignMockup() {
             style={{
               backgroundColor: BRAND.grayBg,
               borderBottom: `1px solid ${BRAND.border}`,
+              ...(stickyHeader ? { position: "sticky" as const, top: `${headerHeight}px`, zIndex: 19 } : {}),
               padding: "12px 20px 18px 20px",
               display: "flex",
               flexDirection: "column",
@@ -4208,8 +4214,8 @@ export default function ContinuumRedesignMockup() {
 
             <div
               style={{
-                position: "sticky",
-                top: 0,
+                position: isMobile ? "static" : "sticky",
+                top: stickyHeader ? `${headerHeight}px` : 0,
                 zIndex: 5,
                 backgroundColor: BRAND.white,
                 borderBottom: `1px solid ${BRAND.border}`,
@@ -5040,7 +5046,7 @@ export default function ContinuumRedesignMockup() {
                     flexGrow: 1,
                     minWidth: 0,
                     padding: isMobile ? "22px" : "40px",
-                    scrollMarginTop: "12px",
+                    scrollMarginTop: `${headerHeight + 12}px`,
                   }}
                 >
                   <div
@@ -6054,9 +6060,10 @@ export default function ContinuumRedesignMockup() {
             width: "100%",
             backgroundColor: BRAND.navyDeep,
             color: "#CBD5E1",
-            paddingTop: isMobile ? "24px" : "28px",
-            paddingBottom: isMobile ? "24px" : "28px",
-            fontSize: "12px",
+            paddingTop: OPEN_LAYOUT ? (isMobile ? "32px" : "44px") : isMobile ? "24px" : "28px",
+            paddingBottom: OPEN_LAYOUT ? (isMobile ? "32px" : "44px") : isMobile ? "24px" : "28px",
+            fontSize: OPEN_LAYOUT ? "14.5px" : "12px",
+            lineHeight: OPEN_LAYOUT ? 1.6 : undefined,
           }}
         >
           <div
@@ -6066,11 +6073,12 @@ export default function ContinuumRedesignMockup() {
               flexDirection: isMobile ? "column" : "row",
               alignItems: isMobile ? "flex-start" : "center",
               justifyContent: "space-between",
-              gap: "12px",
+              flexWrap: OPEN_LAYOUT ? "wrap" : undefined,
+              gap: OPEN_LAYOUT ? "14px 24px" : "12px",
             }}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-              <ContinuumEmblem size={44} inverted />
+            <div style={{ display: "flex", alignItems: "center", gap: OPEN_LAYOUT ? "14px" : "10px", flexWrap: "wrap" }}>
+              <ContinuumEmblem size={OPEN_LAYOUT ? 52 : 44} inverted />
               <span>
                 <strong style={{ color: BRAND.white }}>Continuum Alternative Services LLC</strong> ·
                 New York, NY ·{" "}
@@ -6101,7 +6109,7 @@ export default function ContinuumRedesignMockup() {
                     border: "none",
                     padding: 0,
                     color: BRAND.blueLight,
-                    fontSize: "12px",
+                    fontSize: OPEN_LAYOUT ? "14.5px" : "12px",
                     cursor: "pointer",
                   }}
                 >
