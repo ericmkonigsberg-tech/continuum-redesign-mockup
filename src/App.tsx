@@ -1920,7 +1920,7 @@ export default function ContinuumRedesignMockup() {
     { id: "home", label: "Home" },
     { id: "services", label: "Advisory Services" },
     { id: "approach", label: "Approach" },
-    { id: "partnerships", label: "Partnerships" },
+    { id: "partnerships", label: "Strategic Partnerships" },
     { id: "team", label: "Team" },
     { id: "insights", label: "Insights" },
   ];
