@@ -1091,6 +1091,10 @@ const CASE_VIGNETTES = [
 
 /* ==================== REBUILT ORIGINAL CONTINUUM VISUALS ==================== */
 
+/* The Continuum mark: a hexagon, a smaller hexagon inside it, and a centre dot. */
+const EMBLEM_OUTER = "24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5";
+const EMBLEM_INNER = "24,13.5 33,18.75 33,29.25 24,34.5 15,29.25 15,18.75";
+
 function ContinuumEmblem({ size = 34, inverted = false }: { size?: number; inverted?: boolean }) {
   const primary = inverted ? BRAND.white : BRAND.navy;
   const accent = inverted ? BRAND.blueLight : BRAND.blue;
@@ -1100,43 +1104,12 @@ function ContinuumEmblem({ size = 34, inverted = false }: { size?: number; inver
       height={size}
       viewBox="0 0 48 48"
       role="img"
-      aria-label="Continuum Alternative Services hexagonal emblem"
+      aria-label="Continuum Alternative Services emblem"
       style={{ display: "block", flexShrink: 0 }}
     >
-      <polygon
-        points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5"
-        fill="none"
-        stroke={primary}
-        strokeWidth="2.4"
-      />
-      <path
-        d="M14,19 L24,13 L33,18.5"
-        fill="none"
-        stroke={accent}
-        strokeWidth="2.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <polygon points="35,19.5 31,14.5 29.5,20" fill={accent} />
-      <path
-        d="M35,23 L35,31 L25.5,36.5"
-        fill="none"
-        stroke={primary}
-        strokeWidth="2.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <polygon points="23.5,37.5 29.5,37 26.5,32.5" fill={primary} />
-      <path
-        d="M21,35.5 L13,31 L13,22.5"
-        fill="none"
-        stroke={accent}
-        strokeWidth="2.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <polygon points="13,20 9.8,24.8 16.2,24.8" fill={accent} />
-      <circle cx="24" cy="24" r="3" fill={primary} />
+      <polygon points={EMBLEM_OUTER} fill="none" stroke={primary} strokeWidth="2.6" strokeLinejoin="round" />
+      <polygon points={EMBLEM_INNER} fill="none" stroke={accent} strokeWidth="2.6" strokeLinejoin="round" />
+      <circle cx="24" cy="24" r="3.2" fill={primary} />
     </svg>
   );
 }
@@ -1150,10 +1123,15 @@ function ContinuumIntroOverlay({
   onComplete: () => void;
 }) {
   useEffect(() => {
-    const timer = setTimeout(() => {
-      onComplete();
-    }, 3950);
-    return () => clearTimeout(timer);
+    const timer = setTimeout(onComplete, 2150);
+    // Any click, key press or scroll ends the intro straight away.
+    const dismiss = () => onComplete();
+    const events = ["pointerdown", "keydown", "wheel", "touchmove"] as const;
+    events.forEach((name) => window.addEventListener(name, dismiss, { passive: true }));
+    return () => {
+      clearTimeout(timer);
+      events.forEach((name) => window.removeEventListener(name, dismiss));
+    };
   }, [onComplete]);
 
   return (
@@ -1162,88 +1140,66 @@ function ContinuumIntroOverlay({
       role="status"
       aria-label="Continuum Alternative Services intro animation"
       style={{
-        position: "absolute",
+        position: "fixed",
         inset: 0,
-        zIndex: 50,
-        backgroundColor: "rgba(246, 248, 251, 0.94)",
+        zIndex: 1000,
+        /* Solid, so the page never shows through behind the logo */
+        backgroundColor: BRAND.grayBg,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        justifyContent: "flex-start",
-        paddingTop: isMobile ? "72px" : "104px",
+        justifyContent: "center",
         paddingLeft: isMobile ? 0 : "clamp(24px, 4vw, 64px)",
         paddingRight: isMobile ? 0 : "clamp(24px, 4vw, 64px)",
         boxSizing: "border-box",
+        cursor: "pointer",
       }}
     >
       <style>{`
-        @keyframes casIntroHex {
-          from { stroke-dashoffset: 132; opacity: 0.2; }
-          to { stroke-dashoffset: 0; opacity: 1; }
-        }
-        @keyframes casIntroArc {
-          from { stroke-dashoffset: 36; opacity: 0; }
+        @keyframes casIntroDraw {
+          from { opacity: 0.3; }
           to { stroke-dashoffset: 0; opacity: 1; }
         }
         @keyframes casIntroPop {
-          0% { opacity: 0; transform: scale(0.6); }
+          0% { opacity: 0; transform: scale(0.5); }
           100% { opacity: 1; transform: scale(1); }
         }
-        @keyframes casIntroSpin {
-          0% { transform: rotate(-28deg) scale(0.92); opacity: 0; }
-          35% { opacity: 1; }
-          100% { transform: rotate(0deg) scale(1); opacity: 1; }
-        }
         @keyframes casIntroWordmark {
-          from { opacity: 0; transform: translateY(10px); }
+          from { opacity: 0; transform: translateY(8px); }
           to { opacity: 1; transform: translateY(0); }
         }
         @keyframes casIntroRule {
           from { transform: scaleX(0); opacity: 0; }
           to { transform: scaleX(1); opacity: 1; }
         }
+        /* Two-stage exit: the logo panel fades first, then the plain background, so the logo never overlaps page text. */
+        @keyframes casIntroBandExit {
+          0%, 76% { opacity: 1; }
+          90%, 100% { opacity: 0; }
+        }
         @keyframes casIntroExit {
-          0%, 77% { opacity: 1; transform: scale(1); }
-          100% { opacity: 0; transform: scale(1.015); pointer-events: none; }
+          0%, 88% { opacity: 1; }
+          100% { opacity: 0; }
         }
-        .cas-intro-overlay {
-          animation: casIntroExit 3.95s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-        }
-        .cas-intro-emblem {
-          transform-origin: center;
-          animation: casIntroSpin 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
+        .cas-intro-overlay { animation: casIntroExit 2.15s ease-in-out forwards; }
+        .cas-intro-band { animation: casIntroBandExit 2.15s ease-in-out forwards; }
         .cas-intro-hex {
-          stroke-dasharray: 132;
-          stroke-dashoffset: 132;
-          animation: casIntroHex 1.05s ease-out 0.1s forwards;
+          stroke-dasharray: 126;
+          stroke-dashoffset: 126;
+          animation: casIntroDraw 0.6s ease-out forwards;
         }
-        .cas-intro-arc-1 {
-          stroke-dasharray: 36;
-          stroke-dashoffset: 36;
-          animation: casIntroArc 0.62s ease-out 0.72s forwards;
+        .cas-intro-inner {
+          stroke-dasharray: 63;
+          stroke-dashoffset: 63;
+          opacity: 0;
+          animation: casIntroDraw 0.5s ease-out 0.35s forwards;
         }
-        .cas-intro-arc-2 {
-          stroke-dasharray: 36;
-          stroke-dashoffset: 36;
-          animation: casIntroArc 0.62s ease-out 1.02s forwards;
-        }
-        .cas-intro-arc-3 {
-          stroke-dasharray: 36;
-          stroke-dashoffset: 36;
-          animation: casIntroArc 0.62s ease-out 1.32s forwards;
-        }
-        .cas-intro-head-1 { opacity: 0; transform-origin: 32px 18px; animation: casIntroPop 0.35s ease-out 1.12s forwards; }
-        .cas-intro-head-2 { opacity: 0; transform-origin: 26px 36px; animation: casIntroPop 0.35s ease-out 1.42s forwards; }
-        .cas-intro-head-3 { opacity: 0; transform-origin: 13px 23px; animation: casIntroPop 0.35s ease-out 1.72s forwards; }
-        .cas-intro-core { opacity: 0; transform-origin: 24px 24px; animation: casIntroPop 0.4s ease-out 1.55s forwards; }
-        .cas-intro-title { opacity: 0; animation: casIntroWordmark 0.72s ease-out 1.65s forwards; }
-        .cas-intro-rule { transform-origin: center; animation: casIntroRule 0.6s ease-out 1.92s both; }
-        .cas-intro-sub { opacity: 0; animation: casIntroWordmark 0.72s ease-out 2.02s forwards; }
+        .cas-intro-core { opacity: 0; transform-origin: 24px 24px; animation: casIntroPop 0.25s ease-out 0.8s forwards; }
+        .cas-intro-title { opacity: 0; animation: casIntroWordmark 0.45s ease-out 0.7s forwards; }
+        .cas-intro-rule { transform-origin: center; animation: casIntroRule 0.4s ease-out 0.95s both; }
+        .cas-intro-sub { opacity: 0; animation: casIntroWordmark 0.45s ease-out 1.05s forwards; }
         @media (prefers-reduced-motion: reduce) {
-          .cas-intro-overlay { animation: casIntroExit 1s ease-out forwards; }
-          .cas-intro-emblem, .cas-intro-hex, .cas-intro-arc-1, .cas-intro-arc-2, .cas-intro-arc-3,
-          .cas-intro-head-1, .cas-intro-head-2, .cas-intro-head-3, .cas-intro-core,
+          .cas-intro-hex, .cas-intro-inner, .cas-intro-core,
           .cas-intro-title, .cas-intro-rule, .cas-intro-sub {
             animation: none;
             opacity: 1;
@@ -1253,143 +1209,82 @@ function ContinuumIntroOverlay({
       `}</style>
 
       <div
+        className="cas-intro-band"
         style={{
           width: "100%",
           /* Match the page content column (innerStyle), not the full screen */
           maxWidth: isMobile ? "none" : "calc(1320px - 2 * clamp(24px, 4vw, 64px))",
           borderRadius: isMobile ? 0 : "6px",
           backgroundColor: BRAND.navyDeep,
-          borderTop: `1px solid ${BRAND.navySoft}`,
-          borderBottom: `1px solid ${BRAND.navySoft}`,
-          padding: isMobile ? "36px 20px 28px" : "48px clamp(24px, 4vw, 64px) 36px",
+          padding: isMobile ? "44px 20px" : "64px clamp(24px, 4vw, 64px)",
           boxSizing: "border-box",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
         }}
       >
+        <svg
+          width={isMobile ? 112 : 144}
+          height={isMobile ? 112 : 144}
+          viewBox="0 0 48 48"
+          aria-hidden="true"
+          style={{ display: "block", marginBottom: "22px" }}
+        >
+          <polygon
+            className="cas-intro-hex"
+            points={EMBLEM_OUTER}
+            fill="none"
+            stroke={BRAND.white}
+            strokeWidth="2.2"
+            strokeLinejoin="round"
+          />
+          <polygon
+            className="cas-intro-inner"
+            points={EMBLEM_INNER}
+            fill="none"
+            stroke={BRAND.blueLight}
+            strokeWidth="2.2"
+            strokeLinejoin="round"
+          />
+          <circle className="cas-intro-core" cx="24" cy="24" r="3" fill={BRAND.white} />
+        </svg>
+
         <div
+          className="cas-intro-title"
           style={{
-            maxWidth: isMobile ? "none" : "1320px",
-            margin: "0 auto",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
+            fontFamily: SERIF,
+            fontSize: isMobile ? "22px" : "28px",
+            fontWeight: 700,
+            letterSpacing: "0.18em",
+            color: BRAND.white,
+            textAlign: "center",
           }}
         >
-          <div className="cas-intro-emblem" style={{ marginBottom: "24px" }}>
-            <svg
-              width={isMobile ? 128 : 168}
-              height={isMobile ? 128 : 168}
-              viewBox="0 0 48 48"
-              aria-hidden="true"
-              style={{ display: "block" }}
-            >
-              <polygon
-                className="cas-intro-hex"
-                points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5"
-                fill="none"
-                stroke={BRAND.white}
-                strokeWidth="2"
-              />
-              <path
-                className="cas-intro-arc-1"
-                d="M14,19 L24,13 L33,18.5"
-                fill="none"
-                stroke={BRAND.blueLight}
-                strokeWidth="2.3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <polygon
-                className="cas-intro-head-1"
-                points="35,19.5 31,14.5 29.5,20"
-                fill={BRAND.blueLight}
-              />
-              <path
-                className="cas-intro-arc-2"
-                d="M35,23 L35,31 L25.5,36.5"
-                fill="none"
-                stroke={BRAND.white}
-                strokeWidth="2.3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <polygon
-                className="cas-intro-head-2"
-                points="23.5,37.5 29.5,37 26.5,32.5"
-                fill={BRAND.white}
-              />
-              <path
-                className="cas-intro-arc-3"
-                d="M21,35.5 L13,31 L13,22.5"
-                fill="none"
-                stroke={BRAND.blueLight}
-                strokeWidth="2.3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <polygon
-                className="cas-intro-head-3"
-                points="13,20 9.8,24.8 16.2,24.8"
-                fill={BRAND.blueLight}
-              />
-              <circle className="cas-intro-core" cx="24" cy="24" r="3" fill={BRAND.white} />
-            </svg>
-          </div>
+          CONTINUUM
+        </div>
 
-          <div
-            className="cas-intro-title"
-            style={{
-              fontFamily: SERIF,
-              fontSize: isMobile ? "22px" : "28px",
-              fontWeight: 700,
-              letterSpacing: "0.18em",
-              color: BRAND.white,
-              textAlign: "center",
-            }}
-          >
-            CONTINUUM
-          </div>
+        <div
+          className="cas-intro-rule"
+          style={{
+            width: "72px",
+            height: "1.5px",
+            backgroundColor: BRAND.blueMid,
+            margin: "12px 0",
+          }}
+        />
 
-          <div
-            className="cas-intro-rule"
-            style={{
-              width: "72px",
-              height: "1.5px",
-              backgroundColor: BRAND.blueMid,
-              margin: "12px 0",
-            }}
-          />
-
-          <div
-            className="cas-intro-sub"
-            style={{
-              fontSize: isMobile ? "10.5px" : "11.5px",
-              fontWeight: 600,
-              letterSpacing: "0.24em",
-              textTransform: "uppercase",
-              color: BRAND.blueLight,
-              textAlign: "center",
-            }}
-          >
-            Alternative Services
-          </div>
-
-          <button
-            onClick={onComplete}
-            style={{
-              marginTop: "28px",
-              backgroundColor: "transparent",
-              border: `1px solid ${BRAND.navySoft}`,
-              color: "#94A3B8",
-              borderRadius: "4px",
-              padding: "5px 12px",
-              fontSize: "11px",
-              fontWeight: 500,
-              letterSpacing: "0.06em",
-              cursor: "pointer",
-            }}
-          >
-            Skip Intro
-          </button>
+        <div
+          className="cas-intro-sub"
+          style={{
+            fontSize: isMobile ? "10.5px" : "11.5px",
+            fontWeight: 600,
+            letterSpacing: "0.24em",
+            textTransform: "uppercase",
+            color: BRAND.blueLight,
+            textAlign: "center",
+          }}
+        >
+          Alternative Services
         </div>
       </div>
     </div>
@@ -1968,9 +1863,9 @@ export default function ContinuumRedesignMockup() {
   const [page, setPage] = useState<PageId>("home");
   const [viewport, setViewport] = useState<ViewportMode>("desktop");
   const [showIntro, setShowIntro] = useState<boolean>(() => {
-    // Play the logo intro once per browser session; "Replay Intro" still shows it on demand.
+    // Play the logo intro once per visitor; "Replay Intro" still shows it on demand.
     try {
-      return window.sessionStorage.getItem("cas-intro-seen") !== "1";
+      return window.localStorage.getItem("cas-intro-seen") !== "1";
     } catch {
       return true;
     }
@@ -2203,7 +2098,7 @@ export default function ContinuumRedesignMockup() {
             isMobile={isMobile}
             onComplete={() => {
               try {
-                window.sessionStorage.setItem("cas-intro-seen", "1");
+                window.localStorage.setItem("cas-intro-seen", "1");
               } catch {
                 /* storage unavailable: the intro simply plays again next load */
               }
