@@ -1,0 +1,3846 @@
+import { useState, type CSSProperties } from "react";
+
+type PageId = "home" | "services" | "approach" | "partnerships" | "team" | "insights" | "contact";
+type ViewportMode = "desktop" | "mobile";
+type PillarKey = "data" | "processes" | "technology" | "people";
+type InsightCategory =
+  | "All"
+  | "Fund Administration"
+  | "Automation & AI"
+  | "Operating Model"
+  | "Treasury & NAV";
+
+const BRAND = {
+  navy: "#0F1F3D",
+  navyDeep: "#0B162C",
+  navyMuted: "#1A325C",
+  navySoft: "#233F70",
+  blue: "#1D63B8",
+  blueMid: "#3B82D6",
+  blueLight: "#93C5FD",
+  blueSoft: "#EBF3FC",
+  amber: "#F59E0B",
+  amberLight: "#FDE68A",
+  white: "#FFFFFF",
+  grayBg: "#F6F8FB",
+  grayMid: "#E8EDF5",
+  border: "#E2E8F0",
+  borderStrong: "#CBD5E1",
+  ink: "#1E293B",
+  muted: "#64748B",
+  successBg: "#ECFDF5",
+  successBorder: "#A7F3D0",
+  successInk: "#065F46",
+};
+
+const SERIF = 'Georgia, "Times New Roman", Times, serif';
+const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+const LINKEDIN_URL = "https://www.linkedin.com/company/continuum-alternative-services-llc";
+const EMAIL_ADDRESS = "info@continuumaltservices.com";
+
+interface Capability {
+  num: string;
+  id: string;
+  title: string;
+  summary: string;
+  outcomes: string[];
+  deliverables: string[];
+}
+
+const CAPABILITIES: Capability[] = [
+  {
+    num: "01",
+    id: "operating-model",
+    title: "Operating Model Transformation",
+    summary:
+      "Design and implement scalable target operating models across accounting, investment operations, treasury, technology, and data.",
+    outcomes: [
+      "Clear ownership across internal teams and third-party administrators",
+      "Institutional governance and documented control frameworks",
+      "Scalable workflows built for multi-fund and strategy growth",
+    ],
+    deliverables: [
+      "Current-state diagnostic & target operating model blueprint",
+      "Middle/back-office workflow redesign & RACI matrix",
+      "Implementation roadmap & executive PMO oversight",
+    ],
+  },
+  {
+    num: "02",
+    id: "fund-accounting",
+    title: "Fund Accounting & NAV",
+    summary:
+      "Optimize NAV close, financial reporting, post-NAV workflows, and accounting controls with stronger administrator oversight and audit remediation support.",
+    outcomes: [
+      "Faster, more predictable monthly and quarterly NAV close cycles",
+      "Audit-ready valuation, fee, and waterfall validation with workpaper standardization",
+      "Reduced reconciliation breaks across custodians and admins",
+    ],
+    deliverables: [
+      "Close calendar compression, control checklists & workpaper standardization",
+      "Post-NAV workflow design (reporting & analytics) and waterfall validation",
+      "Audit remediation support, LP financial reporting & audit readiness playbooks",
+    ],
+  },
+  {
+    num: "03",
+    id: "treasury",
+    title: "Treasury & Liquidity",
+    summary:
+      "Modernize cash forecasting, liquidity management, credit-facility workflows, and banking infrastructure.",
+    outcomes: [
+      "Real-time visibility into fund-level cash and liquidity runway",
+      "Controlled borrowing-base and covenant compliance monitoring",
+      "Hardened bank entitlements and cash movement controls",
+    ],
+    deliverables: [
+      "13-week & multi-quarter cash forecasting architecture",
+      "Subscription line & credit-facility operating workflows",
+      "Bank connectivity, entitlement governance & wire controls",
+    ],
+  },
+  {
+    num: "04",
+    id: "technology-data",
+    title: "Technology & Data",
+    summary:
+      "Assess and modernize the technology architecture supporting the investment platform, post-NAV reporting workflows, integrations, and enterprise data strategy.",
+    outcomes: [
+      "Unified golden-source data across portfolio, accounting, and LP reporting",
+      "Vendor-agnostic system selection with clear ROI",
+      "Elimination of brittle spreadsheet-driven handoffs",
+    ],
+    deliverables: [
+      "Platform architecture, data lineage & post-NAV workflow design",
+      "RFP management & vendor evaluation (GL, loan, portfolio systems)",
+      "API integration, workpaper standardization & enterprise data blueprint",
+    ],
+  },
+  {
+    num: "05",
+    id: "fund-admin",
+    title: "Fund Administration & Oversight",
+    summary:
+      "Support administrator selection, transition, and ongoing governance with measurable SLAs and performance metrics.",
+    outcomes: [
+      "De-risked administrator onboarding and parallel-run transitions",
+      "Objective KPI/SLA scorecards holding service providers accountable",
+      "Clear delineation between shadow accounting and oversight",
+    ],
+    deliverables: [
+      "Administrator RFP, scoring model & contract negotiation support",
+      "Transition playbook, data migration & parallel close governance",
+      "Ongoing oversight operating model & quarterly service reviews",
+    ],
+  },
+  {
+    num: "06",
+    id: "ai-automation",
+    title: "Automation & AI",
+    summary:
+      "Identify and implement practical, governed AI and automation across data ingestion, reconciliations, and exception management.",
+    outcomes: [
+      "Reduced manual effort across NAV, cash, and loan lifecycle events",
+      "Human-in-the-loop controls aligned with LP and regulatory expectations",
+      "Prioritized use cases tied to measurable operational ROI",
+    ],
+    deliverables: [
+      "AI readiness & high-value use-case opportunity assessment",
+      "Exception-based reconciliation & document ingestion workflows",
+      "AI governance, audit trail & model risk control framework",
+    ],
+  },
+  {
+    num: "07",
+    id: "investment-diligence",
+    title: "Investment & Operating Diligence",
+    summary:
+      "Independent, operator-led due diligence for private equity deals across operating platforms, service providers, and financing structures.",
+    outcomes: [
+      "Clear visibility into pre-close operating risk, leverage, and scalability",
+      "Objective trade finance and working capital structure review",
+      "End-to-end credit facility lifecycle evaluation prior to commitment",
+    ],
+    deliverables: [
+      "Operating platform, service-provider & financing structure assessment",
+      "Trade finance, working capital & credit facility lifecycle review",
+      "Investment/Operating Committee–ready due diligence narratives and risk assessments",
+    ],
+  },
+  {
+    num: "08",
+    id: "specialty-finance",
+    title: "Specialty Finance Advisory",
+    summary:
+      "Design and evaluate accounts receivable finance, supply chain finance, and working capital programs integrated with treasury and operational controls.",
+    outcomes: [
+      "Improved liquidity and cash conversion through DSO and DPO optimization",
+      "Disciplined risk, eligibility, and concentration oversight",
+      "Seamless alignment between specialty finance programs and treasury controls",
+    ],
+    deliverables: [
+      "Accounts receivable finance (true-sale, non-recourse) program evaluation",
+      "Supply chain finance program design & DSO/DPO optimization roadmap",
+      "Risk, eligibility & concentration analysis integrated with treasury and controls",
+    ],
+  },
+];
+
+const CORE_VALUES = [
+  {
+    title: "Independence",
+    detail: "Non-biased assessments free from vendor, administrator, or product conflicts.",
+  },
+  {
+    title: "Institutional Rigor",
+    detail: "Standards aligned with Investment Committees, LPs, auditors, and regulators.",
+  },
+  {
+    title: "Operational Depth",
+    detail: "First-hand operating experience across private equity and private credit platforms.",
+  },
+  {
+    title: "Focused Execution",
+    detail: "Speed to insight paired with practical, hands-on implementation.",
+  },
+  {
+    title: "Outcome Orientation",
+    detail: "Measurable improvements in performance, control, and institutional scalability.",
+  },
+];
+
+const ENGAGEMENT_MODELS = [
+  {
+    label: "Model 01",
+    title: "Discovery",
+    detail:
+      "Targeted diagnostic engagements to surface operating risk, control gaps, and a defined scope for deeper execution.",
+  },
+  {
+    label: "Model 02",
+    title: "Project-Based",
+    detail:
+      "Focused, milestone-driven delivery across diligence, administrator transitions, close acceleration, or technology modernization.",
+  },
+  {
+    label: "Model 03",
+    title: "Ongoing Advisory",
+    detail:
+      "Sustained senior practitioner counsel and governance oversight as AUM, fund structures, and platform complexity grow.",
+  },
+];
+
+const FOUR_PILLARS: Record<
+  PillarKey,
+  { label: string; headline: string; detail: string; aiDetail: string }
+> = {
+  data: {
+    label: "Data",
+    headline: "Golden-Source Data & Lineage",
+    detail:
+      "Establish governed, reconciled data pipelines across custodians, fund administrators, loan systems, and LP reporting.",
+    aiDetail:
+      "Ensure clean reference data, security-master governance, and lineage so AI models operate on auditable inputs.",
+  },
+  processes: {
+    label: "Processes",
+    headline: "Controlled, Exception-Based Workflows",
+    detail:
+      "Standardize NAV close, treasury, cash, and investment lifecycle processes with clear accountability and audit trails.",
+    aiDetail:
+      "Automate repetitive ingestion and reconciliation steps while embedding human-in-the-loop review for exceptions.",
+  },
+  technology: {
+    label: "Technology",
+    headline: "Modern, Integrated Architecture",
+    detail:
+      "Align accounting, portfolio, treasury, and reporting platforms through clean APIs without vendor lock-in.",
+    aiDetail:
+      "Deploy practical, secure AI tooling integrated directly into existing enterprise systems and control environments.",
+  },
+  people: {
+    label: "People",
+    headline: "Senior Governance & Operating Ownership",
+    detail:
+      "Clarify roles between internal finance/ops teams and external service providers so institutional knowledge scales.",
+    aiDetail:
+      "Pair change management, approval governance, and practitioner oversight to drive sustained adoption and LP confidence.",
+  },
+};
+
+const PLATFORM_STAGES = [
+  { step: "01", label: "Investments", detail: "Deal & loan lifecycle capture" },
+  { step: "02", label: "Operations", detail: "Trade, middle & back-office workflows" },
+  { step: "03", label: "Treasury", detail: "Cash, facilities & liquidity controls" },
+  { step: "04", label: "Accounting & NAV", detail: "Close, valuations & waterfalls" },
+  { step: "05", label: "Data & Technology", detail: "Integrations, golden source & AI" },
+  { step: "06", label: "Reporting & Oversight", detail: "LP reporting & admin governance" },
+];
+
+const APPROACH_PHASES = [
+  {
+    phase: "Phase 01",
+    shorthand: "Diagnose",
+    title: "Diagnostic & Target Operating Model",
+    duration: "Discovery & Alignment",
+    description:
+      "Rapid, senior-led assessment of current workflows, controls, service providers, and data architecture to pinpoint operational bottlenecks and risk.",
+    bullets: [
+      "Stakeholder interviews across CFO, COO, and investment teams",
+      "End-to-end process, control, and technology gap analysis",
+      "Prioritized target operating model and business case",
+    ],
+    deliverables: [
+      "Executive summary of findings",
+      "Defined scope for deeper engagement",
+    ],
+  },
+  {
+    phase: "Phase 02",
+    shorthand: "Design",
+    title: "Design & Hands-On Implementation",
+    duration: "Execution",
+    description:
+      "Practitioner-led execution alongside your team and service providers—translating strategy into working workflows, systems, and governed processes.",
+    bullets: [
+      "Administrator transitions, system implementations, and integrations",
+      "Treasury, NAV close, and reconciliation workflow buildout",
+      "Controlled AI and automation deployment with clear audit trails",
+    ],
+    deliverables: [
+      "Investment/Operating Committee–ready (IC/OC-ready) report",
+      "Target workflow, system, and control implementation playbooks",
+    ],
+  },
+  {
+    phase: "Phase 03",
+    shorthand: "Deliver",
+    title: "Controls, Governance & Institutional Scale",
+    duration: "Embed & Sustain",
+    description:
+      "Embed KPIs, SLAs, and operating playbooks so your platform scales smoothly across new funds, strategies, and LP due diligence.",
+    bullets: [
+      "Service-provider SLA scorecards and oversight cadence",
+      "Documented SOPs, control matrices, and team enablement",
+      "Ongoing advisory support as AUM and complexity grow",
+    ],
+    deliverables: [
+      "SLA scorecards, governance cadence & operating SOPs",
+      "Ongoing advisory and oversight handoff",
+    ],
+  },
+];
+
+interface TeamMember {
+  name: string;
+  role: string;
+  focus: string;
+  initials: string;
+  accent: string;
+  photoUrl: string;
+  bio: string;
+}
+
+const TEAM_MEMBERS: TeamMember[] = [
+  {
+    name: "Jim Wilk",
+    role: "Founder",
+    focus: "Private Markets Operations, Accounting, Treasury & Technology",
+    initials: "JW",
+    accent: "#1D63B8",
+    photoUrl:
+      "https://static.wixstatic.com/media/806fd1_0ac094a5f6e24829ac269a59b3158d8f~mv2.png/v1/crop/x_35,y_40,w_520,h_580/fill/w_240,h_240,al_c,q_85,enc_jpeg/headshot.jpg",
+    bio: "Founder of Continuum Alternative Services with 20+ years in private markets operations and treasury. Advises private equity sponsors, private credit funds, and alternative investment managers on operating model transformation, NAV process acceleration, treasury optimization, administrator oversight, and technology modernization.",
+  },
+  {
+    name: "Kelly Adams",
+    role: "Senior Advisor",
+    focus: "Data Governance & Technology",
+    initials: "KA",
+    accent: "#2563EB",
+    photoUrl:
+      "https://static.wixstatic.com/media/806fd1_05a312b4b4614958becc1256479cbfb7~mv2.png/v1/crop/x_40,y_175,w_480,h_540/fill/w_240,h_240,al_c,q_85,enc_jpeg/headshot.jpg",
+    bio: "40+ years across asset management, financial technology, and data architecture. Former Director and Global Head of Data Governance at Aflac Global Investments, with senior leadership roles at AIG ($350B portfolio), FX Concepts, Indus Valley Partners, Deutsche Bank, and Morgan Stanley.",
+  },
+  {
+    name: "Adam Alesandro",
+    role: "Strategic Technology Advisor",
+    focus: "Technology, Data & AI",
+    initials: "AA",
+    accent: "#1A325C",
+    photoUrl:
+      "https://static.wixstatic.com/media/806fd1_b1a9e4468d1f450bafe681d81f29453b~mv2.png/v1/crop/x_35,y_180,w_480,h_540/fill/w_240,h_240,al_c,q_85,enc_jpeg/headshot.jpg",
+    bio: "Founder and Principal of Elevenscale with 20+ years of alternative investment technology leadership across private equity, private credit, hedge funds, and fund administration. Previously held senior technology roles at Steadfast Financial, HedgeServ, and Stonegate Global Fund Services.",
+  },
+  {
+    name: "Eric Konigsberg, FRM, PRM, CPM",
+    role: "Senior Advisor",
+    focus: "Alternative Investments & Operating Strategy",
+    initials: "EK",
+    accent: "#1D63B8",
+    photoUrl:
+      "https://static.wixstatic.com/media/806fd1_2011918c277341c7acf8a5d49e3c2bc0~mv2.png/v1/crop/x_25,y_30,w_395,h_445/fill/w_240,h_240,al_c,q_85,enc_jpeg/headshot.jpg",
+    bio: "20+ years across asset management, alternative investments, investment risk, and operating transformation. Former Managing Director and COO of Rockefeller Asset Management ($16B+ division), with prior senior leadership roles at Fiera Capital and Larch Lane Advisors.",
+  },
+  {
+    name: "Stuart Thomson",
+    role: "Senior Advisor",
+    focus: "Investment Technology & Operations",
+    initials: "ST",
+    accent: "#233F70",
+    photoUrl:
+      "https://static.wixstatic.com/media/806fd1_38ad975e0802434f8586f9d5cea381c9~mv2.png/v1/crop/x_35,y_175,w_485,h_545/fill/w_240,h_240,al_c,q_85,enc_jpeg/headshot.jpg",
+    bio: "30+ years in investment-management technology, portfolio accounting, and operations transformation. Previously led global multi-year platform implementations at SimCorp and held transformation leadership roles at OppenheimerFunds, EY, and Sapient Global Markets.",
+  },
+  {
+    name: "Michael F. James, MBA",
+    role: "Senior Advisor",
+    focus: "Fund Accounting & Financial Operations",
+    initials: "MJ",
+    accent: "#1D63B8",
+    photoUrl:
+      "https://static.wixstatic.com/media/806fd1_ac5e0f98a8874b2b8db42afa06d8a7f7~mv2.png/v1/crop/x_35,y_40,w_520,h_580/fill/w_240,h_240,al_c,q_85,enc_jpeg/headshot.jpg",
+    bio: "Founder of Winstone Advisory with 20+ years in fund accounting and financial reporting. Spent 12+ years at FIS Global (Investran) as Principal and Head of Financial Reporting for Private Equity advising Bain Capital, Goldman Sachs, Apollo, KKR, Blackstone, and TPG; earlier at EY and KPMG.",
+  },
+];
+
+const PARTNER_CATEGORIES = [
+  {
+    short: "Liquidity & Treasury",
+    title: "Liquidity, Treasury & Financing Platforms",
+    desc: "Cash visibility, facility administration, and banking connectivity solutions.",
+  },
+  {
+    short: "Accounting & Loan GL",
+    title: "Accounting, G/L & Loan Management Systems",
+    desc: "Institutional partnership accounting, portfolio, and private credit loan platforms.",
+  },
+  {
+    short: "Data & Intelligence",
+    title: "Data Aggregation & Intelligence Layer",
+    desc: "Enterprise data warehouses, golden-source reconciliation, and API integration layers.",
+  },
+  {
+    short: "Investor Analytics",
+    title: "Fund & Investor Data Analytics",
+    desc: "LP reporting portals, performance attribution, and executive dashboards.",
+  },
+  {
+    short: "Credit & Collateral",
+    title: "Credit, Collateral & Portfolio Monitoring",
+    desc: "Covenant tracking, borrowing-base validation, and borrower financial ingestion.",
+  },
+  {
+    short: "Operating Advisors",
+    title: "Specialist Operating Advisors",
+    desc: "Vetted domain specialists brought in seamlessly when engagements require niche depth.",
+  },
+];
+
+interface InsightArticle {
+  id: string;
+  category: Exclude<InsightCategory, "All">;
+  title: string;
+  date: string;
+  readTime: string;
+  author: string;
+  summary: string;
+  takeaways: string[];
+  body: string[];
+}
+
+const INSIGHTS: InsightArticle[] = [
+  {
+    id: "ai-middle-back-office",
+    category: "Automation & AI",
+    title: "Practical AI in Middle- & Back-Office Operations: Where Governance Meets ROI",
+    date: "November 2026",
+    readTime: "6 min read",
+    author: "Adam Alesandro & Kelly Adams",
+    summary:
+      "How private equity and private credit managers move beyond AI pilots to auditable, exception-based workflows across NAV, cash, and borrower document ingestion.",
+    takeaways: [
+      "Prioritize high-friction, repeatable workflows (credit notices, capital call/distribution checks, cash break triage) over broad chatbot rollouts.",
+      "Anchor every use case on clean data lineage, human-in-the-loop sign-off, and full audit trails that withstand LP ODD and SEC scrutiny.",
+      "Align Data, Processes, Technology, and People before selecting point solutions to avoid creating a new layer of disconnected tools.",
+    ],
+    body: [
+      "Alternative investment managers face growing pressure to scale AUM and fund complexity without linearly expanding back-office headcount. Yet many early AI initiatives stall because they focus on standalone tools rather than the underlying data and control architecture.",
+      "In private markets, institutional credibility depends on explainability and auditability. The highest-ROI deployments treat AI as an intelligent exception-management layer: ingesting unstructured loan and portfolio documents, flagging reconciliation breaks early, and routing anomalies to experienced fund controllers for governed approval.",
+    ],
+  },
+  {
+    id: "nav-close-acceleration",
+    category: "Treasury & NAV",
+    title: "Accelerating the Private Credit NAV Close Without Compromising Controls",
+    date: "October 2026",
+    readTime: "5 min read",
+    author: "Jim Wilk & Michael F. James",
+    summary:
+      "A practical framework for compressing close timelines by fixing upstream loan data handoffs, daily cash reconciliations, and administrator SLA accountability.",
+    takeaways: [
+      "Most close delays originate upstream in trade capture, accrual cutoffs, and unstandardized borrower reporting—not in final GL sign-off.",
+      "Shifting from month-end detective checks to daily/weekly exception reconciliations eliminates late-cycle surprises.",
+      "Clear RACI boundaries between internal shadow oversight and third-party administrators prevent duplicated effort.",
+    ],
+    body: [
+      "As private credit platforms add evergreen vehicles, SMAs, and rated feeders, traditional quarterly close rhythms break down. Compressing the close calendar requires redesigning the entire data handoff from investment teams and agents to the fund administrator.",
+      "By establishing standardized close calendars, automated cash and position ties, and objective SLA scorecards, managers routinely cut close cycles by 30–40% while strengthening audit readiness.",
+    ],
+  },
+  {
+    id: "fund-admin-transitions",
+    category: "Fund Administration",
+    title: "De-Risking Fund Administrator Transitions: A Parallel-Close Playbook",
+    date: "September 2026",
+    readTime: "7 min read",
+    author: "Michael F. James",
+    summary:
+      "Key governance checkpoints for running an objective administrator RFP, structuring data migration, and managing parallel NAV runs across complex fund structures.",
+    takeaways: [
+      "Evaluate administrators on operational depth in your exact asset class (e.g., direct lending waterfalls, multi-currency credit) rather than headline fee schedules.",
+      "Treat historical data cleansing and security-master normalization as a prerequisite phase before kickoff.",
+      "Define explicit parallel-close exit criteria (tolerance thresholds, LP statement tie-outs, sign-off gates) before cutting over.",
+    ],
+    body: [
+      "Switching fund administrators is one of the highest-risk operational events a sponsor can undertake. Without structured transition governance, migrations routinely drift across quarters and strain LP communications.",
+      "A disciplined playbook combines independent RFP scoring, contracted SLA remedies, clean historical data migration, and structured parallel closes—ensuring zero disruption to investors or auditors.",
+    ],
+  },
+  {
+    id: "target-operating-model-scale",
+    category: "Operating Model",
+    title: "Designing a Scalable Target Operating Model Ahead of Multi-Fund Expansion",
+    date: "August 2026",
+    readTime: "5 min read",
+    author: "Eric Konigsberg & Stuart Thomson",
+    summary:
+      "How COOs and CFOs evolve from bespoke spreadsheet workflows to institutional platforms ready for flagship fundraises and institutional LP due diligence.",
+    takeaways: [
+      "Map operational bottlenecks across the 6-stage lifecycle (Investments through Reporting & Oversight) before buying new software.",
+      "Separate core strategic oversight (kept in-house) from repeatable processing (standardized or outsourced under SLAs).",
+      "Build modular fund-launch playbooks so new vehicles onboard in weeks rather than months.",
+    ],
+    body: [
+      "Growing sponsors often discover that the operating model that worked for Fund I and Fund II buckles under the weight of co-investments, continuation vehicles, and institutional LP reporting demands.",
+      "A target operating model aligns organizational design, service-provider roles, data architecture, and control matrices into a single blueprint that scales smoothly with fundraising momentum.",
+    ],
+  },
+  {
+    id: "treasury-borrowing-base",
+    category: "Treasury & NAV",
+    title: "Modernizing Subscription Line & Borrowing-Base Governance for Private Funds",
+    date: "July 2026",
+    readTime: "4 min read",
+    author: "Jim Wilk",
+    summary:
+      "Strengthening liquidity visibility, covenant monitoring, and bank entitlement controls across multi-lender credit facilities.",
+    takeaways: [
+      "Centralize 13-week cash forecasting alongside facility availability and capital-call timing to optimize fund IRR and liquidity buffers.",
+      "Automate borrowing-base eligibility and covenant checks to eliminate manual spreadsheet risk ahead of lender reporting dates.",
+      "Enforce dual-control wire governance and periodic bank-entitlement recertifications across every fund entity.",
+    ],
+    body: [
+      "Higher interest rates and tighter lender scrutiny have elevated treasury from a back-office cash function to a core strategic discipline for private equity and private credit CFOs.",
+      "Modernizing liquidity infrastructure gives leadership real-time visibility into cash, facility headroom, and covenant compliance while hardening operational controls against payment and reporting risk.",
+    ],
+  },
+];
+
+const CASE_VIGNETTES = [
+  {
+    tag: "Private Credit Manager",
+    metric: "40% Faster Close",
+    title: "Accelerated Quarterly NAV Close & Hardened Cash Controls",
+    detail:
+      "Redesigned administrator oversight, automated daily cash and loan reconciliations, and established borrowing-base governance across a multi-strategy credit platform.",
+  },
+  {
+    tag: "Middle-Market PE Sponsor",
+    metric: "6 Vehicles Migrated",
+    title: "De-Risked Fund Administrator Transition Across 6 Vehicles",
+    detail:
+      "Led vendor RFP, parallel close governance, and data migration with zero disruption to LP reporting or audit timelines.",
+  },
+  {
+    tag: "Alternative Asset Manager",
+    metric: "Golden-Source Data",
+    title: "Enterprise Data & Governed AI Roadmap",
+    detail:
+      "Unified portfolio, accounting, and treasury data feeds and deployed human-in-the-loop exception management for investor reporting.",
+  },
+];
+
+/* ==================== REBUILT ORIGINAL CONTINUUM VISUALS ==================== */
+
+function ContinuumEmblem({ size = 34, inverted = false }: { size?: number; inverted?: boolean }) {
+  const primary = inverted ? BRAND.white : BRAND.navy;
+  const accent = inverted ? BRAND.blueLight : BRAND.blue;
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 48 48"
+      role="img"
+      aria-label="Continuum Alternative Services hexagonal emblem"
+      style={{ display: "block", flexShrink: 0 }}
+    >
+      <polygon
+        points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5"
+        fill="none"
+        stroke={primary}
+        strokeWidth="2.4"
+      />
+      <path
+        d="M14,19 L24,13 L33,18.5"
+        fill="none"
+        stroke={accent}
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <polygon points="35,19.5 31,14.5 29.5,20" fill={accent} />
+      <path
+        d="M35,23 L35,31 L25.5,36.5"
+        fill="none"
+        stroke={primary}
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <polygon points="23.5,37.5 29.5,37 26.5,32.5" fill={primary} />
+      <path
+        d="M21,35.5 L13,31 L13,22.5"
+        fill="none"
+        stroke={accent}
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <polygon points="13,20 9.8,24.8 16.2,24.8" fill={accent} />
+      <circle cx="24" cy="24" r="3" fill={primary} />
+    </svg>
+  );
+}
+
+/** Real cropped headshot with automatic fallback to crisp monogram portrait frame */
+function PrincipalAvatar({ member, size = 56 }: { member: TeamMember; size?: number }) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  if (imgFailed || !member.photoUrl) {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 64 64"
+        role="img"
+        aria-label={`Portrait fallback for ${member.name}`}
+        style={{ borderRadius: "5px", flexShrink: 0, display: "block" }}
+      >
+        <rect width="64" height="64" fill={BRAND.navy} />
+        <rect x="0" y="0" width="64" height="6" fill={member.accent} />
+        <text
+          x="32"
+          y="39"
+          textAnchor="middle"
+          fill={BRAND.white}
+          fontSize="18"
+          fontFamily={SERIF}
+          fontWeight="700"
+        >
+          {member.initials}
+        </text>
+      </svg>
+    );
+  }
+
+  return (
+    <img
+      src={member.photoUrl}
+      alt={member.name}
+      onError={() => setImgFailed(true)}
+      style={{
+        width: `${size}px`,
+        height: `${size}px`,
+        objectFit: "cover",
+        objectPosition: "center top",
+        borderRadius: "5px",
+        border: `1px solid ${BRAND.borderStrong}`,
+        backgroundColor: BRAND.navy,
+        display: "block",
+        flexShrink: 0,
+      }}
+    />
+  );
+}
+
+function FourPillarsVisual({
+  activePillar,
+  onSelectPillar,
+  context = "platform",
+}: {
+  activePillar: PillarKey;
+  onSelectPillar: (p: PillarKey) => void;
+  context?: "platform" | "ai";
+}) {
+  const nodes: { key: PillarKey; cx: number; cy: number; label: string }[] = [
+    { key: "data", cx: 210, cy: 62, label: "DATA" },
+    { key: "processes", cx: 358, cy: 210, label: "PROCESSES" },
+    { key: "technology", cx: 210, cy: 358, label: "TECHNOLOGY" },
+    { key: "people", cx: 62, cy: 210, label: "PEOPLE" },
+  ];
+
+  const activeData = FOUR_PILLARS[activePillar];
+
+  return (
+    <div
+      style={{
+        backgroundColor: BRAND.grayBg,
+        border: `1px solid ${BRAND.border}`,
+        borderRadius: "6px",
+        padding: "18px",
+      }}
+    >
+      <svg
+        viewBox="0 0 420 420"
+        role="img"
+        aria-label="Interactive four-pillar diagram: Data, Processes, Technology, and People orbiting a connected operating intelligence hub"
+        style={{ width: "100%", maxWidth: "350px", height: "auto", display: "block", margin: "0 auto" }}
+      >
+        <circle
+          cx="210"
+          cy="210"
+          r="150"
+          fill="none"
+          stroke={BRAND.blueMid}
+          strokeWidth="1.2"
+          strokeDasharray="5 4"
+          opacity="0.7"
+        />
+        {[
+          [104, 104],
+          [316, 104],
+          [316, 316],
+          [104, 316],
+        ].map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r="5.5" fill={BRAND.blue} />
+        ))}
+        <circle
+          cx="210"
+          cy="210"
+          r="128"
+          fill="none"
+          stroke="#475569"
+          strokeWidth="5"
+          opacity="0.75"
+        />
+        <circle cx="210" cy="210" r="88" fill={BRAND.navyDeep} stroke={BRAND.white} strokeWidth="5" />
+        <g stroke={BRAND.blueMid} strokeWidth="1" opacity="0.55">
+          <line x1="150" y1="196" x2="188" y2="168" />
+          <line x1="188" y1="168" x2="236" y2="164" />
+          <line x1="236" y1="164" x2="270" y2="198" />
+          <line x1="150" y1="196" x2="210" y2="214" />
+          <line x1="188" y1="168" x2="210" y2="214" />
+          <line x1="236" y1="164" x2="210" y2="214" />
+          <line x1="270" y1="198" x2="210" y2="214" />
+          <line x1="164" y1="242" x2="210" y2="214" />
+          <line x1="254" y1="246" x2="210" y2="214" />
+          <line x1="164" y1="242" x2="208" y2="264" />
+          <line x1="208" y1="264" x2="254" y2="246" />
+          <line x1="150" y1="196" x2="164" y2="242" />
+          <line x1="270" y1="198" x2="254" y2="246" />
+        </g>
+        <g stroke={BRAND.amber} strokeWidth="1.2" opacity="0.85">
+          <line x1="188" y1="168" x2="210" y2="214" />
+          <line x1="210" y1="214" x2="254" y2="246" />
+          <line x1="210" y1="214" x2="236" y2="164" />
+        </g>
+        {[
+          [150, 196, BRAND.blueLight, 3],
+          [188, 168, BRAND.amberLight, 3.5],
+          [236, 164, BRAND.amberLight, 3.5],
+          [270, 198, BRAND.blueLight, 3],
+          [164, 242, BRAND.blueLight, 3],
+          [208, 264, BRAND.blueLight, 3],
+          [254, 246, BRAND.amberLight, 3.5],
+        ].map(([cx, cy, fill, r], i) => (
+          <circle key={i} cx={Number(cx)} cy={Number(cy)} r={Number(r)} fill={String(fill)} />
+        ))}
+        <circle cx="210" cy="214" r="10" fill={BRAND.amber} opacity="0.3" />
+        <circle
+          cx="210"
+          cy="214"
+          r="5.5"
+          fill={BRAND.amberLight}
+          stroke={BRAND.amber}
+          strokeWidth="1.5"
+        />
+        <text
+          x="210"
+          y="148"
+          textAnchor="middle"
+          fill={BRAND.blueLight}
+          fontSize="8.5"
+          fontFamily={SANS}
+          fontWeight="700"
+          letterSpacing="1.4"
+        >
+          {context === "ai" ? "GOVERNED AI" : "OPERATING HUB"}
+        </text>
+
+        {nodes.map((node) => {
+          const isSelected = activePillar === node.key;
+          return (
+            <g
+              key={node.key}
+              onClick={() => onSelectPillar(node.key)}
+              style={{ cursor: "pointer" }}
+            >
+              <circle
+                cx={node.cx}
+                cy={node.cy}
+                r="52"
+                fill={isSelected ? BRAND.navy : BRAND.white}
+                stroke={isSelected ? BRAND.navy : BRAND.blueMid}
+                strokeWidth={isSelected ? "2.4" : "1.5"}
+              />
+              <g
+                transform={`translate(${node.cx - 12}, ${node.cy - 28})`}
+                fill="none"
+                stroke={isSelected ? BRAND.blueLight : BRAND.navy}
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                {node.key === "data" && (
+                  <>
+                    <ellipse cx="12" cy="5.5" rx="7" ry="2.8" />
+                    <path d="M5 5.5v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6" />
+                    <path d="M5 11.5v5.5c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-5.5" />
+                  </>
+                )}
+                {node.key === "processes" && (
+                  <>
+                    <circle cx="12" cy="12" r="3.4" />
+                    <path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8" />
+                  </>
+                )}
+                {node.key === "technology" && (
+                  <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.2 1.4 1.3 2.4h5c.1-1 .6-1.8 1.3-2.4A6 6 0 0 0 12 3z" />
+                )}
+                {node.key === "people" && (
+                  <>
+                    <circle cx="12" cy="8" r="3" />
+                    <path d="M6.5 18.5c.4-2.8 2.6-4.5 5.5-4.5s5.1 1.7 5.5 4.5" />
+                    <circle cx="5.5" cy="10.5" r="2" />
+                    <circle cx="18.5" cy="10.5" r="2" />
+                  </>
+                )}
+              </g>
+              <text
+                x={node.cx}
+                y={node.cy + 14}
+                textAnchor="middle"
+                fill={isSelected ? BRAND.white : BRAND.navy}
+                fontSize="10.5"
+                fontFamily={SANS}
+                fontWeight="700"
+                letterSpacing="0.8"
+              >
+                {node.label}
+              </text>
+              <rect
+                x={node.cx - 14}
+                y={node.cy + 22}
+                width="28"
+                height="2.5"
+                rx="1"
+                fill={isSelected ? BRAND.blueLight : BRAND.blue}
+              />
+            </g>
+          );
+        })}
+      </svg>
+
+      <div
+        style={{
+          marginTop: "12px",
+          backgroundColor: BRAND.white,
+          border: `1px solid ${BRAND.border}`,
+          borderLeft: `3px solid ${BRAND.blue}`,
+          borderRadius: "4px",
+          padding: "12px 14px",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "8px",
+            marginBottom: "4px",
+          }}
+        >
+          <span
+            style={{
+              fontSize: "11px",
+              fontWeight: 700,
+              textTransform: "uppercase",
+              letterSpacing: "0.08em",
+              color: BRAND.blue,
+            }}
+          >
+            {activeData.label} Pillar · {activeData.headline}
+          </span>
+          <span style={{ fontSize: "10.5px", color: BRAND.muted }}>Click nodes to inspect</span>
+        </div>
+        <p style={{ fontSize: "12.5px", lineHeight: 1.55, color: BRAND.ink, margin: 0 }}>
+          {context === "ai" ? activeData.aiDetail : activeData.detail}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function TechLoopVisual() {
+  const steps = [
+    { x: 260, y: 42, title: "DECIDE", sub: "Smarter decisions with governed insights" },
+    { x: 430, y: 126, title: "ACT", sub: "Automate & execute with confidence" },
+    { x: 260, y: 210, title: "MEASURE", sub: "Monitor controls & continuously improve" },
+    { x: 90, y: 126, title: "INTEGRATE", sub: "Unify systems & golden-source data" },
+  ];
+  return (
+    <div
+      style={{
+        backgroundColor: BRAND.white,
+        border: `1px solid ${BRAND.border}`,
+        borderRadius: "6px",
+        padding: "16px",
+        marginBottom: "20px",
+      }}
+    >
+      <div
+        style={{
+          fontSize: "10.5px",
+          fontWeight: 700,
+          letterSpacing: "0.1em",
+          textTransform: "uppercase",
+          color: BRAND.blue,
+          marginBottom: "8px",
+        }}
+      >
+        Connected Technology Cycle
+      </div>
+      <svg
+        viewBox="0 0 520 252"
+        role="img"
+        aria-label="Technology intelligence loop: Integrate, Decide, Act, Measure"
+        style={{ width: "100%", height: "auto", display: "block" }}
+      >
+        <ellipse
+          cx="260"
+          cy="126"
+          rx="145"
+          ry="80"
+          fill="none"
+          stroke={BRAND.blueMid}
+          strokeWidth="2"
+          strokeDasharray="6 4"
+        />
+        <circle cx="260" cy="126" r="36" fill={BRAND.navy} />
+        <circle cx="260" cy="126" r="30" fill="none" stroke={BRAND.blueLight} strokeWidth="1.2" />
+        <text
+          x="260"
+          y="123"
+          textAnchor="middle"
+          fill={BRAND.white}
+          fontSize="11"
+          fontFamily={SERIF}
+          fontWeight="700"
+        >
+          DATA &amp;
+        </text>
+        <text
+          x="260"
+          y="138"
+          textAnchor="middle"
+          fill={BRAND.blueLight}
+          fontSize="11"
+          fontFamily={SANS}
+          fontWeight="700"
+        >
+          AI CORE
+        </text>
+        {steps.map((s) => (
+          <g key={s.title} transform={`translate(${s.x}, ${s.y})`}>
+            <rect
+              x="-86"
+              y="-24"
+              width="172"
+              height="48"
+              rx="4"
+              fill={BRAND.grayBg}
+              stroke={BRAND.navy}
+              strokeWidth="1.2"
+            />
+            <text
+              x="0"
+              y="-4"
+              textAnchor="middle"
+              fill={BRAND.navy}
+              fontSize="11"
+              fontFamily={SANS}
+              fontWeight="700"
+              letterSpacing="0.8"
+            >
+              {s.title}
+            </text>
+            <text x="0" y="13" textAnchor="middle" fill={BRAND.muted} fontSize="9.5" fontFamily={SANS}>
+              {s.sub}
+            </text>
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
+function ExecutiveDashboardPreview({ capabilityId }: { capabilityId: string }) {
+  if (capabilityId === "treasury") {
+    return (
+      <div
+        style={{
+          backgroundColor: BRAND.navy,
+          color: BRAND.white,
+          borderRadius: "6px",
+          padding: "18px",
+          marginBottom: "20px",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            borderBottom: `1px solid ${BRAND.navySoft}`,
+            paddingBottom: "10px",
+            marginBottom: "14px",
+          }}
+        >
+          <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.06em" }}>
+            TREASURY &amp; LIQUIDITY CONTROL VIEW
+          </span>
+          <span style={{ fontSize: "11px", color: BRAND.blueLight }}>Illustrative Institutional KPIs</span>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "12px" }}>
+          <div style={{ backgroundColor: BRAND.navyMuted, padding: "12px", borderRadius: "4px" }}>
+            <div style={{ fontSize: "10.5px", color: "#CBD5E1" }}>Total Cash Position</div>
+            <div style={{ fontFamily: SERIF, fontSize: "20px", fontWeight: 700, marginTop: "4px" }}>
+              $2.48B
+            </div>
+            <div style={{ fontSize: "11px", color: BRAND.blueLight, marginTop: "2px" }}>
+              Multi-entity live visibility
+            </div>
+          </div>
+          <div style={{ backgroundColor: BRAND.navyMuted, padding: "12px", borderRadius: "4px" }}>
+            <div style={{ fontSize: "10.5px", color: "#CBD5E1" }}>Facility Utilization</div>
+            <div style={{ fontFamily: SERIF, fontSize: "20px", fontWeight: 700, marginTop: "4px" }}>
+              38%
+            </div>
+            <div style={{ fontSize: "11px", color: BRAND.blueLight, marginTop: "2px" }}>
+              $1.24B drawn / $3.24B avail.
+            </div>
+          </div>
+          <div style={{ backgroundColor: BRAND.navyMuted, padding: "12px", borderRadius: "4px" }}>
+            <div style={{ fontSize: "10.5px", color: "#CBD5E1" }}>Covenant Headroom</div>
+            <div style={{ fontFamily: SERIF, fontSize: "20px", fontWeight: 700, marginTop: "4px" }}>
+              Compliant
+            </div>
+            <div style={{ fontSize: "11px", color: BRAND.blueLight, marginTop: "2px" }}>
+              2.1x leverage · 4.7x coverage
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (capabilityId === "fund-accounting" || capabilityId === "fund-admin") {
+    return (
+      <div
+        style={{
+          backgroundColor: BRAND.navy,
+          color: BRAND.white,
+          borderRadius: "6px",
+          padding: "18px",
+          marginBottom: "20px",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            borderBottom: `1px solid ${BRAND.navySoft}`,
+            paddingBottom: "10px",
+            marginBottom: "14px",
+          }}
+        >
+          <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.06em" }}>
+            NAV &amp; ADMINISTRATOR OVERSIGHT DASHBOARD
+          </span>
+          <span style={{ fontSize: "11px", color: BRAND.blueLight }}>Illustrative Control Scorecard</span>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "12px" }}>
+          <div style={{ backgroundColor: BRAND.navyMuted, padding: "12px", borderRadius: "4px" }}>
+            <div style={{ fontSize: "10.5px", color: "#CBD5E1" }}>Reporting Timeliness</div>
+            <div style={{ fontFamily: SERIF, fontSize: "20px", fontWeight: 700, marginTop: "4px" }}>
+              98.4%
+            </div>
+            <div style={{ fontSize: "11px", color: BRAND.blueLight, marginTop: "2px" }}>
+              On-time LP &amp; close delivery
+            </div>
+          </div>
+          <div style={{ backgroundColor: BRAND.navyMuted, padding: "12px", borderRadius: "4px" }}>
+            <div style={{ fontSize: "10.5px", color: "#CBD5E1" }}>Open Reconciliation Breaks</div>
+            <div style={{ fontFamily: SERIF, fontSize: "20px", fontWeight: 700, marginTop: "4px" }}>
+              -42%
+            </div>
+            <div style={{ fontSize: "11px", color: BRAND.blueLight, marginTop: "2px" }}>
+              Daily exception triage
+            </div>
+          </div>
+          <div style={{ backgroundColor: BRAND.navyMuted, padding: "12px", borderRadius: "4px" }}>
+            <div style={{ fontSize: "10.5px", color: "#CBD5E1" }}>Data Quality Score</div>
+            <div style={{ fontFamily: SERIF, fontSize: "20px", fontWeight: 700, marginTop: "4px" }}>
+              99.2%
+            </div>
+            <div style={{ fontSize: "11px", color: BRAND.blueLight, marginTop: "2px" }}>
+              Validated across admin &amp; GL
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (capabilityId === "operating-model") {
+    return (
+      <div
+        style={{
+          backgroundColor: BRAND.navy,
+          color: BRAND.white,
+          borderRadius: "6px",
+          padding: "18px",
+          marginBottom: "20px",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            borderBottom: `1px solid ${BRAND.navySoft}`,
+            paddingBottom: "10px",
+            marginBottom: "14px",
+          }}
+        >
+          <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.06em" }}>
+            MIDDLE &amp; BACK OFFICE READINESS SCORECARD
+          </span>
+          <span style={{ fontSize: "11px", color: BRAND.blueLight }}>Illustrative Target Benchmarks</span>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "10px" }}>
+          {[
+            { k: "99.6%", v: "NAV Accuracy" },
+            { k: "98.1%", v: "Auto-Rec Rate" },
+            { k: "96.7%", v: "Break Resolution" },
+            { k: "97.7%", v: "Close Timeliness" },
+          ].map((m) => (
+            <div key={m.v} style={{ backgroundColor: BRAND.navyMuted, padding: "10px", borderRadius: "4px" }}>
+              <div style={{ fontFamily: SERIF, fontSize: "18px", fontWeight: 700 }}>{m.k}</div>
+              <div style={{ fontSize: "10.5px", color: "#CBD5E1", marginTop: "2px" }}>{m.v}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return null;
+}
+
+function CapabilityIcon({ id }: { id: string }) {
+  const stroke = BRAND.blue;
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth="1.6">
+      {id === "operating-model" && (
+        <>
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="8.5" y="14" width="7" height="7" rx="1" />
+          <path d="M6.5 10v2h11v-2M12 12v2" />
+        </>
+      )}
+      {id === "fund-accounting" && (
+        <>
+          <rect x="4" y="3" width="16" height="18" rx="1.5" />
+          <line x1="8" y1="8" x2="16" y2="8" />
+          <line x1="8" y1="12" x2="16" y2="12" />
+          <line x1="8" y1="16" x2="12" y2="16" />
+        </>
+      )}
+      {id === "treasury" && (
+        <path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M3 18h18M12 3l9 5H3l9-5z" />
+      )}
+      {id === "technology-data" && (
+        <>
+          <ellipse cx="12" cy="6" rx="7" ry="2.8" />
+          <path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6" />
+          <path d="M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6" />
+        </>
+      )}
+      {id === "fund-admin" && (
+        <>
+          <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" />
+          <path d="M9 12l2 2 4-4" />
+        </>
+      )}
+      {id === "ai-automation" && (
+        <>
+          <circle cx="12" cy="12" r="3" />
+          <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" />
+        </>
+      )}
+      {id === "investment-diligence" && (
+        <>
+          <circle cx="11" cy="11" r="6" />
+          <path d="M20 20l-4.2-4.2M9 11l1.5 1.5L13.5 9.5" />
+        </>
+      )}
+      {id === "specialty-finance" && (
+        <>
+          <rect x="3" y="5" width="18" height="14" rx="1.5" />
+          <path d="M3 10h18M7 15h4M15 15h2" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+function ServicesBannerVisual() {
+  return (
+    <svg
+      viewBox="0 0 920 156"
+      role="img"
+      aria-label="End-to-end private markets operating architecture schematic"
+      style={{
+        width: "100%",
+        height: "auto",
+        display: "block",
+        borderRadius: "6px",
+        border: `1px solid ${BRAND.border}`,
+        marginBottom: "24px",
+      }}
+    >
+      <rect width="920" height="156" fill={BRAND.navy} />
+      <g stroke={BRAND.navyMuted} strokeWidth="1">
+        <line x1="0" y1="39" x2="920" y2="39" />
+        <line x1="0" y1="78" x2="920" y2="78" />
+        <line x1="0" y1="117" x2="920" y2="117" />
+      </g>
+      <text
+        x="28"
+        y="34"
+        fill={BRAND.blueLight}
+        fontSize="10"
+        fontFamily={SANS}
+        fontWeight="700"
+        letterSpacing="1.6"
+      >
+        END-TO-END OPERATING ARCHITECTURE
+      </text>
+      <text x="28" y="60" fill={BRAND.white} fontSize="20" fontFamily={SERIF} fontWeight="700">
+        Aligned Controls Across Every Fund Function
+      </text>
+      {["Investments", "Operations", "Treasury", "Accounting", "Data & AI", "Oversight"].map(
+        (lbl, i) => {
+          const x = 28 + i * 146;
+          return (
+            <g key={lbl} transform={`translate(${x}, 82)`}>
+              <rect
+                width="134"
+                height="48"
+                rx="4"
+                fill={BRAND.navyMuted}
+                stroke={BRAND.blueMid}
+                strokeWidth="1"
+              />
+              <text
+                x="12"
+                y="20"
+                fill={BRAND.blueLight}
+                fontSize="9.5"
+                fontFamily="monospace"
+                fontWeight="700"
+              >
+                0{i + 1}
+              </text>
+              <text x="12" y="36" fill={BRAND.white} fontSize="11.5" fontFamily={SANS} fontWeight="600">
+                {lbl}
+              </text>
+            </g>
+          );
+        }
+      )}
+    </svg>
+  );
+}
+
+function ApproachVisual() {
+  return (
+    <svg
+      viewBox="0 0 920 156"
+      role="img"
+      aria-label="Three-phase transformation methodology diagram: Diagnose, Design, Deliver"
+      style={{
+        width: "100%",
+        height: "auto",
+        display: "block",
+        borderRadius: "6px",
+        border: `1px solid ${BRAND.border}`,
+        marginBottom: "24px",
+      }}
+    >
+      <rect width="920" height="156" fill={BRAND.grayBg} />
+      <line x1="120" y1="68" x2="800" y2="68" stroke={BRAND.borderStrong} strokeWidth="2" />
+      {[
+        { x: 150, num: "01", title: "Diagnose", sub: "Bottlenecks, Risk & TOM" },
+        { x: 460, num: "02", title: "Design", sub: "Workflows, Systems & IC/OC Report" },
+        { x: 770, num: "03", title: "Deliver", sub: "SLAs, Controls & Scale" },
+      ].map((node) => (
+        <g key={node.num} transform={`translate(${node.x}, 68)`}>
+          <circle r="24" fill={BRAND.navy} />
+          <circle r="19" fill="none" stroke={BRAND.blueLight} strokeWidth="1.2" />
+          <text
+            x="0"
+            y="5"
+            textAnchor="middle"
+            fill={BRAND.white}
+            fontSize="13"
+            fontFamily={SERIF}
+            fontWeight="700"
+          >
+            {node.num}
+          </text>
+          <text
+            x="0"
+            y="48"
+            textAnchor="middle"
+            fill={BRAND.navy}
+            fontSize="13"
+            fontFamily={SERIF}
+            fontWeight="700"
+          >
+            {node.title}
+          </text>
+          <text x="0" y="66" textAnchor="middle" fill={BRAND.muted} fontSize="11" fontFamily={SANS}>
+            {node.sub}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function PartnerEcosystemVisual() {
+  const nodes = [
+    { x: 280, y: 46, label: "Liquidity & Treasury", dark: true },
+    { x: 466, y: 112, label: "Investor Analytics", dark: false },
+    { x: 466, y: 218, label: "Credit & Collateral", dark: true },
+    { x: 280, y: 284, label: "Accounting & Loan GL", dark: false },
+    { x: 94, y: 218, label: "Data & Intelligence", dark: true },
+    { x: 94, y: 112, label: "Operating Advisors", dark: false },
+  ];
+
+  return (
+    <svg
+      viewBox="0 0 560 330"
+      role="img"
+      aria-label="Continuum independent partner ecosystem hub-and-spoke diagram"
+      style={{
+        width: "100%",
+        height: "auto",
+        display: "block",
+        borderRadius: "6px",
+        border: `1px solid ${BRAND.border}`,
+        backgroundColor: BRAND.grayBg,
+      }}
+    >
+      <rect width="560" height="330" fill={BRAND.grayBg} />
+      <circle
+        cx="280"
+        cy="165"
+        r="118"
+        fill="none"
+        stroke={BRAND.borderStrong}
+        strokeWidth="1"
+        strokeDasharray="4 4"
+      />
+      {nodes.map((n) => (
+        <line
+          key={n.label}
+          x1="280"
+          y1="165"
+          x2={n.x}
+          y2={n.y}
+          stroke={BRAND.blueMid}
+          strokeWidth="1.4"
+          opacity="0.6"
+        />
+      ))}
+      <circle cx="280" cy="165" r="50" fill={BRAND.navy} />
+      <circle cx="280" cy="165" r="44" fill="none" stroke={BRAND.blueLight} strokeWidth="1.2" />
+      <polygon
+        points="280,130 296,139 296,157 280,166 264,157 264,139"
+        fill="none"
+        stroke={BRAND.blueLight}
+        strokeWidth="1.6"
+      />
+      <text
+        x="280"
+        y="182"
+        textAnchor="middle"
+        fill={BRAND.white}
+        fontSize="10.5"
+        fontFamily={SERIF}
+        fontWeight="700"
+        letterSpacing="0.8"
+      >
+        CONTINUUM
+      </text>
+      <text
+        x="280"
+        y="194"
+        textAnchor="middle"
+        fill={BRAND.blueLight}
+        fontSize="7.5"
+        fontFamily={SANS}
+        fontWeight="700"
+        letterSpacing="1"
+      >
+        PARTNER HUB
+      </text>
+      {nodes.map((n) => (
+        <g key={n.label} transform={`translate(${n.x}, ${n.y})`}>
+          <rect
+            x="-76"
+            y="-20"
+            width="152"
+            height="40"
+            rx="4"
+            fill={n.dark ? BRAND.navy : BRAND.white}
+            stroke={n.dark ? BRAND.navy : BRAND.blue}
+            strokeWidth="1.2"
+          />
+          <text
+            x="0"
+            y="4"
+            textAnchor="middle"
+            fill={n.dark ? BRAND.white : BRAND.navy}
+            fontSize="11"
+            fontFamily={SANS}
+            fontWeight="600"
+          >
+            {n.label}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function EngagementReadinessVisual() {
+  return (
+    <div
+      style={{
+        backgroundColor: BRAND.navy,
+        color: BRAND.white,
+        borderRadius: "6px",
+        padding: "20px",
+        marginBottom: "18px",
+      }}
+    >
+      <div
+        style={{
+          fontSize: "10.5px",
+          fontWeight: 700,
+          letterSpacing: "0.12em",
+          textTransform: "uppercase",
+          color: BRAND.blueLight,
+          marginBottom: "8px",
+        }}
+      >
+        Direct Principal Engagement
+      </div>
+      <div
+        style={{
+          fontFamily: SERIF,
+          fontSize: "17px",
+          fontWeight: 700,
+          marginBottom: "14px",
+          lineHeight: 1.35,
+        }}
+      >
+        Every inquiry is reviewed directly by a Continuum Managing Director or Senior Advisor.
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
+        {[
+          { k: "24 Hours", v: "Principal response" },
+          { k: "Confidential", v: "NDA-ready discovery" },
+          { k: "Vendor-Agnostic", v: "Objective advice" },
+          { k: "New York & US", v: "National coverage" },
+        ].map((item) => (
+          <div
+            key={item.k}
+            style={{
+              backgroundColor: BRAND.navyMuted,
+              border: `1px solid ${BRAND.navySoft}`,
+              borderRadius: "4px",
+              padding: "10px 12px",
+            }}
+          >
+            <div style={{ fontSize: "13px", fontWeight: 700, color: BRAND.white }}>{item.k}</div>
+            <div style={{ fontSize: "11px", color: "#CBD5E1", marginTop: "2px" }}>{item.v}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ==================== MAIN COMPONENT ==================== */
+
+export default function ContinuumRedesignMockup() {
+  const [page, setPage] = useState<PageId>("home");
+  const [viewport, setViewport] = useState<ViewportMode>("desktop");
+  const [selectedServiceId, setSelectedServiceId] = useState<string>(CAPABILITIES[0].id);
+  const [selectedMemberIdx, setSelectedMemberIdx] = useState<number>(0);
+  const [activePillar, setActivePillar] = useState<PillarKey>("data");
+  const [insightFilter, setInsightFilter] = useState<InsightCategory>("All");
+  const [selectedInsightId, setSelectedInsightId] = useState<string>(INSIGHTS[0].id);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+
+  const [formName, setFormName] = useState("");
+  const [formEmail, setFormEmail] = useState("");
+  const [formFirm, setFormFirm] = useState("");
+  const [formTopic, setFormTopic] = useState("Operating Model Transformation");
+  const [formMessage, setFormMessage] = useState("");
+  const [formSubmitted, setFormSubmitted] = useState(false);
+
+  const isMobile = viewport === "mobile";
+
+  const navigate = (next: PageId, serviceId?: string) => {
+    setPage(next);
+    if (serviceId) setSelectedServiceId(serviceId);
+    setMobileMenuOpen(false);
+  };
+
+  const containerStyle: CSSProperties = {
+    fontFamily: SANS,
+    color: BRAND.ink,
+    backgroundColor: BRAND.grayMid,
+    minHeight: "100%",
+    padding: "16px",
+    boxSizing: "border-box",
+  };
+
+  const frameStyle: CSSProperties = {
+    maxWidth: isMobile ? "410px" : "1160px",
+    margin: "0 auto",
+    backgroundColor: BRAND.white,
+    border: `1px solid ${BRAND.borderStrong}`,
+    borderRadius: "6px",
+    overflow: "hidden",
+  };
+
+  const sectionPad: CSSProperties = {
+    padding: isMobile ? "28px 20px" : "48px 48px",
+  };
+
+  const eyebrowStyle: CSSProperties = {
+    fontSize: "11px",
+    fontWeight: 700,
+    letterSpacing: "0.12em",
+    textTransform: "uppercase",
+    color: BRAND.blue,
+    marginBottom: "10px",
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+  };
+
+  const navItems: { id: PageId; label: string }[] = [
+    { id: "home", label: "Home" },
+    { id: "services", label: "Advisory Services" },
+    { id: "approach", label: "Approach" },
+    { id: "partnerships", label: "Partnerships" },
+    { id: "team", label: "Team" },
+    { id: "insights", label: "Insights" },
+  ];
+
+  const insightCategories: InsightCategory[] = [
+    "All",
+    "Automation & AI",
+    "Fund Administration",
+    "Operating Model",
+    "Treasury & NAV",
+  ];
+
+  const filteredInsights =
+    insightFilter === "All"
+      ? INSIGHTS
+      : INSIGHTS.filter((a) => a.category === insightFilter);
+
+  const activeInsight =
+    filteredInsights.find((a) => a.id === selectedInsightId) || filteredInsights[0];
+
+  const activeCapability =
+    CAPABILITIES.find((c) => c.id === selectedServiceId) || CAPABILITIES[0];
+
+  return (
+    <div style={containerStyle}>
+      {/* Mockup Preview Bar */}
+      <div
+        style={{
+          maxWidth: "1160px",
+          margin: "0 auto 12px auto",
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "12px",
+          padding: "10px 14px",
+          backgroundColor: BRAND.navy,
+          color: BRAND.white,
+          borderRadius: "6px",
+          fontSize: "12px",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <span
+            style={{
+              fontWeight: 700,
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+              color: BRAND.blueLight,
+            }}
+          >
+            Redesign Mock-Up
+          </span>
+          <span style={{ color: "#CBD5E1" }}>
+            Continuum Alternative Services · With Principal Headshots
+          </span>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+          <button
+            onClick={() => setViewport("desktop")}
+            style={{
+              padding: "5px 10px",
+              fontSize: "12px",
+              fontWeight: 600,
+              borderRadius: "4px",
+              border: `1px solid ${viewport === "desktop" ? BRAND.blue : "#334155"}`,
+              backgroundColor: viewport === "desktop" ? BRAND.blue : "transparent",
+              color: BRAND.white,
+              cursor: "pointer",
+            }}
+          >
+            Desktop
+          </button>
+          <button
+            onClick={() => setViewport("mobile")}
+            style={{
+              padding: "5px 10px",
+              fontSize: "12px",
+              fontWeight: 600,
+              borderRadius: "4px",
+              border: `1px solid ${viewport === "mobile" ? BRAND.blue : "#334155"}`,
+              backgroundColor: viewport === "mobile" ? BRAND.blue : "transparent",
+              color: BRAND.white,
+              cursor: "pointer",
+            }}
+          >
+            Mobile (390px)
+          </button>
+        </div>
+      </div>
+
+      {/* Website Frame */}
+      <div style={frameStyle}>
+        {/* Sticky Institutional Header */}
+        <header
+          style={{
+            borderBottom: `1px solid ${BRAND.border}`,
+            backgroundColor: BRAND.white,
+            padding: isMobile ? "14px 20px" : "16px 40px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "12px",
+          }}
+        >
+          <button
+            onClick={() => navigate("home")}
+            style={{
+              background: "none",
+              border: "none",
+              padding: 0,
+              textAlign: "left",
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              gap: "10px",
+              flexShrink: 0,
+            }}
+          >
+            <ContinuumEmblem size={34} />
+            <div>
+              <div
+                style={{
+                  fontFamily: SERIF,
+                  fontWeight: 700,
+                  fontSize: "15px",
+                  color: BRAND.navy,
+                  letterSpacing: "0.03em",
+                  lineHeight: 1.1,
+                }}
+              >
+                CONTINUUM
+              </div>
+              <div
+                style={{
+                  fontSize: "10px",
+                  fontWeight: 600,
+                  letterSpacing: "0.14em",
+                  textTransform: "uppercase",
+                  color: BRAND.muted,
+                  marginTop: "2px",
+                }}
+              >
+                Alternative Services
+              </div>
+            </div>
+          </button>
+
+          {!isMobile ? (
+            <nav style={{ display: "flex", alignItems: "center", gap: "18px" }}>
+              {navItems.map((item) => {
+                const active = page === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => navigate(item.id)}
+                    style={{
+                      background: "none",
+                      border: "none",
+                      borderBottom: active ? `2px solid ${BRAND.blue}` : "2px solid transparent",
+                      padding: "6px 0",
+                      fontSize: "13px",
+                      fontWeight: active ? 700 : 500,
+                      color: active ? BRAND.navy : BRAND.muted,
+                      cursor: "pointer",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+              <button
+                onClick={() => navigate("contact")}
+                style={{
+                  backgroundColor: BRAND.navy,
+                  color: BRAND.white,
+                  border: "none",
+                  borderRadius: "4px",
+                  padding: "9px 14px",
+                  fontSize: "12.5px",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                Schedule a Consultation
+              </button>
+            </nav>
+          ) : (
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              style={{
+                backgroundColor: BRAND.grayBg,
+                border: `1px solid ${BRAND.border}`,
+                borderRadius: "4px",
+                padding: "6px 12px",
+                fontSize: "12px",
+                fontWeight: 600,
+                color: BRAND.navy,
+                cursor: "pointer",
+              }}
+            >
+              {mobileMenuOpen ? "Close" : "Menu"}
+            </button>
+          )}
+        </header>
+
+        {/* Mobile Drawer */}
+        {isMobile && mobileMenuOpen && (
+          <div
+            style={{
+              backgroundColor: BRAND.grayBg,
+              borderBottom: `1px solid ${BRAND.border}`,
+              padding: "12px 20px 18px 20px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "8px",
+            }}
+          >
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => navigate(item.id)}
+                style={{
+                  textAlign: "left",
+                  background: "none",
+                  border: "none",
+                  padding: "8px 0",
+                  fontSize: "14px",
+                  fontWeight: page === item.id ? 700 : 500,
+                  color: page === item.id ? BRAND.blue : BRAND.navy,
+                  cursor: "pointer",
+                }}
+              >
+                {item.label}
+              </button>
+            ))}
+            <button
+              onClick={() => navigate("contact")}
+              style={{
+                marginTop: "6px",
+                backgroundColor: BRAND.navy,
+                color: BRAND.white,
+                border: "none",
+                borderRadius: "4px",
+                padding: "10px 14px",
+                fontSize: "13px",
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              Schedule a Consultation
+            </button>
+          </div>
+        )}
+
+        {/* ==================== HOME PAGE ==================== */}
+        {page === "home" && (
+          <main>
+            <section
+              style={{
+                ...sectionPad,
+                backgroundColor: BRAND.white,
+                borderBottom: `1px solid ${BRAND.border}`,
+              }}
+            >
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: isMobile ? "1fr" : "1.12fr 1fr",
+                  gap: isMobile ? "24px" : "40px",
+                  alignItems: "center",
+                }}
+              >
+                <div>
+                  <div style={eyebrowStyle}>
+                    <span
+                      style={{
+                        width: "22px",
+                        height: "2px",
+                        backgroundColor: BRAND.blue,
+                        display: "inline-block",
+                      }}
+                    />
+                    Private Markets Advisory
+                  </div>
+                  <h1
+                    style={{
+                      fontFamily: SERIF,
+                      fontSize: isMobile ? "24px" : "34px",
+                      lineHeight: 1.2,
+                      color: BRAND.navy,
+                      margin: "0 0 12px 0",
+                      fontWeight: 700,
+                    }}
+                  >
+                    Transforming the Operating Infrastructure Behind Private Markets.
+                  </h1>
+                  <p
+                    style={{
+                      fontSize: "15px",
+                      lineHeight: 1.65,
+                      color: BRAND.muted,
+                      margin: "0 0 24px 0",
+                    }}
+                  >
+                    Continuum Alternative Services aligns{" "}
+                    <strong style={{ color: BRAND.navy }}>
+                      Data, Processes, Technology, and People
+                    </strong>{" "}
+                    so private equity sponsors and private credit managers can build scalable,
+                    controlled, institutional-grade operating platforms.
+                  </p>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+                    <button
+                      onClick={() => navigate("contact")}
+                      style={{
+                        backgroundColor: BRAND.navy,
+                        color: BRAND.white,
+                        border: "none",
+                        borderRadius: "4px",
+                        padding: "11px 20px",
+                        fontSize: "13px",
+                        fontWeight: 600,
+                        cursor: "pointer",
+                      }}
+                    >
+                      Schedule a Consultation
+                    </button>
+                    <button
+                      onClick={() => navigate("services")}
+                      style={{
+                        backgroundColor: BRAND.white,
+                        color: BRAND.navy,
+                        border: `1px solid ${BRAND.borderStrong}`,
+                        borderRadius: "4px",
+                        padding: "11px 20px",
+                        fontSize: "13px",
+                        fontWeight: 600,
+                        cursor: "pointer",
+                      }}
+                    >
+                      Explore Advisory Services →
+                    </button>
+                  </div>
+                </div>
+
+                <FourPillarsVisual
+                  activePillar={activePillar}
+                  onSelectPillar={setActivePillar}
+                  context="platform"
+                />
+              </div>
+            </section>
+
+            {/* Credibility Strip */}
+            <section
+              style={{
+                backgroundColor: BRAND.navy,
+                color: BRAND.white,
+                padding: isMobile ? "22px 20px" : "24px 48px",
+              }}
+            >
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(4, 1fr)",
+                  gap: "20px",
+                }}
+              >
+                {[
+                  { k: "20+ Years", v: "Private Markets Leadership" },
+                  { k: "Senior-Led", v: "Direct Practitioner Execution" },
+                  { k: "Independent", v: "Vendor- & Admin-Agnostic" },
+                  { k: "PE & Credit", v: "Institutional Fund Focus" },
+                ].map((stat) => (
+                  <div key={stat.k}>
+                    <div
+                      style={{
+                        fontFamily: SERIF,
+                        fontSize: "18px",
+                        fontWeight: 700,
+                        color: BRAND.white,
+                      }}
+                    >
+                      {stat.k}
+                    </div>
+                    <div style={{ fontSize: "12px", color: "#CBD5E1", marginTop: "3px" }}>
+                      {stat.v}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Core Capabilities */}
+            <section style={{ ...sectionPad, backgroundColor: BRAND.white }}>
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  justifyContent: "space-between",
+                  alignItems: "flex-end",
+                  gap: "12px",
+                  marginBottom: "28px",
+                }}
+              >
+                <div>
+                  <div style={eyebrowStyle}>Core Capabilities</div>
+                  <h2
+                    style={{
+                      fontFamily: SERIF,
+                      fontSize: isMobile ? "22px" : "26px",
+                      color: BRAND.navy,
+                      margin: 0,
+                    }}
+                  >
+                    End-to-End Operational &amp; Technology Advisory
+                  </h2>
+                </div>
+                <button
+                  onClick={() => navigate("services")}
+                  style={{
+                    background: "none",
+                    border: "none",
+                    color: BRAND.blue,
+                    fontSize: "13px",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                    padding: 0,
+                  }}
+                >
+                  View all 8 practice areas →
+                </button>
+              </div>
+
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: isMobile ? "1fr" : "repeat(2, 1fr)",
+                  gap: "18px",
+                }}
+              >
+                {CAPABILITIES.map((cap) => (
+                  <div
+                    key={cap.id}
+                    onClick={() => navigate("services", cap.id)}
+                    style={{
+                      border: `1px solid ${BRAND.border}`,
+                      borderRadius: "5px",
+                      padding: "22px",
+                      backgroundColor: BRAND.white,
+                      cursor: "pointer",
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "space-between",
+                      gap: "14px",
+                    }}
+                  >
+                    <div>
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          marginBottom: "12px",
+                        }}
+                      >
+                        <div
+                          style={{
+                            width: "40px",
+                            height: "40px",
+                            borderRadius: "4px",
+                            backgroundColor: BRAND.blueSoft,
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                          }}
+                        >
+                          <CapabilityIcon id={cap.id} />
+                        </div>
+                        <span
+                          style={{
+                            fontFamily: SERIF,
+                            fontSize: "18px",
+                            color: "#93B7E2",
+                            fontWeight: 700,
+                          }}
+                        >
+                          {cap.num}
+                        </span>
+                      </div>
+                      <h3
+                        style={{
+                          fontFamily: SERIF,
+                          fontSize: "17px",
+                          color: BRAND.navy,
+                          margin: "0 0 8px 0",
+                        }}
+                      >
+                        {cap.title}
+                      </h3>
+                      <p style={{ fontSize: "13px", lineHeight: 1.6, color: BRAND.muted, margin: 0 }}>
+                        {cap.summary}
+                      </p>
+                    </div>
+                    <div style={{ fontSize: "12px", fontWeight: 600, color: BRAND.blue }}>
+                      Explore capability →
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Operating Platform Architecture Band */}
+            <section
+              style={{
+                ...sectionPad,
+                backgroundColor: BRAND.grayBg,
+                borderTop: `1px solid ${BRAND.border}`,
+                borderBottom: `1px solid ${BRAND.border}`,
+              }}
+            >
+              <div style={eyebrowStyle}>Operating Platform</div>
+              <h2
+                style={{
+                  fontFamily: SERIF,
+                  fontSize: isMobile ? "22px" : "26px",
+                  color: BRAND.navy,
+                  margin: "0 0 20px 0",
+                }}
+              >
+                Built Around the Private Markets Operating Lifecycle
+              </h2>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(6, 1fr)",
+                  gap: "10px",
+                }}
+              >
+                {PLATFORM_STAGES.map((stage) => (
+                  <div
+                    key={stage.step}
+                    style={{
+                      backgroundColor: BRAND.white,
+                      border: `1px solid ${BRAND.border}`,
+                      borderTop: `3px solid ${BRAND.blue}`,
+                      borderRadius: "4px",
+                      padding: "14px 12px",
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontSize: "10px",
+                        fontWeight: 700,
+                        color: BRAND.blue,
+                        fontFamily: "monospace",
+                        marginBottom: "6px",
+                      }}
+                    >
+                      STEP {stage.step}
+                    </div>
+                    <div
+                      style={{
+                        fontFamily: SERIF,
+                        fontSize: "14px",
+                        fontWeight: 700,
+                        color: BRAND.navy,
+                        marginBottom: "4px",
+                      }}
+                    >
+                      {stage.label}
+                    </div>
+                    <div style={{ fontSize: "11.5px", color: BRAND.muted, lineHeight: 1.4 }}>
+                      {stage.detail}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Representative Outcomes */}
+            <section style={{ ...sectionPad, backgroundColor: BRAND.white }}>
+              <div style={eyebrowStyle}>Representative Outcomes</div>
+              <h2
+                style={{
+                  fontFamily: SERIF,
+                  fontSize: isMobile ? "22px" : "26px",
+                  color: BRAND.navy,
+                  margin: "0 0 24px 0",
+                }}
+              >
+                Measurable Impact for Institutional Managers
+              </h2>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
+                  gap: "18px",
+                }}
+              >
+                {CASE_VIGNETTES.map((item) => (
+                  <div
+                    key={item.title}
+                    style={{
+                      backgroundColor: BRAND.grayBg,
+                      border: `1px solid ${BRAND.border}`,
+                      borderRadius: "5px",
+                      padding: "20px",
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: "8px",
+                        marginBottom: "12px",
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontSize: "11px",
+                          fontWeight: 600,
+                          color: BRAND.blue,
+                          backgroundColor: BRAND.blueSoft,
+                          padding: "3px 8px",
+                          borderRadius: "3px",
+                        }}
+                      >
+                        {item.tag}
+                      </span>
+                      <span style={{ fontSize: "11px", fontWeight: 700, color: BRAND.navy }}>
+                        {item.metric}
+                      </span>
+                    </div>
+                    <h3
+                      style={{
+                        fontFamily: SERIF,
+                        fontSize: "16px",
+                        color: BRAND.navy,
+                        margin: "0 0 8px 0",
+                        lineHeight: 1.35,
+                      }}
+                    >
+                      {item.title}
+                    </h3>
+                    <p style={{ fontSize: "13px", lineHeight: 1.6, color: BRAND.muted, margin: 0 }}>
+                      {item.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Senior Leadership Preview with Real Headshots */}
+            <section
+              style={{
+                ...sectionPad,
+                backgroundColor: BRAND.grayBg,
+                borderTop: `1px solid ${BRAND.border}`,
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  justifyContent: "space-between",
+                  alignItems: "flex-end",
+                  gap: "12px",
+                  marginBottom: "22px",
+                }}
+              >
+                <div>
+                  <div style={eyebrowStyle}>Senior Leadership</div>
+                  <h2
+                    style={{
+                      fontFamily: SERIF,
+                      fontSize: isMobile ? "22px" : "26px",
+                      color: BRAND.navy,
+                      margin: 0,
+                    }}
+                  >
+                    Practitioner-Led Across Every Engagement
+                  </h2>
+                </div>
+                <button
+                  onClick={() => navigate("team")}
+                  style={{
+                    background: "none",
+                    border: "none",
+                    color: BRAND.blue,
+                    fontSize: "13px",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                    padding: 0,
+                  }}
+                >
+                  Meet all 6 principals →
+                </button>
+              </div>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
+                  gap: "14px",
+                }}
+              >
+                {TEAM_MEMBERS.map((member, idx) => (
+                  <div
+                    key={member.name}
+                    onClick={() => {
+                      setSelectedMemberIdx(idx);
+                      navigate("team");
+                    }}
+                    style={{
+                      backgroundColor: BRAND.white,
+                      border: `1px solid ${BRAND.border}`,
+                      borderRadius: "5px",
+                      padding: "14px",
+                      cursor: "pointer",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "12px",
+                    }}
+                  >
+                    <PrincipalAvatar member={member} size={56} />
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ fontWeight: 700, fontSize: "13.5px", color: BRAND.navy }}>
+                        {member.name}
+                      </div>
+                      <div style={{ fontSize: "11.5px", color: BRAND.blue, fontWeight: 600 }}>
+                        {member.role}
+                      </div>
+                      <div style={{ fontSize: "11.5px", color: BRAND.muted, marginTop: "2px" }}>
+                        {member.focus}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Latest Insights Preview */}
+            <section
+              style={{
+                ...sectionPad,
+                backgroundColor: BRAND.white,
+                borderTop: `1px solid ${BRAND.border}`,
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  justifyContent: "space-between",
+                  alignItems: "flex-end",
+                  gap: "12px",
+                  marginBottom: "22px",
+                }}
+              >
+                <div>
+                  <div style={eyebrowStyle}>Insights &amp; Perspectives</div>
+                  <h2
+                    style={{
+                      fontFamily: SERIF,
+                      fontSize: isMobile ? "22px" : "26px",
+                      color: BRAND.navy,
+                      margin: 0,
+                    }}
+                  >
+                    Practitioner Briefs for Private Markets Leaders
+                  </h2>
+                </div>
+                <button
+                  onClick={() => navigate("insights")}
+                  style={{
+                    background: "none",
+                    border: "none",
+                    color: BRAND.blue,
+                    fontSize: "13px",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                    padding: 0,
+                  }}
+                >
+                  Explore all Insights →
+                </button>
+              </div>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
+                  gap: "16px",
+                }}
+              >
+                {INSIGHTS.slice(0, 3).map((article) => (
+                  <div
+                    key={article.id}
+                    onClick={() => {
+                      setSelectedInsightId(article.id);
+                      setInsightFilter("All");
+                      navigate("insights");
+                    }}
+                    style={{
+                      backgroundColor: BRAND.grayBg,
+                      border: `1px solid ${BRAND.border}`,
+                      borderRadius: "5px",
+                      padding: "18px",
+                      cursor: "pointer",
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "space-between",
+                      gap: "12px",
+                    }}
+                  >
+                    <div>
+                      <div
+                        style={{
+                          fontSize: "11px",
+                          fontWeight: 600,
+                          color: BRAND.blue,
+                          marginBottom: "6px",
+                        }}
+                      >
+                        {article.category} · {article.readTime}
+                      </div>
+                      <h3
+                        style={{
+                          fontFamily: SERIF,
+                          fontSize: "15.5px",
+                          color: BRAND.navy,
+                          margin: "0 0 8px 0",
+                          lineHeight: 1.35,
+                        }}
+                      >
+                        {article.title}
+                      </h3>
+                      <p style={{ fontSize: "12.5px", color: BRAND.muted, lineHeight: 1.55, margin: 0 }}>
+                        {article.summary}
+                      </p>
+                    </div>
+                    <div style={{ fontSize: "12px", fontWeight: 600, color: BRAND.blue }}>
+                      Read brief →
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Bottom CTA Banner */}
+            <section
+              style={{
+                backgroundColor: BRAND.navy,
+                color: BRAND.white,
+                padding: isMobile ? "32px 20px" : "44px 48px",
+                display: "flex",
+                flexDirection: isMobile ? "column" : "row",
+                alignItems: isMobile ? "flex-start" : "center",
+                justifyContent: "space-between",
+                gap: "20px",
+              }}
+            >
+              <div>
+                <h2
+                  style={{
+                    fontFamily: SERIF,
+                    fontSize: isMobile ? "22px" : "26px",
+                    margin: "0 0 6px 0",
+                    color: BRAND.white,
+                  }}
+                >
+                  Building an Institutional Operating Platform?
+                </h2>
+                <p style={{ fontSize: "14px", color: "#CBD5E1", margin: 0 }}>
+                  Speak directly with our senior principals about your fund operations, treasury,
+                  or technology roadmap.
+                </p>
+              </div>
+              <button
+                onClick={() => navigate("contact")}
+                style={{
+                  backgroundColor: BRAND.white,
+                  color: BRAND.navy,
+                  border: "none",
+                  borderRadius: "4px",
+                  padding: "12px 22px",
+                  fontSize: "13px",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                  flexShrink: 0,
+                }}
+              >
+                Start a Conversation
+              </button>
+            </section>
+          </main>
+        )}
+
+        {/* ==================== SERVICES PAGE ==================== */}
+        {page === "services" && (
+          <main style={sectionPad}>
+            <div style={eyebrowStyle}>Advisory Services</div>
+            <h1
+              style={{
+                fontFamily: SERIF,
+                fontSize: isMobile ? "24px" : "30px",
+                color: BRAND.navy,
+                margin: "0 0 10px 0",
+              }}
+            >
+              Eight Practice Areas Across the Private Markets Platform
+            </h1>
+            <p
+              style={{
+                fontSize: "14px",
+                color: BRAND.muted,
+                maxWidth: "700px",
+                lineHeight: 1.6,
+                margin: "0 0 22px 0",
+              }}
+            >
+              Select a capability below to inspect rebuilt executive visuals, target outcomes, and
+              deliverables.
+            </p>
+
+            {!isMobile && <ServicesBannerVisual />}
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: isMobile ? "1fr" : "280px 1fr",
+                gap: "24px",
+                alignItems: "start",
+              }}
+            >
+              <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                {CAPABILITIES.map((cap) => {
+                  const active = cap.id === activeCapability.id;
+                  return (
+                    <button
+                      key={cap.id}
+                      onClick={() => setSelectedServiceId(cap.id)}
+                      style={{
+                        textAlign: "left",
+                        padding: "12px 14px",
+                        borderRadius: "4px",
+                        border: `1px solid ${active ? BRAND.blue : BRAND.border}`,
+                        backgroundColor: active ? BRAND.blueSoft : BRAND.white,
+                        cursor: "pointer",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "10px",
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontFamily: SERIF,
+                          fontSize: "13px",
+                          fontWeight: 700,
+                          color: BRAND.blue,
+                        }}
+                      >
+                        {cap.num}
+                      </span>
+                      <span
+                        style={{
+                          fontSize: "13px",
+                          fontWeight: active ? 700 : 500,
+                          color: BRAND.navy,
+                        }}
+                      >
+                        {cap.title}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div
+                style={{
+                  border: `1px solid ${BRAND.border}`,
+                  borderRadius: "6px",
+                  padding: isMobile ? "20px" : "28px",
+                  backgroundColor: BRAND.grayBg,
+                }}
+              >
+                <div
+                  style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "10px" }}
+                >
+                  <div
+                    style={{
+                      width: "40px",
+                      height: "40px",
+                      borderRadius: "4px",
+                      backgroundColor: BRAND.white,
+                      border: `1px solid ${BRAND.border}`,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <CapabilityIcon id={activeCapability.id} />
+                  </div>
+                  <div style={{ ...eyebrowStyle, marginBottom: 0 }}>
+                    Capability {activeCapability.num}
+                  </div>
+                </div>
+                <h2
+                  style={{
+                    fontFamily: SERIF,
+                    fontSize: "24px",
+                    color: BRAND.navy,
+                    margin: "0 0 10px 0",
+                  }}
+                >
+                  {activeCapability.title}
+                </h2>
+                <p
+                  style={{
+                    fontSize: "14px",
+                    lineHeight: 1.65,
+                    color: BRAND.ink,
+                    margin: "0 0 20px 0",
+                  }}
+                >
+                  {activeCapability.summary}
+                </p>
+
+                {activeCapability.id === "ai-automation" && (
+                  <div style={{ marginBottom: "20px" }}>
+                    <FourPillarsVisual
+                      activePillar={activePillar}
+                      onSelectPillar={setActivePillar}
+                      context="ai"
+                    />
+                  </div>
+                )}
+                {activeCapability.id === "technology-data" && <TechLoopVisual />}
+                {!isMobile && <ExecutiveDashboardPreview capabilityId={activeCapability.id} />}
+
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
+                    gap: "18px",
+                  }}
+                >
+                  <div
+                    style={{
+                      backgroundColor: BRAND.white,
+                      border: `1px solid ${BRAND.border}`,
+                      borderRadius: "4px",
+                      padding: "16px",
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontSize: "12px",
+                        fontWeight: 700,
+                        textTransform: "uppercase",
+                        letterSpacing: "0.08em",
+                        color: BRAND.navy,
+                        marginBottom: "10px",
+                      }}
+                    >
+                      Target Outcomes
+                    </div>
+                    <ul
+                      style={{
+                        margin: 0,
+                        paddingLeft: "18px",
+                        fontSize: "13px",
+                        lineHeight: 1.6,
+                        color: BRAND.muted,
+                      }}
+                    >
+                      {activeCapability.outcomes.map((o) => (
+                        <li key={o} style={{ marginBottom: "6px" }}>
+                          {o}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div
+                    style={{
+                      backgroundColor: BRAND.white,
+                      border: `1px solid ${BRAND.border}`,
+                      borderRadius: "4px",
+                      padding: "16px",
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontSize: "12px",
+                        fontWeight: 700,
+                        textTransform: "uppercase",
+                        letterSpacing: "0.08em",
+                        color: BRAND.navy,
+                        marginBottom: "10px",
+                      }}
+                    >
+                      Key Deliverables
+                    </div>
+                    <ul
+                      style={{
+                        margin: 0,
+                        paddingLeft: "18px",
+                        fontSize: "13px",
+                        lineHeight: 1.6,
+                        color: BRAND.muted,
+                      }}
+                    >
+                      {activeCapability.deliverables.map((d) => (
+                        <li key={d} style={{ marginBottom: "6px" }}>
+                          {d}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div style={{ marginTop: "22px" }}>
+                  <button
+                    onClick={() => {
+                      setFormTopic(activeCapability.title);
+                      navigate("contact");
+                    }}
+                    style={{
+                      backgroundColor: BRAND.navy,
+                      color: BRAND.white,
+                      border: "none",
+                      borderRadius: "4px",
+                      padding: "10px 18px",
+                      fontSize: "13px",
+                      fontWeight: 600,
+                      cursor: "pointer",
+                    }}
+                  >
+                    Discuss {activeCapability.title} →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </main>
+        )}
+
+        {/* ==================== APPROACH PAGE ==================== */}
+        {page === "approach" && (
+          <main style={sectionPad}>
+            <div style={eyebrowStyle}>Our Approach · Diagnose, Design, Deliver</div>
+            <h1
+              style={{
+                fontFamily: SERIF,
+                fontSize: isMobile ? "24px" : "30px",
+                color: BRAND.navy,
+                margin: "0 0 10px 0",
+              }}
+            >
+              Senior-Led, Outcome-Focused Transformation
+            </h1>
+            <p
+              style={{
+                fontSize: "14px",
+                color: BRAND.muted,
+                maxWidth: "760px",
+                lineHeight: 1.65,
+                margin: "0 0 14px 0",
+              }}
+            >
+              We work at critical inflection points — during diligence, through post-close
+              execution, and as platforms mature — where operating risk, leverage, liquidity, and
+              systems complexity directly impact investment outcomes.
+            </p>
+            <div
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                backgroundColor: BRAND.blueSoft,
+                color: BRAND.navy,
+                border: `1px solid ${BRAND.border}`,
+                borderRadius: "4px",
+                padding: "6px 12px",
+                fontSize: "12px",
+                fontWeight: 700,
+                letterSpacing: "0.04em",
+                marginBottom: "22px",
+              }}
+            >
+              <span>Diagnose</span>
+              <span style={{ color: BRAND.blue }}>→</span>
+              <span>Design</span>
+              <span style={{ color: BRAND.blue }}>→</span>
+              <span>Deliver</span>
+            </div>
+
+            {!isMobile && <ApproachVisual />}
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
+                gap: "18px",
+                marginBottom: "36px",
+              }}
+            >
+              {APPROACH_PHASES.map((p) => (
+                <div
+                  key={p.phase}
+                  style={{
+                    border: `1px solid ${BRAND.border}`,
+                    borderTop: `3px solid ${BRAND.navy}`,
+                    borderRadius: "4px",
+                    padding: "22px",
+                    backgroundColor: BRAND.white,
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
+                    gap: "14px",
+                  }}
+                >
+                  <div>
+                    <div
+                      style={{
+                        fontSize: "11px",
+                        fontWeight: 700,
+                        color: BRAND.blue,
+                        textTransform: "uppercase",
+                        letterSpacing: "0.1em",
+                        marginBottom: "6px",
+                      }}
+                    >
+                      {p.phase} · {p.shorthand} · {p.duration}
+                    </div>
+                    <h2
+                      style={{
+                        fontFamily: SERIF,
+                        fontSize: "18px",
+                        color: BRAND.navy,
+                        margin: "0 0 10px 0",
+                      }}
+                    >
+                      {p.title}
+                    </h2>
+                    <p
+                      style={{
+                        fontSize: "13px",
+                        lineHeight: 1.6,
+                        color: BRAND.muted,
+                        margin: "0 0 14px 0",
+                      }}
+                    >
+                      {p.description}
+                    </p>
+                    <ul
+                      style={{
+                        margin: 0,
+                        paddingLeft: "18px",
+                        fontSize: "12.5px",
+                        lineHeight: 1.6,
+                        color: BRAND.ink,
+                      }}
+                    >
+                      {p.bullets.map((b) => (
+                        <li key={b} style={{ marginBottom: "5px" }}>
+                          {b}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div
+                    style={{
+                      backgroundColor: BRAND.grayBg,
+                      border: `1px solid ${BRAND.border}`,
+                      borderLeft: `3px solid ${BRAND.blue}`,
+                      borderRadius: "4px",
+                      padding: "10px 12px",
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontSize: "10.5px",
+                        fontWeight: 700,
+                        textTransform: "uppercase",
+                        letterSpacing: "0.08em",
+                        color: BRAND.navy,
+                        marginBottom: "6px",
+                      }}
+                    >
+                      Phase Deliverables
+                    </div>
+                    <ul
+                      style={{
+                        margin: 0,
+                        paddingLeft: "16px",
+                        fontSize: "12px",
+                        lineHeight: 1.55,
+                        color: BRAND.muted,
+                      }}
+                    >
+                      {p.deliverables.map((d) => (
+                        <li key={d} style={{ marginBottom: "3px" }}>
+                          {d}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Mission & Values */}
+            <div
+              style={{
+                borderTop: `1px solid ${BRAND.border}`,
+                paddingTop: "32px",
+              }}
+            >
+              <div style={eyebrowStyle}>Mission &amp; Values</div>
+              <h2
+                style={{
+                  fontFamily: SERIF,
+                  fontSize: isMobile ? "22px" : "26px",
+                  color: BRAND.navy,
+                  margin: "0 0 18px 0",
+                }}
+              >
+                What We Stand For
+              </h2>
+
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: isMobile ? "1fr" : "repeat(5, 1fr)",
+                  gap: "12px",
+                  marginBottom: "28px",
+                }}
+              >
+                {CORE_VALUES.map((val, idx) => (
+                  <div
+                    key={val.title}
+                    style={{
+                      backgroundColor: BRAND.grayBg,
+                      border: `1px solid ${BRAND.border}`,
+                      borderTop: `3px solid ${BRAND.blue}`,
+                      borderRadius: "4px",
+                      padding: "16px 14px",
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontSize: "10px",
+                        fontWeight: 700,
+                        fontFamily: "monospace",
+                        color: BRAND.blue,
+                        marginBottom: "6px",
+                      }}
+                    >
+                      0{idx + 1}
+                    </div>
+                    <div
+                      style={{
+                        fontFamily: SERIF,
+                        fontSize: "15px",
+                        fontWeight: 700,
+                        color: BRAND.navy,
+                        marginBottom: "6px",
+                      }}
+                    >
+                      {val.title}
+                    </div>
+                    <p style={{ fontSize: "12px", lineHeight: 1.55, color: BRAND.muted, margin: 0 }}>
+                      {val.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <h3
+                style={{
+                  fontFamily: SERIF,
+                  fontSize: isMobile ? "18px" : "20px",
+                  color: BRAND.navy,
+                  margin: "0 0 14px 0",
+                }}
+              >
+                How We Work With Clients
+              </h3>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
+                  gap: "14px",
+                  marginBottom: "28px",
+                }}
+              >
+                {ENGAGEMENT_MODELS.map((model) => (
+                  <div
+                    key={model.title}
+                    style={{
+                      backgroundColor: BRAND.white,
+                      border: `1px solid ${BRAND.border}`,
+                      borderRadius: "5px",
+                      padding: "18px",
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontSize: "10.5px",
+                        fontWeight: 700,
+                        textTransform: "uppercase",
+                        letterSpacing: "0.08em",
+                        color: BRAND.blue,
+                        marginBottom: "6px",
+                      }}
+                    >
+                      {model.label}
+                    </div>
+                    <div
+                      style={{
+                        fontFamily: SERIF,
+                        fontSize: "16px",
+                        fontWeight: 700,
+                        color: BRAND.navy,
+                        marginBottom: "6px",
+                      }}
+                    >
+                      {model.title}
+                    </div>
+                    <p style={{ fontSize: "12.5px", lineHeight: 1.6, color: BRAND.muted, margin: 0 }}>
+                      {model.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div
+                style={{
+                  backgroundColor: BRAND.navy,
+                  color: BRAND.white,
+                  borderRadius: "6px",
+                  padding: isMobile ? "20px" : "24px 28px",
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: "10.5px",
+                    fontWeight: 700,
+                    letterSpacing: "0.12em",
+                    textTransform: "uppercase",
+                    color: BRAND.blueLight,
+                    marginBottom: "8px",
+                  }}
+                >
+                  Our Mission
+                </div>
+                <p
+                  style={{
+                    fontFamily: SERIF,
+                    fontSize: isMobile ? "15.5px" : "18px",
+                    lineHeight: 1.55,
+                    color: BRAND.white,
+                    margin: 0,
+                  }}
+                >
+                  Our mission is to provide a clear, structured, and practical approach to
+                  improving the operating infrastructure of private markets platforms, enabling
+                  clients to operate with greater control, efficiency, and confidence.
+                </p>
+              </div>
+            </div>
+          </main>
+        )}
+
+        {/* ==================== PARTNERSHIPS PAGE ==================== */}
+        {page === "partnerships" && (
+          <main style={sectionPad}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: isMobile ? "1fr" : "1fr 1.15fr",
+                gap: "32px",
+                alignItems: "center",
+                marginBottom: "32px",
+              }}
+            >
+              <div>
+                <div style={eyebrowStyle}>Strategic Partnerships</div>
+                <h1
+                  style={{
+                    fontFamily: SERIF,
+                    fontSize: isMobile ? "24px" : "30px",
+                    color: BRAND.navy,
+                    margin: "0 0 12px 0",
+                  }}
+                >
+                  Expanded Capabilities. Independent Execution.
+                </h1>
+                <p
+                  style={{
+                    fontSize: "14px",
+                    color: BRAND.muted,
+                    lineHeight: 1.65,
+                    margin: "0 0 16px 0",
+                  }}
+                >
+                  By combining senior practitioner experience with a vetted ecosystem of
+                  technology, data, and operating partners, Continuum accelerates implementation
+                  while remaining strictly vendor-agnostic and aligned with client outcomes.
+                </p>
+                <div
+                  style={{
+                    borderLeft: `3px solid ${BRAND.blue}`,
+                    paddingLeft: "14px",
+                    fontSize: "13px",
+                    color: BRAND.navy,
+                    fontWeight: 600,
+                    lineHeight: 1.5,
+                  }}
+                >
+                  One network, zero vendor lock-in: we advise objectively on selection, architecture,
+                  and integration.
+                </div>
+              </div>
+              <PartnerEcosystemVisual />
+            </div>
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
+                gap: "16px",
+              }}
+            >
+              {PARTNER_CATEGORIES.map((cat) => (
+                <div
+                  key={cat.title}
+                  style={{
+                    backgroundColor: BRAND.grayBg,
+                    border: `1px solid ${BRAND.border}`,
+                    borderRadius: "5px",
+                    padding: "20px",
+                  }}
+                >
+                  <h3
+                    style={{
+                      fontFamily: SERIF,
+                      fontSize: "16px",
+                      color: BRAND.navy,
+                      margin: "0 0 8px 0",
+                    }}
+                  >
+                    {cat.title}
+                  </h3>
+                  <p style={{ fontSize: "13px", lineHeight: 1.6, color: BRAND.muted, margin: 0 }}>
+                    {cat.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </main>
+        )}
+
+        {/* ==================== TEAM PAGE ==================== */}
+        {page === "team" && (
+          <main style={sectionPad}>
+            <div style={eyebrowStyle}>Leadership Team</div>
+            <h1
+              style={{
+                fontFamily: SERIF,
+                fontSize: isMobile ? "24px" : "30px",
+                color: BRAND.navy,
+                margin: "0 0 10px 0",
+              }}
+            >
+              Senior Private Markets Practitioners
+            </h1>
+            <p
+              style={{
+                fontSize: "14px",
+                color: BRAND.muted,
+                maxWidth: "680px",
+                lineHeight: 1.6,
+                margin: "0 0 24px 0",
+              }}
+            >
+              Select any principal below to view their full background and domain specialization.
+            </p>
+
+            {/* 6-Principal Directory Grid with Real Cropped Headshots */}
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
+                gap: "14px",
+                marginBottom: "24px",
+              }}
+            >
+              {TEAM_MEMBERS.map((member, idx) => {
+                const selected = idx === selectedMemberIdx;
+                return (
+                  <button
+                    key={member.name}
+                    onClick={() => setSelectedMemberIdx(idx)}
+                    style={{
+                      textAlign: "left",
+                      padding: "14px",
+                      borderRadius: "5px",
+                      border: `1px solid ${selected ? BRAND.blue : BRAND.border}`,
+                      backgroundColor: selected ? BRAND.blueSoft : BRAND.white,
+                      cursor: "pointer",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "12px",
+                    }}
+                  >
+                    <PrincipalAvatar member={member} size={56} />
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: "13.5px", color: BRAND.navy }}>
+                        {member.name}
+                      </div>
+                      <div style={{ fontSize: "11.5px", color: BRAND.blue, fontWeight: 600 }}>
+                        {member.role}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Expanded Principal Spotlight */}
+            <div
+              style={{
+                backgroundColor: BRAND.grayBg,
+                border: `1px solid ${BRAND.border}`,
+                borderRadius: "6px",
+                padding: "24px",
+                display: "flex",
+                flexDirection: isMobile ? "column" : "row",
+                gap: "24px",
+                alignItems: isMobile ? "flex-start" : "center",
+              }}
+            >
+              <PrincipalAvatar member={TEAM_MEMBERS[selectedMemberIdx]} size={112} />
+              <div>
+                <div style={{ fontSize: "12px", fontWeight: 700, color: BRAND.blue }}>
+                  {TEAM_MEMBERS[selectedMemberIdx].role} ·{" "}
+                  {TEAM_MEMBERS[selectedMemberIdx].focus}
+                </div>
+                <h2
+                  style={{
+                    fontFamily: SERIF,
+                    fontSize: "22px",
+                    color: BRAND.navy,
+                    margin: "4px 0 8px 0",
+                  }}
+                >
+                  {TEAM_MEMBERS[selectedMemberIdx].name}
+                </h2>
+                <p style={{ fontSize: "14px", lineHeight: 1.65, color: BRAND.ink, margin: 0 }}>
+                  {TEAM_MEMBERS[selectedMemberIdx].bio}
+                </p>
+              </div>
+            </div>
+          </main>
+        )}
+
+        {/* ==================== INSIGHTS PAGE ==================== */}
+        {page === "insights" && (
+          <main style={sectionPad}>
+            <div style={eyebrowStyle}>Insights &amp; Research</div>
+            <h1
+              style={{
+                fontFamily: SERIF,
+                fontSize: isMobile ? "24px" : "30px",
+                color: BRAND.navy,
+                margin: "0 0 10px 0",
+              }}
+            >
+              Institutional Perspectives on Private Markets Operations
+            </h1>
+            <p
+              style={{
+                fontSize: "14px",
+                color: BRAND.muted,
+                maxWidth: "720px",
+                lineHeight: 1.65,
+                margin: "0 0 22px 0",
+              }}
+            >
+              Practitioner briefs from our senior advisors on fund administration, governed AI,
+              treasury controls, and operating model transformation.
+            </p>
+
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "24px" }}>
+              {insightCategories.map((cat) => {
+                const active = insightFilter === cat;
+                return (
+                  <button
+                    key={cat}
+                    onClick={() => {
+                      setInsightFilter(cat);
+                      const firstMatch =
+                        cat === "All"
+                          ? INSIGHTS[0]
+                          : INSIGHTS.find((i) => i.category === cat);
+                      if (firstMatch) setSelectedInsightId(firstMatch.id);
+                    }}
+                    style={{
+                      padding: "7px 14px",
+                      borderRadius: "4px",
+                      fontSize: "12.5px",
+                      fontWeight: 600,
+                      cursor: "pointer",
+                      border: `1px solid ${active ? BRAND.navy : BRAND.borderStrong}`,
+                      backgroundColor: active ? BRAND.navy : BRAND.white,
+                      color: active ? BRAND.white : BRAND.navy,
+                    }}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: isMobile ? "1fr" : "360px 1fr",
+                gap: "24px",
+                alignItems: "start",
+              }}
+            >
+              <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                {filteredInsights.map((article) => {
+                  const selected = activeInsight && article.id === activeInsight.id;
+                  return (
+                    <button
+                      key={article.id}
+                      onClick={() => setSelectedInsightId(article.id)}
+                      style={{
+                        textAlign: "left",
+                        padding: "16px",
+                        borderRadius: "5px",
+                        border: `1px solid ${selected ? BRAND.blue : BRAND.border}`,
+                        backgroundColor: selected ? BRAND.blueSoft : BRAND.white,
+                        cursor: "pointer",
+                      }}
+                    >
+                      <div
+                        style={{
+                          fontSize: "11px",
+                          fontWeight: 700,
+                          color: BRAND.blue,
+                          marginBottom: "5px",
+                        }}
+                      >
+                        {article.category} · {article.date}
+                      </div>
+                      <div
+                        style={{
+                          fontFamily: SERIF,
+                          fontSize: "15px",
+                          fontWeight: 700,
+                          color: BRAND.navy,
+                          lineHeight: 1.35,
+                          marginBottom: "6px",
+                        }}
+                      >
+                        {article.title}
+                      </div>
+                      <div style={{ fontSize: "12px", color: BRAND.muted }}>
+                        {article.author} · {article.readTime}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {activeInsight && (
+                <article
+                  style={{
+                    backgroundColor: BRAND.grayBg,
+                    border: `1px solid ${BRAND.border}`,
+                    borderRadius: "6px",
+                    padding: isMobile ? "20px" : "28px",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "inline-block",
+                      fontSize: "11px",
+                      fontWeight: 700,
+                      color: BRAND.blue,
+                      backgroundColor: BRAND.blueSoft,
+                      padding: "4px 10px",
+                      borderRadius: "3px",
+                      marginBottom: "12px",
+                    }}
+                  >
+                    {activeInsight.category} · {activeInsight.readTime}
+                  </div>
+                  <h2
+                    style={{
+                      fontFamily: SERIF,
+                      fontSize: isMobile ? "20px" : "24px",
+                      color: BRAND.navy,
+                      margin: "0 0 8px 0",
+                      lineHeight: 1.3,
+                    }}
+                  >
+                    {activeInsight.title}
+                  </h2>
+                  <div
+                    style={{
+                      fontSize: "12.5px",
+                      color: BRAND.muted,
+                      marginBottom: "18px",
+                      paddingBottom: "14px",
+                      borderBottom: `1px solid ${BRAND.border}`,
+                    }}
+                  >
+                    By <strong style={{ color: BRAND.navy }}>{activeInsight.author}</strong> ·{" "}
+                    {activeInsight.date}
+                  </div>
+
+                  {activeInsight.body.map((para, idx) => (
+                    <p
+                      key={idx}
+                      style={{
+                        fontSize: "14px",
+                        lineHeight: 1.7,
+                        color: BRAND.ink,
+                        margin: "0 0 14px 0",
+                      }}
+                    >
+                      {para}
+                    </p>
+                  ))}
+
+                  <div
+                    style={{
+                      backgroundColor: BRAND.white,
+                      border: `1px solid ${BRAND.border}`,
+                      borderLeft: `3px solid ${BRAND.navy}`,
+                      borderRadius: "4px",
+                      padding: "16px",
+                      marginTop: "18px",
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontSize: "11.5px",
+                        fontWeight: 700,
+                        textTransform: "uppercase",
+                        letterSpacing: "0.08em",
+                        color: BRAND.navy,
+                        marginBottom: "8px",
+                      }}
+                    >
+                      Key Executive Takeaways
+                    </div>
+                    <ul
+                      style={{
+                        margin: 0,
+                        paddingLeft: "18px",
+                        fontSize: "13px",
+                        lineHeight: 1.6,
+                        color: BRAND.muted,
+                      }}
+                    >
+                      {activeInsight.takeaways.map((t) => (
+                        <li key={t} style={{ marginBottom: "6px" }}>
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div style={{ marginTop: "20px" }}>
+                    <button
+                      onClick={() => {
+                        setFormTopic(activeInsight.category);
+                        navigate("contact");
+                      }}
+                      style={{
+                        backgroundColor: BRAND.navy,
+                        color: BRAND.white,
+                        border: "none",
+                        borderRadius: "4px",
+                        padding: "10px 18px",
+                        fontSize: "13px",
+                        fontWeight: 600,
+                        cursor: "pointer",
+                      }}
+                    >
+                      Discuss This Topic With Our Team →
+                    </button>
+                  </div>
+                </article>
+              )}
+            </div>
+          </main>
+        )}
+
+        {/* ==================== CONTACT PAGE ==================== */}
+        {page === "contact" && (
+          <main style={sectionPad}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: isMobile ? "1fr" : "1fr 1.25fr",
+                gap: "32px",
+                alignItems: "start",
+              }}
+            >
+              <div>
+                <div style={eyebrowStyle}>Contact Us</div>
+                <h1
+                  style={{
+                    fontFamily: SERIF,
+                    fontSize: isMobile ? "24px" : "30px",
+                    color: BRAND.navy,
+                    margin: "0 0 12px 0",
+                  }}
+                >
+                  Start a Conversation
+                </h1>
+                <p
+                  style={{
+                    fontSize: "14px",
+                    lineHeight: 1.65,
+                    color: BRAND.muted,
+                    margin: "0 0 20px 0",
+                  }}
+                >
+                  Connect directly with Continuum Alternative Services to discuss operating model
+                  transformation, fund administration oversight, treasury modernization, or AI
+                  readiness.
+                </p>
+
+                <EngagementReadinessVisual />
+
+                <div
+                  style={{
+                    borderTop: `1px solid ${BRAND.border}`,
+                    paddingTop: "14px",
+                    fontSize: "13px",
+                    color: BRAND.ink,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "6px",
+                  }}
+                >
+                  <div>
+                    <strong>Location:</strong> New York, NY
+                  </div>
+                  <div>
+                    <strong>Email:</strong>{" "}
+                    <a
+                      href={`mailto:${EMAIL_ADDRESS}`}
+                      style={{ color: BRAND.blue, textDecoration: "none", fontWeight: 600 }}
+                    >
+                      {EMAIL_ADDRESS}
+                    </a>
+                  </div>
+                  <div>
+                    <strong>LinkedIn:</strong>{" "}
+                    <a
+                      href={LINKEDIN_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: BRAND.blue, textDecoration: "none", fontWeight: 600 }}
+                    >
+                      Continuum Alternative Services LLC ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                style={{
+                  backgroundColor: BRAND.grayBg,
+                  border: `1px solid ${BRAND.border}`,
+                  borderRadius: "6px",
+                  padding: "24px",
+                }}
+              >
+                {formSubmitted ? (
+                  <div
+                    style={{
+                      backgroundColor: BRAND.successBg,
+                      border: `1px solid ${BRAND.successBorder}`,
+                      color: BRAND.successInk,
+                      padding: "18px",
+                      borderRadius: "4px",
+                      fontSize: "13px",
+                      lineHeight: 1.6,
+                    }}
+                  >
+                    <strong>Inquiry received (Mock-up Preview).</strong> Thank you
+                    {formName ? `, ${formName}` : ""}. A Continuum principal will follow up
+                    regarding <em>{formTopic}</em>.
+                    <div style={{ marginTop: "12px" }}>
+                      <button
+                        onClick={() => setFormSubmitted(false)}
+                        style={{
+                          backgroundColor: BRAND.white,
+                          border: `1px solid ${BRAND.successBorder}`,
+                          color: BRAND.successInk,
+                          padding: "6px 12px",
+                          borderRadius: "4px",
+                          fontSize: "12px",
+                          fontWeight: 600,
+                          cursor: "pointer",
+                        }}
+                      >
+                        Send another message
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <form
+                    onSubmit={(e: { preventDefault: () => void }) => {
+                      e.preventDefault();
+                      setFormSubmitted(true);
+                    }}
+                    style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+                  >
+                    <div
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
+                        gap: "12px",
+                      }}
+                    >
+                      <div>
+                        <label
+                          style={{
+                            display: "block",
+                            fontSize: "12px",
+                            fontWeight: 600,
+                            color: BRAND.navy,
+                            marginBottom: "4px",
+                          }}
+                        >
+                          Full Name
+                        </label>
+                        <input
+                          value={formName}
+                          onChange={(e: { target: { value: string } }) => setFormName(e.target.value)}
+                          placeholder="Jane Doe"
+                          style={{
+                            width: "100%",
+                            boxSizing: "border-box",
+                            padding: "9px 10px",
+                            border: `1px solid ${BRAND.borderStrong}`,
+                            borderRadius: "4px",
+                            fontSize: "13px",
+                            backgroundColor: BRAND.white,
+                          }}
+                        />
+                      </div>
+                      <div>
+                        <label
+                          style={{
+                            display: "block",
+                            fontSize: "12px",
+                            fontWeight: 600,
+                            color: BRAND.navy,
+                            marginBottom: "4px",
+                          }}
+                        >
+                          Work Email
+                        </label>
+                        <input
+                          value={formEmail}
+                          onChange={(e: { target: { value: string } }) => setFormEmail(e.target.value)}
+                          placeholder="jane@fund.com"
+                          style={{
+                            width: "100%",
+                            boxSizing: "border-box",
+                            padding: "9px 10px",
+                            border: `1px solid ${BRAND.borderStrong}`,
+                            borderRadius: "4px",
+                            fontSize: "13px",
+                            backgroundColor: BRAND.white,
+                          }}
+                        />
+                      </div>
+                    </div>
+
+                    <div
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
+                        gap: "12px",
+                      }}
+                    >
+                      <div>
+                        <label
+                          style={{
+                            display: "block",
+                            fontSize: "12px",
+                            fontWeight: 600,
+                            color: BRAND.navy,
+                            marginBottom: "4px",
+                          }}
+                        >
+                          Firm / Fund Name
+                        </label>
+                        <input
+                          value={formFirm}
+                          onChange={(e: { target: { value: string } }) => setFormFirm(e.target.value)}
+                          placeholder="Example Capital Partners"
+                          style={{
+                            width: "100%",
+                            boxSizing: "border-box",
+                            padding: "9px 10px",
+                            border: `1px solid ${BRAND.borderStrong}`,
+                            borderRadius: "4px",
+                            fontSize: "13px",
+                            backgroundColor: BRAND.white,
+                          }}
+                        />
+                      </div>
+                      <div>
+                        <label
+                          style={{
+                            display: "block",
+                            fontSize: "12px",
+                            fontWeight: 600,
+                            color: BRAND.navy,
+                            marginBottom: "4px",
+                          }}
+                        >
+                          Area of Interest
+                        </label>
+                        <select
+                          value={formTopic}
+                          onChange={(e: { target: { value: string } }) => setFormTopic(e.target.value)}
+                          style={{
+                            width: "100%",
+                            boxSizing: "border-box",
+                            padding: "9px 10px",
+                            border: `1px solid ${BRAND.borderStrong}`,
+                            borderRadius: "4px",
+                            fontSize: "13px",
+                            backgroundColor: BRAND.white,
+                          }}
+                        >
+                          {CAPABILITIES.map((c) => (
+                            <option key={c.id} value={c.title}>
+                              {c.title}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label
+                        style={{
+                          display: "block",
+                          fontSize: "12px",
+                          fontWeight: 600,
+                          color: BRAND.navy,
+                          marginBottom: "4px",
+                        }}
+                      >
+                        How can we help?
+                      </label>
+                      <textarea
+                        rows={3}
+                        value={formMessage}
+                        onChange={(e: { target: { value: string } }) => setFormMessage(e.target.value)}
+                        placeholder="Share brief context on your fund strategy, timeline, or operational priorities..."
+                        style={{
+                          width: "100%",
+                          boxSizing: "border-box",
+                          padding: "9px 10px",
+                          border: `1px solid ${BRAND.borderStrong}`,
+                          borderRadius: "4px",
+                          fontSize: "13px",
+                          backgroundColor: BRAND.white,
+                          fontFamily: SANS,
+                        }}
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      style={{
+                        backgroundColor: BRAND.navy,
+                        color: BRAND.white,
+                        border: "none",
+                        borderRadius: "4px",
+                        padding: "11px 18px",
+                        fontSize: "13px",
+                        fontWeight: 600,
+                        cursor: "pointer",
+                        alignSelf: "flex-start",
+                      }}
+                    >
+                      Request Consultation
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
+          </main>
+        )}
+
+        {/* Clean Institutional Footer */}
+        <footer
+          style={{
+            backgroundColor: BRAND.navyDeep,
+            color: "#CBD5E1",
+            padding: isMobile ? "24px 20px" : "28px 48px",
+            fontSize: "12px",
+            display: "flex",
+            flexDirection: isMobile ? "column" : "row",
+            alignItems: isMobile ? "flex-start" : "center",
+            justifyContent: "space-between",
+            gap: "12px",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+            <ContinuumEmblem size={24} inverted />
+            <span>
+              <strong style={{ color: BRAND.white }}>Continuum Alternative Services LLC</strong> ·
+              New York, NY ·{" "}
+              <a
+                href={`mailto:${EMAIL_ADDRESS}`}
+                style={{ color: BRAND.blueLight, textDecoration: "none" }}
+              >
+                {EMAIL_ADDRESS}
+              </a>{" "}
+              ·{" "}
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: BRAND.blueLight, textDecoration: "none" }}
+              >
+                LinkedIn ↗
+              </a>
+            </span>
+          </div>
+          <div>© 2026 Continuum Alternative Services LLC. All rights reserved.</div>
+        </footer>
+      </div>
+    </div>
+  );
+}
