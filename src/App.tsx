@@ -2237,7 +2237,7 @@ export default function ContinuumRedesignMockup() {
     if (IS_MOCKUP) return;
     const onServicePage = page === "services" && window.location.pathname !== pathFor("services");
     document.title = onServicePage
-      ? `${SERVICE_ROUTES[selectedServiceId]?.title ?? "Advisory Services"} | Continuum Alternative Services`
+      ? `Continuum | ${SERVICE_ROUTES[selectedServiceId]?.title ?? "Advisory Services"}`
       : PAGE_ROUTES[page].title;
   }, [page, selectedServiceId]);
 
