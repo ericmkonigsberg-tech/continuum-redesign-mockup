@@ -1094,11 +1094,13 @@ const CASE_VIGNETTES = [
 
 /* The Continuum logo, supplied by the Founder. Replace public/logo.png to update it everywhere. */
 const LOGO_URL = "/continuum-redesign-mockup/logo.png";
+/* The same logo without the word in its centre, for small placements beside the firm name. */
+const LOGO_ICON_URL = "/continuum-redesign-mockup/logo-icon.png";
 
 function ContinuumEmblem({ size = 34, inverted = false }: { size?: number; inverted?: boolean }) {
   return (
     <img
-      src={LOGO_URL}
+      src={LOGO_ICON_URL}
       alt="Continuum logo"
       width={size}
       height={size}
