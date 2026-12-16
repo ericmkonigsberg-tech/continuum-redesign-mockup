@@ -1153,9 +1153,27 @@ function ContinuumIntroOverlay({
       }}
     >
       <style>{`
-        @keyframes casIntroLogo {
-          0% { opacity: 0; transform: scale(0.82) rotate(-8deg); }
-          100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        /* The logo draws itself: the ribbon sweeps in clockwise, the name fades in, then a glint passes over. */
+        @property --cas-sweep {
+          syntax: "<angle>";
+          inherits: false;
+          initial-value: 0deg;
+        }
+        @keyframes casIntroSweep {
+          from { --cas-sweep: 0deg; }
+          to { --cas-sweep: 372deg; }
+        }
+        @keyframes casIntroSettle {
+          from { transform: scale(0.94); }
+          to { transform: scale(1); }
+        }
+        @keyframes casIntroName {
+          from { opacity: 1; }
+          to { opacity: 0; }
+        }
+        @keyframes casIntroGlint {
+          0% { background-position: 130% 0; opacity: 1; }
+          100% { background-position: -30% 0; opacity: 1; }
         }
         @keyframes casIntroWordmark {
           from { opacity: 0; transform: translateY(8px); }
@@ -1176,14 +1194,35 @@ function ContinuumIntroOverlay({
         }
         .cas-intro-overlay { animation: casIntroExit 2.15s ease-in-out forwards; }
         .cas-intro-band { animation: casIntroBandExit 2.15s ease-in-out forwards; }
-        .cas-intro-logo { opacity: 0; animation: casIntroLogo 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .cas-intro-mark { position: relative; animation: casIntroSettle 1.1s ease-out both; }
+        .cas-intro-logo {
+          --cas-sweep: 0deg;
+          -webkit-mask-image: conic-gradient(from 0deg, #000 calc(var(--cas-sweep) - 12deg), transparent var(--cas-sweep));
+          mask-image: conic-gradient(from 0deg, #000 calc(var(--cas-sweep) - 12deg), transparent var(--cas-sweep));
+          animation: casIntroSweep 0.95s cubic-bezier(0.45, 0, 0.3, 1) 0.1s forwards;
+        }
+        /* White cover over the name, so the ribbon appears first and the name fades in after it */
+        .cas-intro-name-cover {
+          position: absolute; left: 24%; top: 41%; width: 55%; height: 15%;
+          background: #fff;
+          animation: casIntroName 0.35s ease-out 0.85s forwards;
+        }
+        .cas-intro-glint {
+          position: absolute; inset: 0; opacity: 0; pointer-events: none;
+          background-image: linear-gradient(105deg, transparent 42%, rgba(255,255,255,0.8) 50%, transparent 58%);
+          background-size: 260% 100%; background-repeat: no-repeat;
+          mix-blend-mode: screen;
+          animation: casIntroGlint 0.5s ease-in-out 1.1s forwards;
+        }
         .cas-intro-rule { transform-origin: center; animation: casIntroRule 0.4s ease-out 0.95s both; }
         .cas-intro-sub { opacity: 0; animation: casIntroWordmark 0.45s ease-out 1.05s forwards; }
         @media (prefers-reduced-motion: reduce) {
-          .cas-intro-logo, .cas-intro-rule, .cas-intro-sub {
+          .cas-intro-mark, .cas-intro-rule, .cas-intro-sub {
             animation: none;
             opacity: 1;
           }
+          .cas-intro-logo { animation: none; -webkit-mask-image: none; mask-image: none; }
+          .cas-intro-name-cover, .cas-intro-glint { display: none; }
         }
       `}</style>
 
@@ -1203,14 +1242,26 @@ function ContinuumIntroOverlay({
           alignItems: "center",
         }}
       >
-        <img
-          className="cas-intro-logo"
-          src={LOGO_URL}
-          alt=""
-          width={isMobile ? 168 : 220}
-          height={isMobile ? 168 : 220}
-          style={{ display: "block", marginBottom: "14px" }}
-        />
+        <div
+          className="cas-intro-mark"
+          style={{
+            width: isMobile ? 140 : 164,
+            height: isMobile ? 140 : 164,
+            marginBottom: "14px",
+            overflow: "hidden",
+          }}
+        >
+          <img
+            className="cas-intro-logo"
+            src={LOGO_URL}
+            alt=""
+            width={isMobile ? 140 : 164}
+            height={isMobile ? 140 : 164}
+            style={{ display: "block" }}
+          />
+          <div className="cas-intro-name-cover" />
+          <div className="cas-intro-glint" />
+        </div>
 
         <div
           className="cas-intro-rule"
