@@ -3755,12 +3755,13 @@ export default function ContinuumRedesignMockup() {
                   padding: "24px",
                   display: "flex",
                   flexDirection: isMobile ? "column" : "row",
-                  gap: "24px",
-                  alignItems: isMobile ? "flex-start" : "center",
+                  gap: isMobile ? "16px" : "28px",
+                  alignItems: "flex-start",
                 }}
               >
-                <PrincipalAvatar member={TEAM_MEMBERS[selectedMemberIdx]} size={144} />
-                <div>
+                {/* Photo sits at the top beside the name, not centred against a long biography */}
+                <PrincipalAvatar member={TEAM_MEMBERS[selectedMemberIdx]} size={isMobile ? 120 : 200} />
+                <div style={{ minWidth: 0 }}>
                   <div style={{ fontSize: "12px", fontWeight: 700, color: BRAND.blue }}>
                     {TEAM_MEMBERS[selectedMemberIdx].role} ·{" "}
                     {TEAM_MEMBERS[selectedMemberIdx].focus}
