@@ -2209,15 +2209,20 @@ export default function ContinuumRedesignMockup() {
     setMobileMenuOpen(false);
     const target = pathFor(next, serviceId);
     if (target !== window.location.pathname) window.history.pushState(null, "", target);
+    setAddressTick((n) => n + 1);
     // Start each page at the top, as a normal page change would
     window.scrollTo(0, 0);
   };
+
+  // Counts address changes, so the tab title is refreshed even when the page and service stay the same
+  const [addressTick, setAddressTick] = useState(0);
 
   // Choosing a service in the Advisory Services list changes the address without jumping to the top
   const selectService = (serviceId: string) => {
     setSelectedServiceId(serviceId);
     const target = pathFor("services", serviceId);
     if (target !== window.location.pathname) window.history.pushState(null, "", target);
+    setAddressTick((n) => n + 1);
   };
 
   // Back and Forward buttons, and links opened directly, show the page for the address
@@ -2227,6 +2232,7 @@ export default function ContinuumRedesignMockup() {
       setPage(here.page);
       if (here.serviceId) setSelectedServiceId(here.serviceId);
       setMobileMenuOpen(false);
+      setAddressTick((n) => n + 1);
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
@@ -2239,7 +2245,7 @@ export default function ContinuumRedesignMockup() {
     document.title = onServicePage
       ? `Continuum | ${SERVICE_ROUTES[selectedServiceId]?.title ?? "Advisory Services"}`
       : PAGE_ROUTES[page].title;
-  }, [page, selectedServiceId]);
+  }, [page, selectedServiceId, addressTick]);
 
   const replayIntro = () => {
     setPage("home");
