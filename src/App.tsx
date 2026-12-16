@@ -601,7 +601,7 @@ const HOME_CAPABILITIES: { id: string; num: string; title: string; summary: stri
   {
     "id": "fund-accounting",
     "num": "02",
-    "title": "Fund Accounting & NAV",
+    "title": "Accounting & Operations",
     "summary": "Optimize NAV close, financial reporting and accounting workflows. Strengthen administrator oversight, reconciliations, valuation controls, fee and waterfall validation, and exception management."
   },
   {
