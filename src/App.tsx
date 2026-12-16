@@ -1141,8 +1141,8 @@ function ContinuumIntroOverlay({
         position: "fixed",
         inset: 0,
         zIndex: 1000,
-        /* Solid, so the page never shows through behind the logo */
-        backgroundColor: BRAND.grayBg,
+        /* Solid white, edge to edge: the logo file has a white background, so it shows no edge */
+        backgroundColor: BRAND.white,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -1234,9 +1234,6 @@ function ContinuumIntroOverlay({
           width: "100%",
           /* Match the page content column (innerStyle), not the full screen */
           maxWidth: isMobile ? "none" : "calc(1320px - 2 * clamp(24px, 4vw, 64px))",
-          borderRadius: isMobile ? 0 : "6px",
-          backgroundColor: BRAND.white,
-          border: `1px solid ${BRAND.border}`,
           padding: isMobile ? "44px 20px" : "64px clamp(24px, 4vw, 64px)",
           boxSizing: "border-box",
           display: "flex",
