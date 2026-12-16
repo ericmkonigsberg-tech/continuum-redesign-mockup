@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 
 type PageId = "home" | "services" | "approach" | "partnerships" | "team" | "insights" | "contact";
 type ViewportMode = "desktop" | "mobile";
@@ -232,39 +232,31 @@ const ENGAGEMENT_MODELS = [
 
 const FOUR_PILLARS: Record<
   PillarKey,
-  { label: string; headline: string; detail: string; aiDetail: string }
+  { label: string; headline: string; detail: string }
 > = {
   data: {
     label: "Data",
     headline: "Golden-Source Data & Lineage",
     detail:
       "Establish governed, reconciled data pipelines across custodians, fund administrators, loan systems, and LP reporting.",
-    aiDetail:
-      "Ensure clean reference data, security-master governance, and lineage so AI models operate on auditable inputs.",
   },
   processes: {
     label: "Processes",
     headline: "Controlled, Exception-Based Workflows",
     detail:
       "Standardize NAV close, treasury, cash, and investment lifecycle processes with clear accountability and audit trails.",
-    aiDetail:
-      "Automate repetitive ingestion and reconciliation steps while embedding human-in-the-loop review for exceptions.",
   },
   technology: {
     label: "Technology",
     headline: "Modern, Integrated Architecture",
     detail:
       "Align accounting, portfolio, treasury, and reporting platforms through clean APIs without vendor lock-in.",
-    aiDetail:
-      "Deploy practical, secure AI tooling integrated directly into existing enterprise systems and control environments.",
   },
   people: {
     label: "People",
     headline: "Senior Governance & Operating Ownership",
     detail:
       "Clarify roles between internal finance/ops teams and external service providers so institutional knowledge scales.",
-    aiDetail:
-      "Pair change management, approval governance, and practitioner oversight to drive sustained adoption and LP confidence.",
   },
 };
 
@@ -623,6 +615,256 @@ function ContinuumEmblem({ size = 34, inverted = false }: { size?: number; inver
   );
 }
 
+/** Full-bleed Continuum Logo Intro Band over a light backdrop */
+function ContinuumIntroOverlay({
+  isMobile,
+  onComplete,
+}: {
+  isMobile: boolean;
+  onComplete: () => void;
+}) {
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      onComplete();
+    }, 3950);
+    return () => clearTimeout(timer);
+  }, [onComplete]);
+
+  return (
+    <div
+      className="cas-intro-overlay"
+      role="status"
+      aria-label="Continuum Alternative Services intro animation"
+      style={{
+        position: "absolute",
+        inset: 0,
+        zIndex: 50,
+        backgroundColor: "rgba(246, 248, 251, 0.94)",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "flex-start",
+        paddingTop: isMobile ? "72px" : "104px",
+        boxSizing: "border-box",
+      }}
+    >
+      <style>{`
+        @keyframes casIntroHex {
+          from { stroke-dashoffset: 132; opacity: 0.2; }
+          to { stroke-dashoffset: 0; opacity: 1; }
+        }
+        @keyframes casIntroArc {
+          from { stroke-dashoffset: 36; opacity: 0; }
+          to { stroke-dashoffset: 0; opacity: 1; }
+        }
+        @keyframes casIntroPop {
+          0% { opacity: 0; transform: scale(0.6); }
+          100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes casIntroSpin {
+          0% { transform: rotate(-28deg) scale(0.92); opacity: 0; }
+          35% { opacity: 1; }
+          100% { transform: rotate(0deg) scale(1); opacity: 1; }
+        }
+        @keyframes casIntroWordmark {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes casIntroRule {
+          from { transform: scaleX(0); opacity: 0; }
+          to { transform: scaleX(1); opacity: 1; }
+        }
+        @keyframes casIntroExit {
+          0%, 77% { opacity: 1; transform: scale(1); }
+          100% { opacity: 0; transform: scale(1.015); pointer-events: none; }
+        }
+        .cas-intro-overlay {
+          animation: casIntroExit 3.95s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        .cas-intro-emblem {
+          transform-origin: center;
+          animation: casIntroSpin 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .cas-intro-hex {
+          stroke-dasharray: 132;
+          stroke-dashoffset: 132;
+          animation: casIntroHex 1.05s ease-out 0.1s forwards;
+        }
+        .cas-intro-arc-1 {
+          stroke-dasharray: 36;
+          stroke-dashoffset: 36;
+          animation: casIntroArc 0.62s ease-out 0.72s forwards;
+        }
+        .cas-intro-arc-2 {
+          stroke-dasharray: 36;
+          stroke-dashoffset: 36;
+          animation: casIntroArc 0.62s ease-out 1.02s forwards;
+        }
+        .cas-intro-arc-3 {
+          stroke-dasharray: 36;
+          stroke-dashoffset: 36;
+          animation: casIntroArc 0.62s ease-out 1.32s forwards;
+        }
+        .cas-intro-head-1 { opacity: 0; transform-origin: 32px 18px; animation: casIntroPop 0.35s ease-out 1.12s forwards; }
+        .cas-intro-head-2 { opacity: 0; transform-origin: 26px 36px; animation: casIntroPop 0.35s ease-out 1.42s forwards; }
+        .cas-intro-head-3 { opacity: 0; transform-origin: 13px 23px; animation: casIntroPop 0.35s ease-out 1.72s forwards; }
+        .cas-intro-core { opacity: 0; transform-origin: 24px 24px; animation: casIntroPop 0.4s ease-out 1.55s forwards; }
+        .cas-intro-title { opacity: 0; animation: casIntroWordmark 0.72s ease-out 1.65s forwards; }
+        .cas-intro-rule { transform-origin: center; animation: casIntroRule 0.6s ease-out 1.92s both; }
+        .cas-intro-sub { opacity: 0; animation: casIntroWordmark 0.72s ease-out 2.02s forwards; }
+        @media (prefers-reduced-motion: reduce) {
+          .cas-intro-overlay { animation: casIntroExit 1s ease-out forwards; }
+          .cas-intro-emblem, .cas-intro-hex, .cas-intro-arc-1, .cas-intro-arc-2, .cas-intro-arc-3,
+          .cas-intro-head-1, .cas-intro-head-2, .cas-intro-head-3, .cas-intro-core,
+          .cas-intro-title, .cas-intro-rule, .cas-intro-sub {
+            animation: none;
+            opacity: 1;
+            stroke-dashoffset: 0;
+          }
+        }
+      `}</style>
+
+      <div
+        style={{
+          width: "100%",
+          backgroundColor: BRAND.navyDeep,
+          borderTop: `1px solid ${BRAND.navySoft}`,
+          borderBottom: `1px solid ${BRAND.navySoft}`,
+          padding: isMobile ? "36px 20px 28px" : "48px clamp(24px, 4vw, 64px) 36px",
+          boxSizing: "border-box",
+        }}
+      >
+        <div
+          style={{
+            maxWidth: isMobile ? "none" : "1320px",
+            margin: "0 auto",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+          }}
+        >
+          <div className="cas-intro-emblem" style={{ marginBottom: "24px" }}>
+            <svg
+              width={isMobile ? 128 : 168}
+              height={isMobile ? 128 : 168}
+              viewBox="0 0 48 48"
+              aria-hidden="true"
+              style={{ display: "block" }}
+            >
+              <polygon
+                className="cas-intro-hex"
+                points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5"
+                fill="none"
+                stroke={BRAND.white}
+                strokeWidth="2"
+              />
+              <path
+                className="cas-intro-arc-1"
+                d="M14,19 L24,13 L33,18.5"
+                fill="none"
+                stroke={BRAND.blueLight}
+                strokeWidth="2.3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <polygon
+                className="cas-intro-head-1"
+                points="35,19.5 31,14.5 29.5,20"
+                fill={BRAND.blueLight}
+              />
+              <path
+                className="cas-intro-arc-2"
+                d="M35,23 L35,31 L25.5,36.5"
+                fill="none"
+                stroke={BRAND.white}
+                strokeWidth="2.3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <polygon
+                className="cas-intro-head-2"
+                points="23.5,37.5 29.5,37 26.5,32.5"
+                fill={BRAND.white}
+              />
+              <path
+                className="cas-intro-arc-3"
+                d="M21,35.5 L13,31 L13,22.5"
+                fill="none"
+                stroke={BRAND.blueLight}
+                strokeWidth="2.3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <polygon
+                className="cas-intro-head-3"
+                points="13,20 9.8,24.8 16.2,24.8"
+                fill={BRAND.blueLight}
+              />
+              <circle className="cas-intro-core" cx="24" cy="24" r="3" fill={BRAND.white} />
+            </svg>
+          </div>
+
+          <div
+            className="cas-intro-title"
+            style={{
+              fontFamily: SERIF,
+              fontSize: isMobile ? "22px" : "28px",
+              fontWeight: 700,
+              letterSpacing: "0.18em",
+              color: BRAND.white,
+              textAlign: "center",
+            }}
+          >
+            CONTINUUM
+          </div>
+
+          <div
+            className="cas-intro-rule"
+            style={{
+              width: "72px",
+              height: "1.5px",
+              backgroundColor: BRAND.blueMid,
+              margin: "12px 0",
+            }}
+          />
+
+          <div
+            className="cas-intro-sub"
+            style={{
+              fontSize: isMobile ? "10.5px" : "11.5px",
+              fontWeight: 600,
+              letterSpacing: "0.24em",
+              textTransform: "uppercase",
+              color: BRAND.blueLight,
+              textAlign: "center",
+            }}
+          >
+            Alternative Services
+          </div>
+
+          <button
+            onClick={onComplete}
+            style={{
+              marginTop: "28px",
+              backgroundColor: "transparent",
+              border: `1px solid ${BRAND.navySoft}`,
+              color: "#94A3B8",
+              borderRadius: "4px",
+              padding: "5px 12px",
+              fontSize: "11px",
+              fontWeight: 500,
+              letterSpacing: "0.06em",
+              cursor: "pointer",
+            }}
+          >
+            Skip Intro
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /** Real cropped headshot with automatic fallback to crisp monogram portrait frame */
 function PrincipalAvatar({ member, size = 56 }: { member: TeamMember; size?: number }) {
   const [imgFailed, setImgFailed] = useState(false);
@@ -674,14 +916,13 @@ function PrincipalAvatar({ member, size = 56 }: { member: TeamMember; size?: num
   );
 }
 
+/** Interactive Four-Pillar Diagram — Exclusively on the Home Hero */
 function FourPillarsVisual({
   activePillar,
   onSelectPillar,
-  context = "platform",
 }: {
   activePillar: PillarKey;
   onSelectPillar: (p: PillarKey) => void;
-  context?: "platform" | "ai";
 }) {
   const nodes: { key: PillarKey; cx: number; cy: number; label: string }[] = [
     { key: "data", cx: 210, cy: 62, label: "DATA" },
@@ -785,7 +1026,7 @@ function FourPillarsVisual({
           fontWeight="700"
           letterSpacing="1.4"
         >
-          {context === "ai" ? "GOVERNED AI" : "OPERATING HUB"}
+          OPERATING HUB
         </text>
 
         {nodes.map((node) => {
@@ -895,8 +1136,108 @@ function FourPillarsVisual({
           <span style={{ fontSize: "10.5px", color: BRAND.muted }}>Click nodes to inspect</span>
         </div>
         <p style={{ fontSize: "12.5px", lineHeight: 1.55, color: BRAND.ink, margin: 0 }}>
-          {context === "ai" ? activeData.aiDetail : activeData.detail}
+          {activeData.detail}
         </p>
+      </div>
+    </div>
+  );
+}
+
+/** Dedicated Governed AI & Automation Workflow Schematic for Advisory Services -> Automation & AI */
+function AiGovernanceVisual({ isMobile }: { isMobile: boolean }) {
+  const stages = [
+    {
+      num: "01",
+      title: "Document & Data Ingestion",
+      detail: "Loan notices, borrower financials, cash files, and admin feeds parsed with lineage.",
+    },
+    {
+      num: "02",
+      title: "Exception & Break Triage",
+      detail: "Automated tie-outs surface NAV, accrual, and cash discrepancies before close.",
+    },
+    {
+      num: "03",
+      title: "Governed Sign-Off",
+      detail: "Controller human-in-the-loop approval with immutable LP- and SEC-ready audit trails.",
+    },
+  ];
+
+  return (
+    <div
+      style={{
+        backgroundColor: BRAND.navy,
+        color: BRAND.white,
+        borderRadius: "6px",
+        padding: isMobile ? "16px" : "20px",
+        marginBottom: "20px",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: "8px",
+          borderBottom: `1px solid ${BRAND.navySoft}`,
+          paddingBottom: "10px",
+          marginBottom: "14px",
+        }}
+      >
+        <span style={{ fontSize: "11.5px", fontWeight: 700, letterSpacing: "0.08em" }}>
+          GOVERNED AI CONTROL ARCHITECTURE
+        </span>
+        <span style={{ fontSize: "11px", color: BRAND.blueLight }}>
+          Human-in-the-Loop · Auditable · Vendor-Agnostic
+        </span>
+      </div>
+
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
+          gap: "12px",
+        }}
+      >
+        {stages.map((s) => (
+          <div
+            key={s.num}
+            style={{
+              backgroundColor: BRAND.navyMuted,
+              border: `1px solid ${BRAND.navySoft}`,
+              borderTop: `3px solid ${BRAND.blueMid}`,
+              borderRadius: "4px",
+              padding: "14px",
+            }}
+          >
+            <div
+              style={{
+                fontSize: "10px",
+                fontWeight: 700,
+                fontFamily: "monospace",
+                color: BRAND.blueLight,
+                marginBottom: "5px",
+              }}
+            >
+              STAGE {s.num}
+            </div>
+            <div
+              style={{
+                fontFamily: SERIF,
+                fontSize: "14.5px",
+                fontWeight: 700,
+                color: BRAND.white,
+                marginBottom: "6px",
+              }}
+            >
+              {s.title}
+            </div>
+            <p style={{ fontSize: "12px", lineHeight: 1.5, color: "#CBD5E1", margin: 0 }}>
+              {s.detail}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -1524,6 +1865,8 @@ function EngagementReadinessVisual() {
 export default function ContinuumRedesignMockup() {
   const [page, setPage] = useState<PageId>("home");
   const [viewport, setViewport] = useState<ViewportMode>("desktop");
+  const [showIntro, setShowIntro] = useState<boolean>(true);
+  const [introKey, setIntroKey] = useState<number>(0);
   const [selectedServiceId, setSelectedServiceId] = useState<string>(CAPABILITIES[0].id);
   const [selectedMemberIdx, setSelectedMemberIdx] = useState<number>(0);
   const [activePillar, setActivePillar] = useState<PillarKey>("data");
@@ -1546,26 +1889,62 @@ export default function ContinuumRedesignMockup() {
     setMobileMenuOpen(false);
   };
 
+  const replayIntro = () => {
+    setPage("home");
+    setMobileMenuOpen(false);
+    setIntroKey((k) => k + 1);
+    setShowIntro(true);
+  };
+
   const containerStyle: CSSProperties = {
     fontFamily: SANS,
     color: BRAND.ink,
-    backgroundColor: BRAND.grayMid,
+    backgroundColor: isMobile ? BRAND.grayMid : BRAND.white,
     minHeight: "100%",
-    padding: "16px",
+    width: "100%",
+    padding: isMobile ? "16px" : 0,
     boxSizing: "border-box",
   };
 
-  const frameStyle: CSSProperties = {
-    maxWidth: isMobile ? "410px" : "1160px",
-    margin: "0 auto",
-    backgroundColor: BRAND.white,
-    border: `1px solid ${BRAND.borderStrong}`,
-    borderRadius: "6px",
-    overflow: "hidden",
-  };
+  const frameStyle: CSSProperties = isMobile
+    ? {
+        maxWidth: "410px",
+        margin: "0 auto",
+        backgroundColor: BRAND.white,
+        border: `1px solid ${BRAND.borderStrong}`,
+        borderRadius: "6px",
+        overflow: "hidden",
+        position: "relative",
+        minHeight: "620px",
+      }
+    : {
+        width: "100%",
+        backgroundColor: BRAND.white,
+        position: "relative",
+        minHeight: "620px",
+      };
 
-  const sectionPad: CSSProperties = {
-    padding: isMobile ? "28px 20px" : "48px 48px",
+  const innerStyle: CSSProperties = isMobile
+    ? {
+        width: "100%",
+        paddingLeft: "20px",
+        paddingRight: "20px",
+        boxSizing: "border-box",
+      }
+    : {
+        width: "100%",
+        maxWidth: "1320px",
+        margin: "0 auto",
+        paddingLeft: "clamp(24px, 4vw, 64px)",
+        paddingRight: "clamp(24px, 4vw, 64px)",
+        boxSizing: "border-box",
+      };
+
+  const bandPad: CSSProperties = {
+    width: "100%",
+    paddingTop: isMobile ? "28px" : "48px",
+    paddingBottom: isMobile ? "28px" : "48px",
+    boxSizing: "border-box",
   };
 
   const eyebrowStyle: CSSProperties = {
@@ -1613,184 +1992,223 @@ export default function ContinuumRedesignMockup() {
       {/* Mockup Preview Bar */}
       <div
         style={{
-          maxWidth: "1160px",
-          margin: "0 auto 12px auto",
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "12px",
-          padding: "10px 14px",
+          width: "100%",
+          maxWidth: isMobile ? "410px" : "none",
+          margin: isMobile ? "0 auto 12px auto" : 0,
           backgroundColor: BRAND.navy,
           color: BRAND.white,
-          borderRadius: "6px",
+          borderRadius: isMobile ? "6px" : 0,
           fontSize: "12px",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-          <span
-            style={{
-              fontWeight: 700,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              color: BRAND.blueLight,
-            }}
-          >
-            Redesign Mock-Up
-          </span>
-          <span style={{ color: "#CBD5E1" }}>
-            Continuum Alternative Services · With Principal Headshots
-          </span>
-        </div>
-        <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-          <button
-            onClick={() => setViewport("desktop")}
-            style={{
-              padding: "5px 10px",
-              fontSize: "12px",
-              fontWeight: 600,
-              borderRadius: "4px",
-              border: `1px solid ${viewport === "desktop" ? BRAND.blue : "#334155"}`,
-              backgroundColor: viewport === "desktop" ? BRAND.blue : "transparent",
-              color: BRAND.white,
-              cursor: "pointer",
-            }}
-          >
-            Desktop
-          </button>
-          <button
-            onClick={() => setViewport("mobile")}
-            style={{
-              padding: "5px 10px",
-              fontSize: "12px",
-              fontWeight: 600,
-              borderRadius: "4px",
-              border: `1px solid ${viewport === "mobile" ? BRAND.blue : "#334155"}`,
-              backgroundColor: viewport === "mobile" ? BRAND.blue : "transparent",
-              color: BRAND.white,
-              cursor: "pointer",
-            }}
-          >
-            Mobile (390px)
-          </button>
-        </div>
-      </div>
-
-      {/* Website Frame */}
-      <div style={frameStyle}>
-        {/* Sticky Institutional Header */}
-        <header
+        <div
           style={{
-            borderBottom: `1px solid ${BRAND.border}`,
-            backgroundColor: BRAND.white,
-            padding: isMobile ? "14px 20px" : "16px 40px",
+            ...innerStyle,
+            paddingTop: "10px",
+            paddingBottom: "10px",
             display: "flex",
+            flexWrap: "wrap",
             alignItems: "center",
             justifyContent: "space-between",
             gap: "12px",
           }}
         >
-          <button
-            onClick={() => navigate("home")}
-            style={{
-              background: "none",
-              border: "none",
-              padding: 0,
-              textAlign: "left",
-              cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              gap: "10px",
-              flexShrink: 0,
-            }}
-          >
-            <ContinuumEmblem size={34} />
-            <div>
-              <div
-                style={{
-                  fontFamily: SERIF,
-                  fontWeight: 700,
-                  fontSize: "15px",
-                  color: BRAND.navy,
-                  letterSpacing: "0.03em",
-                  lineHeight: 1.1,
-                }}
-              >
-                CONTINUUM
-              </div>
-              <div
-                style={{
-                  fontSize: "10px",
-                  fontWeight: 600,
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: BRAND.muted,
-                  marginTop: "2px",
-                }}
-              >
-                Alternative Services
-              </div>
-            </div>
-          </button>
-
-          {!isMobile ? (
-            <nav style={{ display: "flex", alignItems: "center", gap: "18px" }}>
-              {navItems.map((item) => {
-                const active = page === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => navigate(item.id)}
-                    style={{
-                      background: "none",
-                      border: "none",
-                      borderBottom: active ? `2px solid ${BRAND.blue}` : "2px solid transparent",
-                      padding: "6px 0",
-                      fontSize: "13px",
-                      fontWeight: active ? 700 : 500,
-                      color: active ? BRAND.navy : BRAND.muted,
-                      cursor: "pointer",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
-              <button
-                onClick={() => navigate("contact")}
-                style={{
-                  backgroundColor: BRAND.navy,
-                  color: BRAND.white,
-                  border: "none",
-                  borderRadius: "4px",
-                  padding: "9px 14px",
-                  fontSize: "12.5px",
-                  fontWeight: 600,
-                  cursor: "pointer",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                Schedule a Consultation
-              </button>
-            </nav>
-          ) : (
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <span
               style={{
-                backgroundColor: BRAND.grayBg,
-                border: `1px solid ${BRAND.border}`,
-                borderRadius: "4px",
-                padding: "6px 12px",
+                fontWeight: 700,
+                letterSpacing: "0.06em",
+                textTransform: "uppercase",
+                color: BRAND.blueLight,
+              }}
+            >
+              Redesign Mock-Up
+            </span>
+            <span style={{ color: "#CBD5E1" }}>
+              Continuum Alternative Services · With Logo Intro Reveal
+            </span>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
+            <button
+              onClick={replayIntro}
+              style={{
+                padding: "5px 10px",
                 fontSize: "12px",
                 fontWeight: 600,
-                color: BRAND.navy,
+                borderRadius: "4px",
+                border: `1px solid ${BRAND.blueMid}`,
+                backgroundColor: BRAND.navyMuted,
+                color: BRAND.blueLight,
                 cursor: "pointer",
               }}
             >
-              {mobileMenuOpen ? "Close" : "Menu"}
+              Replay Intro
             </button>
-          )}
+            <button
+              onClick={() => setViewport("desktop")}
+              style={{
+                padding: "5px 10px",
+                fontSize: "12px",
+                fontWeight: 600,
+                borderRadius: "4px",
+                border: `1px solid ${viewport === "desktop" ? BRAND.blue : "#334155"}`,
+                backgroundColor: viewport === "desktop" ? BRAND.blue : "transparent",
+                color: BRAND.white,
+                cursor: "pointer",
+              }}
+            >
+              Desktop
+            </button>
+            <button
+              onClick={() => setViewport("mobile")}
+              style={{
+                padding: "5px 10px",
+                fontSize: "12px",
+                fontWeight: 600,
+                borderRadius: "4px",
+                border: `1px solid ${viewport === "mobile" ? BRAND.blue : "#334155"}`,
+                backgroundColor: viewport === "mobile" ? BRAND.blue : "transparent",
+                color: BRAND.white,
+                cursor: "pointer",
+              }}
+            >
+              Mobile (390px)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Website Frame */}
+      <div style={frameStyle}>
+        {showIntro && (
+          <ContinuumIntroOverlay
+            key={introKey}
+            isMobile={isMobile}
+            onComplete={() => setShowIntro(false)}
+          />
+        )}
+
+        {/* Full-Bleed Sticky Institutional Header */}
+        <header
+          style={{
+            width: "100%",
+            borderBottom: `1px solid ${BRAND.border}`,
+            backgroundColor: BRAND.white,
+          }}
+        >
+          <div
+            style={{
+              ...innerStyle,
+              paddingTop: isMobile ? "14px" : "16px",
+              paddingBottom: isMobile ? "14px" : "16px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "12px",
+            }}
+          >
+            <button
+              onClick={() => navigate("home")}
+              style={{
+                background: "none",
+                border: "none",
+                padding: 0,
+                textAlign: "left",
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                gap: "10px",
+                flexShrink: 0,
+              }}
+            >
+              <ContinuumEmblem size={34} />
+              <div>
+                <div
+                  style={{
+                    fontFamily: SERIF,
+                    fontWeight: 700,
+                    fontSize: "15px",
+                    color: BRAND.navy,
+                    letterSpacing: "0.03em",
+                    lineHeight: 1.1,
+                  }}
+                >
+                  CONTINUUM
+                </div>
+                <div
+                  style={{
+                    fontSize: "10px",
+                    fontWeight: 600,
+                    letterSpacing: "0.14em",
+                    textTransform: "uppercase",
+                    color: BRAND.muted,
+                    marginTop: "2px",
+                  }}
+                >
+                  Alternative Services
+                </div>
+              </div>
+            </button>
+
+            {!isMobile ? (
+              <nav style={{ display: "flex", alignItems: "center", gap: "18px" }}>
+                {navItems.map((item) => {
+                  const active = page === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => navigate(item.id)}
+                      style={{
+                        background: "none",
+                        border: "none",
+                        borderBottom: active ? `2px solid ${BRAND.blue}` : "2px solid transparent",
+                        padding: "6px 0",
+                        fontSize: "13px",
+                        fontWeight: active ? 700 : 500,
+                        color: active ? BRAND.navy : BRAND.muted,
+                        cursor: "pointer",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+                <button
+                  onClick={() => navigate("contact")}
+                  style={{
+                    backgroundColor: BRAND.navy,
+                    color: BRAND.white,
+                    border: "none",
+                    borderRadius: "4px",
+                    padding: "9px 14px",
+                    fontSize: "12.5px",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  Schedule a Consultation
+                </button>
+              </nav>
+            ) : (
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                style={{
+                  backgroundColor: BRAND.grayBg,
+                  border: `1px solid ${BRAND.border}`,
+                  borderRadius: "4px",
+                  padding: "6px 12px",
+                  fontSize: "12px",
+                  fontWeight: 600,
+                  color: BRAND.navy,
+                  cursor: "pointer",
+                }}
+              >
+                {mobileMenuOpen ? "Close" : "Menu"}
+              </button>
+            )}
+          </div>
         </header>
 
         {/* Mobile Drawer */}
@@ -1844,16 +2262,17 @@ export default function ContinuumRedesignMockup() {
 
         {/* ==================== HOME PAGE ==================== */}
         {page === "home" && (
-          <main>
+          <main style={{ width: "100%" }}>
             <section
               style={{
-                ...sectionPad,
+                ...bandPad,
                 backgroundColor: BRAND.white,
                 borderBottom: `1px solid ${BRAND.border}`,
               }}
             >
               <div
                 style={{
+                  ...innerStyle,
                   display: "grid",
                   gridTemplateColumns: isMobile ? "1fr" : "1.12fr 1fr",
                   gap: isMobile ? "24px" : "40px",
@@ -1936,7 +2355,6 @@ export default function ContinuumRedesignMockup() {
                 <FourPillarsVisual
                   activePillar={activePillar}
                   onSelectPillar={setActivePillar}
-                  context="platform"
                 />
               </div>
             </section>
@@ -1944,13 +2362,16 @@ export default function ContinuumRedesignMockup() {
             {/* Credibility Strip */}
             <section
               style={{
+                width: "100%",
                 backgroundColor: BRAND.navy,
                 color: BRAND.white,
-                padding: isMobile ? "22px 20px" : "24px 48px",
+                paddingTop: isMobile ? "22px" : "24px",
+                paddingBottom: isMobile ? "22px" : "24px",
               }}
             >
               <div
                 style={{
+                  ...innerStyle,
                   display: "grid",
                   gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(4, 1fr)",
                   gap: "20px",
@@ -1982,1496 +2403,750 @@ export default function ContinuumRedesignMockup() {
             </section>
 
             {/* Core Capabilities */}
-            <section style={{ ...sectionPad, backgroundColor: BRAND.white }}>
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  justifyContent: "space-between",
-                  alignItems: "flex-end",
-                  gap: "12px",
-                  marginBottom: "28px",
-                }}
-              >
-                <div>
-                  <div style={eyebrowStyle}>Core Capabilities</div>
-                  <h2
-                    style={{
-                      fontFamily: SERIF,
-                      fontSize: isMobile ? "22px" : "26px",
-                      color: BRAND.navy,
-                      margin: 0,
-                    }}
-                  >
-                    End-to-End Operational &amp; Technology Advisory
-                  </h2>
-                </div>
-                <button
-                  onClick={() => navigate("services")}
+            <section style={{ ...bandPad, backgroundColor: BRAND.white }}>
+              <div style={innerStyle}>
+                <div
                   style={{
-                    background: "none",
-                    border: "none",
-                    color: BRAND.blue,
-                    fontSize: "13px",
-                    fontWeight: 600,
-                    cursor: "pointer",
-                    padding: 0,
+                    display: "flex",
+                    flexWrap: "wrap",
+                    justifyContent: "space-between",
+                    alignItems: "flex-end",
+                    gap: "12px",
+                    marginBottom: "28px",
                   }}
                 >
-                  View all 8 practice areas →
-                </button>
-              </div>
-
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: isMobile ? "1fr" : "repeat(2, 1fr)",
-                  gap: "18px",
-                }}
-              >
-                {CAPABILITIES.map((cap) => (
-                  <div
-                    key={cap.id}
-                    onClick={() => navigate("services", cap.id)}
+                  <div>
+                    <div style={eyebrowStyle}>Core Capabilities</div>
+                    <h2
+                      style={{
+                        fontFamily: SERIF,
+                        fontSize: isMobile ? "22px" : "26px",
+                        color: BRAND.navy,
+                        margin: 0,
+                      }}
+                    >
+                      End-to-End Operational &amp; Technology Advisory
+                    </h2>
+                  </div>
+                  <button
+                    onClick={() => navigate("services")}
                     style={{
-                      border: `1px solid ${BRAND.border}`,
-                      borderRadius: "5px",
-                      padding: "22px",
-                      backgroundColor: BRAND.white,
+                      background: "none",
+                      border: "none",
+                      color: BRAND.blue,
+                      fontSize: "13px",
+                      fontWeight: 600,
                       cursor: "pointer",
-                      display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "space-between",
-                      gap: "14px",
+                      padding: 0,
                     }}
                   >
-                    <div>
-                      <div
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                          marginBottom: "12px",
-                        }}
-                      >
+                    View all 8 practice areas →
+                  </button>
+                </div>
+
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: isMobile ? "1fr" : "repeat(2, 1fr)",
+                    gap: "18px",
+                  }}
+                >
+                  {CAPABILITIES.map((cap) => (
+                    <div
+                      key={cap.id}
+                      onClick={() => navigate("services", cap.id)}
+                      style={{
+                        border: `1px solid ${BRAND.border}`,
+                        borderRadius: "5px",
+                        padding: "22px",
+                        backgroundColor: BRAND.white,
+                        cursor: "pointer",
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "space-between",
+                        gap: "14px",
+                      }}
+                    >
+                      <div>
                         <div
                           style={{
-                            width: "40px",
-                            height: "40px",
-                            borderRadius: "4px",
-                            backgroundColor: BRAND.blueSoft,
                             display: "flex",
                             alignItems: "center",
-                            justifyContent: "center",
+                            justifyContent: "space-between",
+                            marginBottom: "12px",
                           }}
                         >
-                          <CapabilityIcon id={cap.id} />
+                          <div
+                            style={{
+                              width: "40px",
+                              height: "40px",
+                              borderRadius: "4px",
+                              backgroundColor: BRAND.blueSoft,
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                            }}
+                          >
+                            <CapabilityIcon id={cap.id} />
+                          </div>
+                          <span
+                            style={{
+                              fontFamily: SERIF,
+                              fontSize: "18px",
+                              color: "#93B7E2",
+                              fontWeight: 700,
+                            }}
+                          >
+                            {cap.num}
+                          </span>
                         </div>
-                        <span
+                        <h3
                           style={{
                             fontFamily: SERIF,
-                            fontSize: "18px",
-                            color: "#93B7E2",
-                            fontWeight: 700,
+                            fontSize: "17px",
+                            color: BRAND.navy,
+                            margin: "0 0 8px 0",
                           }}
                         >
-                          {cap.num}
-                        </span>
+                          {cap.title}
+                        </h3>
+                        <p style={{ fontSize: "13px", lineHeight: 1.6, color: BRAND.muted, margin: 0 }}>
+                          {cap.summary}
+                        </p>
                       </div>
-                      <h3
-                        style={{
-                          fontFamily: SERIF,
-                          fontSize: "17px",
-                          color: BRAND.navy,
-                          margin: "0 0 8px 0",
-                        }}
-                      >
-                        {cap.title}
-                      </h3>
-                      <p style={{ fontSize: "13px", lineHeight: 1.6, color: BRAND.muted, margin: 0 }}>
-                        {cap.summary}
-                      </p>
+                      <div style={{ fontSize: "12px", fontWeight: 600, color: BRAND.blue }}>
+                        Explore capability →
+                      </div>
                     </div>
-                    <div style={{ fontSize: "12px", fontWeight: 600, color: BRAND.blue }}>
-                      Explore capability →
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </section>
 
             {/* Operating Platform Architecture Band */}
             <section
               style={{
-                ...sectionPad,
+                ...bandPad,
                 backgroundColor: BRAND.grayBg,
                 borderTop: `1px solid ${BRAND.border}`,
                 borderBottom: `1px solid ${BRAND.border}`,
               }}
             >
-              <div style={eyebrowStyle}>Operating Platform</div>
-              <h2
-                style={{
-                  fontFamily: SERIF,
-                  fontSize: isMobile ? "22px" : "26px",
-                  color: BRAND.navy,
-                  margin: "0 0 20px 0",
-                }}
-              >
-                Built Around the Private Markets Operating Lifecycle
-              </h2>
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(6, 1fr)",
-                  gap: "10px",
-                }}
-              >
-                {PLATFORM_STAGES.map((stage) => (
-                  <div
-                    key={stage.step}
-                    style={{
-                      backgroundColor: BRAND.white,
-                      border: `1px solid ${BRAND.border}`,
-                      borderTop: `3px solid ${BRAND.blue}`,
-                      borderRadius: "4px",
-                      padding: "14px 12px",
-                    }}
-                  >
+              <div style={innerStyle}>
+                <div style={eyebrowStyle}>Operating Platform</div>
+                <h2
+                  style={{
+                    fontFamily: SERIF,
+                    fontSize: isMobile ? "22px" : "26px",
+                    color: BRAND.navy,
+                    margin: "0 0 20px 0",
+                  }}
+                >
+                  Built Around the Private Markets Operating Lifecycle
+                </h2>
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(6, 1fr)",
+                    gap: "10px",
+                  }}
+                >
+                  {PLATFORM_STAGES.map((stage) => (
                     <div
+                      key={stage.step}
                       style={{
-                        fontSize: "10px",
-                        fontWeight: 700,
-                        color: BRAND.blue,
-                        fontFamily: "monospace",
-                        marginBottom: "6px",
+                        backgroundColor: BRAND.white,
+                        border: `1px solid ${BRAND.border}`,
+                        borderTop: `3px solid ${BRAND.blue}`,
+                        borderRadius: "4px",
+                        padding: "14px 12px",
                       }}
                     >
-                      STEP {stage.step}
+                      <div
+                        style={{
+                          fontSize: "10px",
+                          fontWeight: 700,
+                          color: BRAND.blue,
+                          fontFamily: "monospace",
+                          marginBottom: "6px",
+                        }}
+                      >
+                        STEP {stage.step}
+                      </div>
+                      <div
+                        style={{
+                          fontFamily: SERIF,
+                          fontSize: "14px",
+                          fontWeight: 700,
+                          color: BRAND.navy,
+                          marginBottom: "4px",
+                        }}
+                      >
+                        {stage.label}
+                      </div>
+                      <div style={{ fontSize: "11.5px", color: BRAND.muted, lineHeight: 1.4 }}>
+                        {stage.detail}
+                      </div>
                     </div>
-                    <div
-                      style={{
-                        fontFamily: SERIF,
-                        fontSize: "14px",
-                        fontWeight: 700,
-                        color: BRAND.navy,
-                        marginBottom: "4px",
-                      }}
-                    >
-                      {stage.label}
-                    </div>
-                    <div style={{ fontSize: "11.5px", color: BRAND.muted, lineHeight: 1.4 }}>
-                      {stage.detail}
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </section>
 
             {/* Representative Outcomes */}
-            <section style={{ ...sectionPad, backgroundColor: BRAND.white }}>
-              <div style={eyebrowStyle}>Representative Outcomes</div>
-              <h2
-                style={{
-                  fontFamily: SERIF,
-                  fontSize: isMobile ? "22px" : "26px",
-                  color: BRAND.navy,
-                  margin: "0 0 24px 0",
-                }}
-              >
-                Measurable Impact for Institutional Managers
-              </h2>
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
-                  gap: "18px",
-                }}
-              >
-                {CASE_VIGNETTES.map((item) => (
-                  <div
-                    key={item.title}
-                    style={{
-                      backgroundColor: BRAND.grayBg,
-                      border: `1px solid ${BRAND.border}`,
-                      borderRadius: "5px",
-                      padding: "20px",
-                    }}
-                  >
+            <section style={{ ...bandPad, backgroundColor: BRAND.white }}>
+              <div style={innerStyle}>
+                <div style={eyebrowStyle}>Representative Outcomes</div>
+                <h2
+                  style={{
+                    fontFamily: SERIF,
+                    fontSize: isMobile ? "22px" : "26px",
+                    color: BRAND.navy,
+                    margin: "0 0 24px 0",
+                  }}
+                >
+                  Measurable Impact for Institutional Managers
+                </h2>
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
+                    gap: "18px",
+                  }}
+                >
+                  {CASE_VIGNETTES.map((item) => (
                     <div
+                      key={item.title}
                       style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        gap: "8px",
-                        marginBottom: "12px",
+                        backgroundColor: BRAND.grayBg,
+                        border: `1px solid ${BRAND.border}`,
+                        borderRadius: "5px",
+                        padding: "20px",
                       }}
                     >
-                      <span
+                      <div
                         style={{
-                          fontSize: "11px",
-                          fontWeight: 600,
-                          color: BRAND.blue,
-                          backgroundColor: BRAND.blueSoft,
-                          padding: "3px 8px",
-                          borderRadius: "3px",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          gap: "8px",
+                          marginBottom: "12px",
                         }}
                       >
-                        {item.tag}
-                      </span>
-                      <span style={{ fontSize: "11px", fontWeight: 700, color: BRAND.navy }}>
-                        {item.metric}
-                      </span>
+                        <span
+                          style={{
+                            fontSize: "11px",
+                            fontWeight: 600,
+                            color: BRAND.blue,
+                            backgroundColor: BRAND.blueSoft,
+                            padding: "3px 8px",
+                            borderRadius: "3px",
+                          }}
+                        >
+                          {item.tag}
+                        </span>
+                        <span style={{ fontSize: "11px", fontWeight: 700, color: BRAND.navy }}>
+                          {item.metric}
+                        </span>
+                      </div>
+                      <h3
+                        style={{
+                          fontFamily: SERIF,
+                          fontSize: "16px",
+                          color: BRAND.navy,
+                          margin: "0 0 8px 0",
+                          lineHeight: 1.35,
+                        }}
+                      >
+                        {item.title}
+                      </h3>
+                      <p style={{ fontSize: "13px", lineHeight: 1.6, color: BRAND.muted, margin: 0 }}>
+                        {item.detail}
+                      </p>
                     </div>
-                    <h3
-                      style={{
-                        fontFamily: SERIF,
-                        fontSize: "16px",
-                        color: BRAND.navy,
-                        margin: "0 0 8px 0",
-                        lineHeight: 1.35,
-                      }}
-                    >
-                      {item.title}
-                    </h3>
-                    <p style={{ fontSize: "13px", lineHeight: 1.6, color: BRAND.muted, margin: 0 }}>
-                      {item.detail}
-                    </p>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </section>
 
             {/* Senior Leadership Preview with Real Headshots */}
             <section
               style={{
-                ...sectionPad,
+                ...bandPad,
                 backgroundColor: BRAND.grayBg,
                 borderTop: `1px solid ${BRAND.border}`,
               }}
             >
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  justifyContent: "space-between",
-                  alignItems: "flex-end",
-                  gap: "12px",
-                  marginBottom: "22px",
-                }}
-              >
-                <div>
-                  <div style={eyebrowStyle}>Senior Leadership</div>
-                  <h2
-                    style={{
-                      fontFamily: SERIF,
-                      fontSize: isMobile ? "22px" : "26px",
-                      color: BRAND.navy,
-                      margin: 0,
-                    }}
-                  >
-                    Practitioner-Led Across Every Engagement
-                  </h2>
-                </div>
-                <button
-                  onClick={() => navigate("team")}
+              <div style={innerStyle}>
+                <div
                   style={{
-                    background: "none",
-                    border: "none",
-                    color: BRAND.blue,
-                    fontSize: "13px",
-                    fontWeight: 600,
-                    cursor: "pointer",
-                    padding: 0,
+                    display: "flex",
+                    flexWrap: "wrap",
+                    justifyContent: "space-between",
+                    alignItems: "flex-end",
+                    gap: "12px",
+                    marginBottom: "22px",
                   }}
                 >
-                  Meet all 6 principals →
-                </button>
-              </div>
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
-                  gap: "14px",
-                }}
-              >
-                {TEAM_MEMBERS.map((member, idx) => (
-                  <div
-                    key={member.name}
-                    onClick={() => {
-                      setSelectedMemberIdx(idx);
-                      navigate("team");
-                    }}
+                  <div>
+                    <div style={eyebrowStyle}>Senior Leadership</div>
+                    <h2
+                      style={{
+                        fontFamily: SERIF,
+                        fontSize: isMobile ? "22px" : "26px",
+                        color: BRAND.navy,
+                        margin: 0,
+                      }}
+                    >
+                      Practitioner-Led Across Every Engagement
+                    </h2>
+                  </div>
+                  <button
+                    onClick={() => navigate("team")}
                     style={{
-                      backgroundColor: BRAND.white,
-                      border: `1px solid ${BRAND.border}`,
-                      borderRadius: "5px",
-                      padding: "14px",
+                      background: "none",
+                      border: "none",
+                      color: BRAND.blue,
+                      fontSize: "13px",
+                      fontWeight: 600,
                       cursor: "pointer",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "12px",
+                      padding: 0,
                     }}
                   >
-                    <PrincipalAvatar member={member} size={56} />
-                    <div style={{ minWidth: 0 }}>
-                      <div style={{ fontWeight: 700, fontSize: "13.5px", color: BRAND.navy }}>
-                        {member.name}
-                      </div>
-                      <div style={{ fontSize: "11.5px", color: BRAND.blue, fontWeight: 600 }}>
-                        {member.role}
-                      </div>
-                      <div style={{ fontSize: "11.5px", color: BRAND.muted, marginTop: "2px" }}>
-                        {member.focus}
+                    Meet all 6 principals →
+                  </button>
+                </div>
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
+                    gap: "14px",
+                  }}
+                >
+                  {TEAM_MEMBERS.map((member, idx) => (
+                    <div
+                      key={member.name}
+                      onClick={() => {
+                        setSelectedMemberIdx(idx);
+                        navigate("team");
+                      }}
+                      style={{
+                        backgroundColor: BRAND.white,
+                        border: `1px solid ${BRAND.border}`,
+                        borderRadius: "5px",
+                        padding: "14px",
+                        cursor: "pointer",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "12px",
+                      }}
+                    >
+                      <PrincipalAvatar member={member} size={56} />
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ fontWeight: 700, fontSize: "13.5px", color: BRAND.navy }}>
+                          {member.name}
+                        </div>
+                        <div style={{ fontSize: "11.5px", color: BRAND.blue, fontWeight: 600 }}>
+                          {member.role}
+                        </div>
+                        <div style={{ fontSize: "11.5px", color: BRAND.muted, marginTop: "2px" }}>
+                          {member.focus}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </section>
 
             {/* Latest Insights Preview */}
             <section
               style={{
-                ...sectionPad,
+                ...bandPad,
                 backgroundColor: BRAND.white,
                 borderTop: `1px solid ${BRAND.border}`,
               }}
             >
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  justifyContent: "space-between",
-                  alignItems: "flex-end",
-                  gap: "12px",
-                  marginBottom: "22px",
-                }}
-              >
-                <div>
-                  <div style={eyebrowStyle}>Insights &amp; Perspectives</div>
-                  <h2
-                    style={{
-                      fontFamily: SERIF,
-                      fontSize: isMobile ? "22px" : "26px",
-                      color: BRAND.navy,
-                      margin: 0,
-                    }}
-                  >
-                    Practitioner Briefs for Private Markets Leaders
-                  </h2>
-                </div>
-                <button
-                  onClick={() => navigate("insights")}
+              <div style={innerStyle}>
+                <div
                   style={{
-                    background: "none",
-                    border: "none",
-                    color: BRAND.blue,
-                    fontSize: "13px",
-                    fontWeight: 600,
-                    cursor: "pointer",
-                    padding: 0,
+                    display: "flex",
+                    flexWrap: "wrap",
+                    justifyContent: "space-between",
+                    alignItems: "flex-end",
+                    gap: "12px",
+                    marginBottom: "22px",
                   }}
                 >
-                  Explore all Insights →
-                </button>
-              </div>
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
-                  gap: "16px",
-                }}
-              >
-                {INSIGHTS.slice(0, 3).map((article) => (
-                  <div
-                    key={article.id}
-                    onClick={() => {
-                      setSelectedInsightId(article.id);
-                      setInsightFilter("All");
-                      navigate("insights");
-                    }}
+                  <div>
+                    <div style={eyebrowStyle}>Insights &amp; Perspectives</div>
+                    <h2
+                      style={{
+                        fontFamily: SERIF,
+                        fontSize: isMobile ? "22px" : "26px",
+                        color: BRAND.navy,
+                        margin: 0,
+                      }}
+                    >
+                      Practitioner Briefs for Private Markets Leaders
+                    </h2>
+                  </div>
+                  <button
+                    onClick={() => navigate("insights")}
                     style={{
-                      backgroundColor: BRAND.grayBg,
-                      border: `1px solid ${BRAND.border}`,
-                      borderRadius: "5px",
-                      padding: "18px",
+                      background: "none",
+                      border: "none",
+                      color: BRAND.blue,
+                      fontSize: "13px",
+                      fontWeight: 600,
                       cursor: "pointer",
-                      display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "space-between",
-                      gap: "12px",
+                      padding: 0,
                     }}
                   >
-                    <div>
-                      <div
-                        style={{
-                          fontSize: "11px",
-                          fontWeight: 600,
-                          color: BRAND.blue,
-                          marginBottom: "6px",
-                        }}
-                      >
-                        {article.category} · {article.readTime}
+                    Explore all Insights →
+                  </button>
+                </div>
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
+                    gap: "16px",
+                  }}
+                >
+                  {INSIGHTS.slice(0, 3).map((article) => (
+                    <div
+                      key={article.id}
+                      onClick={() => {
+                        setSelectedInsightId(article.id);
+                        setInsightFilter("All");
+                        navigate("insights");
+                      }}
+                      style={{
+                        backgroundColor: BRAND.grayBg,
+                        border: `1px solid ${BRAND.border}`,
+                        borderRadius: "5px",
+                        padding: "18px",
+                        cursor: "pointer",
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "space-between",
+                        gap: "12px",
+                      }}
+                    >
+                      <div>
+                        <div
+                          style={{
+                            fontSize: "11px",
+                            fontWeight: 600,
+                            color: BRAND.blue,
+                            marginBottom: "6px",
+                          }}
+                        >
+                          {article.category} · {article.readTime}
+                        </div>
+                        <h3
+                          style={{
+                            fontFamily: SERIF,
+                            fontSize: "15.5px",
+                            color: BRAND.navy,
+                            margin: "0 0 8px 0",
+                            lineHeight: 1.35,
+                          }}
+                        >
+                          {article.title}
+                        </h3>
+                        <p style={{ fontSize: "12.5px", color: BRAND.muted, lineHeight: 1.55, margin: 0 }}>
+                          {article.summary}
+                        </p>
                       </div>
-                      <h3
-                        style={{
-                          fontFamily: SERIF,
-                          fontSize: "15.5px",
-                          color: BRAND.navy,
-                          margin: "0 0 8px 0",
-                          lineHeight: 1.35,
-                        }}
-                      >
-                        {article.title}
-                      </h3>
-                      <p style={{ fontSize: "12.5px", color: BRAND.muted, lineHeight: 1.55, margin: 0 }}>
-                        {article.summary}
-                      </p>
+                      <div style={{ fontSize: "12px", fontWeight: 600, color: BRAND.blue }}>
+                        Read brief →
+                      </div>
                     </div>
-                    <div style={{ fontSize: "12px", fontWeight: 600, color: BRAND.blue }}>
-                      Read brief →
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </section>
 
             {/* Bottom CTA Banner */}
             <section
               style={{
+                width: "100%",
                 backgroundColor: BRAND.navy,
                 color: BRAND.white,
-                padding: isMobile ? "32px 20px" : "44px 48px",
-                display: "flex",
-                flexDirection: isMobile ? "column" : "row",
-                alignItems: isMobile ? "flex-start" : "center",
-                justifyContent: "space-between",
-                gap: "20px",
+                paddingTop: isMobile ? "32px" : "44px",
+                paddingBottom: isMobile ? "32px" : "44px",
               }}
             >
-              <div>
-                <h2
-                  style={{
-                    fontFamily: SERIF,
-                    fontSize: isMobile ? "22px" : "26px",
-                    margin: "0 0 6px 0",
-                    color: BRAND.white,
-                  }}
-                >
-                  Building an Institutional Operating Platform?
-                </h2>
-                <p style={{ fontSize: "14px", color: "#CBD5E1", margin: 0 }}>
-                  Speak directly with our senior principals about your fund operations, treasury,
-                  or technology roadmap.
-                </p>
-              </div>
-              <button
-                onClick={() => navigate("contact")}
+              <div
                 style={{
-                  backgroundColor: BRAND.white,
-                  color: BRAND.navy,
-                  border: "none",
-                  borderRadius: "4px",
-                  padding: "12px 22px",
-                  fontSize: "13px",
-                  fontWeight: 700,
-                  cursor: "pointer",
-                  flexShrink: 0,
+                  ...innerStyle,
+                  display: "flex",
+                  flexDirection: isMobile ? "column" : "row",
+                  alignItems: isMobile ? "flex-start" : "center",
+                  justifyContent: "space-between",
+                  gap: "20px",
                 }}
               >
-                Start a Conversation
-              </button>
+                <div>
+                  <h2
+                    style={{
+                      fontFamily: SERIF,
+                      fontSize: isMobile ? "22px" : "26px",
+                      margin: "0 0 6px 0",
+                      color: BRAND.white,
+                    }}
+                  >
+                    Building an Institutional Operating Platform?
+                  </h2>
+                  <p style={{ fontSize: "14px", color: "#CBD5E1", margin: 0 }}>
+                    Speak directly with our senior principals about your fund operations, treasury,
+                    or technology roadmap.
+                  </p>
+                </div>
+                <button
+                  onClick={() => navigate("contact")}
+                  style={{
+                    backgroundColor: BRAND.white,
+                    color: BRAND.navy,
+                    border: "none",
+                    borderRadius: "4px",
+                    padding: "12px 22px",
+                    fontSize: "13px",
+                    fontWeight: 700,
+                    cursor: "pointer",
+                    flexShrink: 0,
+                  }}
+                >
+                  Start a Conversation
+                </button>
+              </div>
             </section>
           </main>
         )}
 
         {/* ==================== SERVICES PAGE ==================== */}
         {page === "services" && (
-          <main style={sectionPad}>
-            <div style={eyebrowStyle}>Advisory Services</div>
-            <h1
-              style={{
-                fontFamily: SERIF,
-                fontSize: isMobile ? "24px" : "30px",
-                color: BRAND.navy,
-                margin: "0 0 10px 0",
-              }}
-            >
-              Eight Practice Areas Across the Private Markets Platform
-            </h1>
-            <p
-              style={{
-                fontSize: "14px",
-                color: BRAND.muted,
-                maxWidth: "700px",
-                lineHeight: 1.6,
-                margin: "0 0 22px 0",
-              }}
-            >
-              Select a capability below to inspect rebuilt executive visuals, target outcomes, and
-              deliverables.
-            </p>
-
-            {!isMobile && <ServicesBannerVisual />}
-
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: isMobile ? "1fr" : "280px 1fr",
-                gap: "24px",
-                alignItems: "start",
-              }}
-            >
-              <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                {CAPABILITIES.map((cap) => {
-                  const active = cap.id === activeCapability.id;
-                  return (
-                    <button
-                      key={cap.id}
-                      onClick={() => setSelectedServiceId(cap.id)}
-                      style={{
-                        textAlign: "left",
-                        padding: "12px 14px",
-                        borderRadius: "4px",
-                        border: `1px solid ${active ? BRAND.blue : BRAND.border}`,
-                        backgroundColor: active ? BRAND.blueSoft : BRAND.white,
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "10px",
-                      }}
-                    >
-                      <span
-                        style={{
-                          fontFamily: SERIF,
-                          fontSize: "13px",
-                          fontWeight: 700,
-                          color: BRAND.blue,
-                        }}
-                      >
-                        {cap.num}
-                      </span>
-                      <span
-                        style={{
-                          fontSize: "13px",
-                          fontWeight: active ? 700 : 500,
-                          color: BRAND.navy,
-                        }}
-                      >
-                        {cap.title}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div
-                style={{
-                  border: `1px solid ${BRAND.border}`,
-                  borderRadius: "6px",
-                  padding: isMobile ? "20px" : "28px",
-                  backgroundColor: BRAND.grayBg,
-                }}
-              >
-                <div
-                  style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "10px" }}
-                >
-                  <div
-                    style={{
-                      width: "40px",
-                      height: "40px",
-                      borderRadius: "4px",
-                      backgroundColor: BRAND.white,
-                      border: `1px solid ${BRAND.border}`,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <CapabilityIcon id={activeCapability.id} />
-                  </div>
-                  <div style={{ ...eyebrowStyle, marginBottom: 0 }}>
-                    Capability {activeCapability.num}
-                  </div>
-                </div>
-                <h2
-                  style={{
-                    fontFamily: SERIF,
-                    fontSize: "24px",
-                    color: BRAND.navy,
-                    margin: "0 0 10px 0",
-                  }}
-                >
-                  {activeCapability.title}
-                </h2>
-                <p
-                  style={{
-                    fontSize: "14px",
-                    lineHeight: 1.65,
-                    color: BRAND.ink,
-                    margin: "0 0 20px 0",
-                  }}
-                >
-                  {activeCapability.summary}
-                </p>
-
-                {activeCapability.id === "ai-automation" && (
-                  <div style={{ marginBottom: "20px" }}>
-                    <FourPillarsVisual
-                      activePillar={activePillar}
-                      onSelectPillar={setActivePillar}
-                      context="ai"
-                    />
-                  </div>
-                )}
-                {activeCapability.id === "technology-data" && <TechLoopVisual />}
-                {!isMobile && <ExecutiveDashboardPreview capabilityId={activeCapability.id} />}
-
-                <div
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
-                    gap: "18px",
-                  }}
-                >
-                  <div
-                    style={{
-                      backgroundColor: BRAND.white,
-                      border: `1px solid ${BRAND.border}`,
-                      borderRadius: "4px",
-                      padding: "16px",
-                    }}
-                  >
-                    <div
-                      style={{
-                        fontSize: "12px",
-                        fontWeight: 700,
-                        textTransform: "uppercase",
-                        letterSpacing: "0.08em",
-                        color: BRAND.navy,
-                        marginBottom: "10px",
-                      }}
-                    >
-                      Target Outcomes
-                    </div>
-                    <ul
-                      style={{
-                        margin: 0,
-                        paddingLeft: "18px",
-                        fontSize: "13px",
-                        lineHeight: 1.6,
-                        color: BRAND.muted,
-                      }}
-                    >
-                      {activeCapability.outcomes.map((o) => (
-                        <li key={o} style={{ marginBottom: "6px" }}>
-                          {o}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div
-                    style={{
-                      backgroundColor: BRAND.white,
-                      border: `1px solid ${BRAND.border}`,
-                      borderRadius: "4px",
-                      padding: "16px",
-                    }}
-                  >
-                    <div
-                      style={{
-                        fontSize: "12px",
-                        fontWeight: 700,
-                        textTransform: "uppercase",
-                        letterSpacing: "0.08em",
-                        color: BRAND.navy,
-                        marginBottom: "10px",
-                      }}
-                    >
-                      Key Deliverables
-                    </div>
-                    <ul
-                      style={{
-                        margin: 0,
-                        paddingLeft: "18px",
-                        fontSize: "13px",
-                        lineHeight: 1.6,
-                        color: BRAND.muted,
-                      }}
-                    >
-                      {activeCapability.deliverables.map((d) => (
-                        <li key={d} style={{ marginBottom: "6px" }}>
-                          {d}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <div style={{ marginTop: "22px" }}>
-                  <button
-                    onClick={() => {
-                      setFormTopic(activeCapability.title);
-                      navigate("contact");
-                    }}
-                    style={{
-                      backgroundColor: BRAND.navy,
-                      color: BRAND.white,
-                      border: "none",
-                      borderRadius: "4px",
-                      padding: "10px 18px",
-                      fontSize: "13px",
-                      fontWeight: 600,
-                      cursor: "pointer",
-                    }}
-                  >
-                    Discuss {activeCapability.title} →
-                  </button>
-                </div>
-              </div>
-            </div>
-          </main>
-        )}
-
-        {/* ==================== APPROACH PAGE ==================== */}
-        {page === "approach" && (
-          <main style={sectionPad}>
-            <div style={eyebrowStyle}>Our Approach · Diagnose, Design, Deliver</div>
-            <h1
-              style={{
-                fontFamily: SERIF,
-                fontSize: isMobile ? "24px" : "30px",
-                color: BRAND.navy,
-                margin: "0 0 10px 0",
-              }}
-            >
-              Senior-Led, Outcome-Focused Transformation
-            </h1>
-            <p
-              style={{
-                fontSize: "14px",
-                color: BRAND.muted,
-                maxWidth: "760px",
-                lineHeight: 1.65,
-                margin: "0 0 14px 0",
-              }}
-            >
-              We work at critical inflection points — during diligence, through post-close
-              execution, and as platforms mature — where operating risk, leverage, liquidity, and
-              systems complexity directly impact investment outcomes.
-            </p>
-            <div
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                backgroundColor: BRAND.blueSoft,
-                color: BRAND.navy,
-                border: `1px solid ${BRAND.border}`,
-                borderRadius: "4px",
-                padding: "6px 12px",
-                fontSize: "12px",
-                fontWeight: 700,
-                letterSpacing: "0.04em",
-                marginBottom: "22px",
-              }}
-            >
-              <span>Diagnose</span>
-              <span style={{ color: BRAND.blue }}>→</span>
-              <span>Design</span>
-              <span style={{ color: BRAND.blue }}>→</span>
-              <span>Deliver</span>
-            </div>
-
-            {!isMobile && <ApproachVisual />}
-
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
-                gap: "18px",
-                marginBottom: "36px",
-              }}
-            >
-              {APPROACH_PHASES.map((p) => (
-                <div
-                  key={p.phase}
-                  style={{
-                    border: `1px solid ${BRAND.border}`,
-                    borderTop: `3px solid ${BRAND.navy}`,
-                    borderRadius: "4px",
-                    padding: "22px",
-                    backgroundColor: BRAND.white,
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    gap: "14px",
-                  }}
-                >
-                  <div>
-                    <div
-                      style={{
-                        fontSize: "11px",
-                        fontWeight: 700,
-                        color: BRAND.blue,
-                        textTransform: "uppercase",
-                        letterSpacing: "0.1em",
-                        marginBottom: "6px",
-                      }}
-                    >
-                      {p.phase} · {p.shorthand} · {p.duration}
-                    </div>
-                    <h2
-                      style={{
-                        fontFamily: SERIF,
-                        fontSize: "18px",
-                        color: BRAND.navy,
-                        margin: "0 0 10px 0",
-                      }}
-                    >
-                      {p.title}
-                    </h2>
-                    <p
-                      style={{
-                        fontSize: "13px",
-                        lineHeight: 1.6,
-                        color: BRAND.muted,
-                        margin: "0 0 14px 0",
-                      }}
-                    >
-                      {p.description}
-                    </p>
-                    <ul
-                      style={{
-                        margin: 0,
-                        paddingLeft: "18px",
-                        fontSize: "12.5px",
-                        lineHeight: 1.6,
-                        color: BRAND.ink,
-                      }}
-                    >
-                      {p.bullets.map((b) => (
-                        <li key={b} style={{ marginBottom: "5px" }}>
-                          {b}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div
-                    style={{
-                      backgroundColor: BRAND.grayBg,
-                      border: `1px solid ${BRAND.border}`,
-                      borderLeft: `3px solid ${BRAND.blue}`,
-                      borderRadius: "4px",
-                      padding: "10px 12px",
-                    }}
-                  >
-                    <div
-                      style={{
-                        fontSize: "10.5px",
-                        fontWeight: 700,
-                        textTransform: "uppercase",
-                        letterSpacing: "0.08em",
-                        color: BRAND.navy,
-                        marginBottom: "6px",
-                      }}
-                    >
-                      Phase Deliverables
-                    </div>
-                    <ul
-                      style={{
-                        margin: 0,
-                        paddingLeft: "16px",
-                        fontSize: "12px",
-                        lineHeight: 1.55,
-                        color: BRAND.muted,
-                      }}
-                    >
-                      {p.deliverables.map((d) => (
-                        <li key={d} style={{ marginBottom: "3px" }}>
-                          {d}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Mission & Values */}
-            <div
-              style={{
-                borderTop: `1px solid ${BRAND.border}`,
-                paddingTop: "32px",
-              }}
-            >
-              <div style={eyebrowStyle}>Mission &amp; Values</div>
-              <h2
+          <main style={bandPad}>
+            <div style={innerStyle}>
+              <div style={eyebrowStyle}>Advisory Services</div>
+              <h1
                 style={{
                   fontFamily: SERIF,
-                  fontSize: isMobile ? "22px" : "26px",
+                  fontSize: isMobile ? "24px" : "30px",
                   color: BRAND.navy,
-                  margin: "0 0 18px 0",
+                  margin: "0 0 10px 0",
                 }}
               >
-                What We Stand For
-              </h2>
+                Eight Practice Areas Across the Private Markets Platform
+              </h1>
+              <p
+                style={{
+                  fontSize: "14px",
+                  color: BRAND.muted,
+                  maxWidth: "700px",
+                  lineHeight: 1.6,
+                  margin: "0 0 22px 0",
+                }}
+              >
+                Select a capability below to inspect rebuilt executive visuals, target outcomes, and
+                deliverables.
+              </p>
+
+              {!isMobile && <ServicesBannerVisual />}
 
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: isMobile ? "1fr" : "repeat(5, 1fr)",
-                  gap: "12px",
-                  marginBottom: "28px",
+                  gridTemplateColumns: isMobile ? "1fr" : "280px 1fr",
+                  gap: "24px",
+                  alignItems: "start",
                 }}
               >
-                {CORE_VALUES.map((val, idx) => (
-                  <div
-                    key={val.title}
-                    style={{
-                      backgroundColor: BRAND.grayBg,
-                      border: `1px solid ${BRAND.border}`,
-                      borderTop: `3px solid ${BRAND.blue}`,
-                      borderRadius: "4px",
-                      padding: "16px 14px",
-                    }}
-                  >
-                    <div
-                      style={{
-                        fontSize: "10px",
-                        fontWeight: 700,
-                        fontFamily: "monospace",
-                        color: BRAND.blue,
-                        marginBottom: "6px",
-                      }}
-                    >
-                      0{idx + 1}
-                    </div>
-                    <div
-                      style={{
-                        fontFamily: SERIF,
-                        fontSize: "15px",
-                        fontWeight: 700,
-                        color: BRAND.navy,
-                        marginBottom: "6px",
-                      }}
-                    >
-                      {val.title}
-                    </div>
-                    <p style={{ fontSize: "12px", lineHeight: 1.55, color: BRAND.muted, margin: 0 }}>
-                      {val.detail}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <h3
-                style={{
-                  fontFamily: SERIF,
-                  fontSize: isMobile ? "18px" : "20px",
-                  color: BRAND.navy,
-                  margin: "0 0 14px 0",
-                }}
-              >
-                How We Work With Clients
-              </h3>
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
-                  gap: "14px",
-                  marginBottom: "28px",
-                }}
-              >
-                {ENGAGEMENT_MODELS.map((model) => (
-                  <div
-                    key={model.title}
-                    style={{
-                      backgroundColor: BRAND.white,
-                      border: `1px solid ${BRAND.border}`,
-                      borderRadius: "5px",
-                      padding: "18px",
-                    }}
-                  >
-                    <div
-                      style={{
-                        fontSize: "10.5px",
-                        fontWeight: 700,
-                        textTransform: "uppercase",
-                        letterSpacing: "0.08em",
-                        color: BRAND.blue,
-                        marginBottom: "6px",
-                      }}
-                    >
-                      {model.label}
-                    </div>
-                    <div
-                      style={{
-                        fontFamily: SERIF,
-                        fontSize: "16px",
-                        fontWeight: 700,
-                        color: BRAND.navy,
-                        marginBottom: "6px",
-                      }}
-                    >
-                      {model.title}
-                    </div>
-                    <p style={{ fontSize: "12.5px", lineHeight: 1.6, color: BRAND.muted, margin: 0 }}>
-                      {model.detail}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <div
-                style={{
-                  backgroundColor: BRAND.navy,
-                  color: BRAND.white,
-                  borderRadius: "6px",
-                  padding: isMobile ? "20px" : "24px 28px",
-                }}
-              >
-                <div
-                  style={{
-                    fontSize: "10.5px",
-                    fontWeight: 700,
-                    letterSpacing: "0.12em",
-                    textTransform: "uppercase",
-                    color: BRAND.blueLight,
-                    marginBottom: "8px",
-                  }}
-                >
-                  Our Mission
-                </div>
-                <p
-                  style={{
-                    fontFamily: SERIF,
-                    fontSize: isMobile ? "15.5px" : "18px",
-                    lineHeight: 1.55,
-                    color: BRAND.white,
-                    margin: 0,
-                  }}
-                >
-                  Our mission is to provide a clear, structured, and practical approach to
-                  improving the operating infrastructure of private markets platforms, enabling
-                  clients to operate with greater control, efficiency, and confidence.
-                </p>
-              </div>
-            </div>
-          </main>
-        )}
-
-        {/* ==================== PARTNERSHIPS PAGE ==================== */}
-        {page === "partnerships" && (
-          <main style={sectionPad}>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: isMobile ? "1fr" : "1fr 1.15fr",
-                gap: "32px",
-                alignItems: "center",
-                marginBottom: "32px",
-              }}
-            >
-              <div>
-                <div style={eyebrowStyle}>Strategic Partnerships</div>
-                <h1
-                  style={{
-                    fontFamily: SERIF,
-                    fontSize: isMobile ? "24px" : "30px",
-                    color: BRAND.navy,
-                    margin: "0 0 12px 0",
-                  }}
-                >
-                  Expanded Capabilities. Independent Execution.
-                </h1>
-                <p
-                  style={{
-                    fontSize: "14px",
-                    color: BRAND.muted,
-                    lineHeight: 1.65,
-                    margin: "0 0 16px 0",
-                  }}
-                >
-                  By combining senior practitioner experience with a vetted ecosystem of
-                  technology, data, and operating partners, Continuum accelerates implementation
-                  while remaining strictly vendor-agnostic and aligned with client outcomes.
-                </p>
-                <div
-                  style={{
-                    borderLeft: `3px solid ${BRAND.blue}`,
-                    paddingLeft: "14px",
-                    fontSize: "13px",
-                    color: BRAND.navy,
-                    fontWeight: 600,
-                    lineHeight: 1.5,
-                  }}
-                >
-                  One network, zero vendor lock-in: we advise objectively on selection, architecture,
-                  and integration.
-                </div>
-              </div>
-              <PartnerEcosystemVisual />
-            </div>
-
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
-                gap: "16px",
-              }}
-            >
-              {PARTNER_CATEGORIES.map((cat) => (
-                <div
-                  key={cat.title}
-                  style={{
-                    backgroundColor: BRAND.grayBg,
-                    border: `1px solid ${BRAND.border}`,
-                    borderRadius: "5px",
-                    padding: "20px",
-                  }}
-                >
-                  <h3
-                    style={{
-                      fontFamily: SERIF,
-                      fontSize: "16px",
-                      color: BRAND.navy,
-                      margin: "0 0 8px 0",
-                    }}
-                  >
-                    {cat.title}
-                  </h3>
-                  <p style={{ fontSize: "13px", lineHeight: 1.6, color: BRAND.muted, margin: 0 }}>
-                    {cat.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </main>
-        )}
-
-        {/* ==================== TEAM PAGE ==================== */}
-        {page === "team" && (
-          <main style={sectionPad}>
-            <div style={eyebrowStyle}>Leadership Team</div>
-            <h1
-              style={{
-                fontFamily: SERIF,
-                fontSize: isMobile ? "24px" : "30px",
-                color: BRAND.navy,
-                margin: "0 0 10px 0",
-              }}
-            >
-              Senior Private Markets Practitioners
-            </h1>
-            <p
-              style={{
-                fontSize: "14px",
-                color: BRAND.muted,
-                maxWidth: "680px",
-                lineHeight: 1.6,
-                margin: "0 0 24px 0",
-              }}
-            >
-              Select any principal below to view their full background and domain specialization.
-            </p>
-
-            {/* 6-Principal Directory Grid with Real Cropped Headshots */}
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
-                gap: "14px",
-                marginBottom: "24px",
-              }}
-            >
-              {TEAM_MEMBERS.map((member, idx) => {
-                const selected = idx === selectedMemberIdx;
-                return (
-                  <button
-                    key={member.name}
-                    onClick={() => setSelectedMemberIdx(idx)}
-                    style={{
-                      textAlign: "left",
-                      padding: "14px",
-                      borderRadius: "5px",
-                      border: `1px solid ${selected ? BRAND.blue : BRAND.border}`,
-                      backgroundColor: selected ? BRAND.blueSoft : BRAND.white,
-                      cursor: "pointer",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "12px",
-                    }}
-                  >
-                    <PrincipalAvatar member={member} size={56} />
-                    <div>
-                      <div style={{ fontWeight: 700, fontSize: "13.5px", color: BRAND.navy }}>
-                        {member.name}
-                      </div>
-                      <div style={{ fontSize: "11.5px", color: BRAND.blue, fontWeight: 600 }}>
-                        {member.role}
-                      </div>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Expanded Principal Spotlight */}
-            <div
-              style={{
-                backgroundColor: BRAND.grayBg,
-                border: `1px solid ${BRAND.border}`,
-                borderRadius: "6px",
-                padding: "24px",
-                display: "flex",
-                flexDirection: isMobile ? "column" : "row",
-                gap: "24px",
-                alignItems: isMobile ? "flex-start" : "center",
-              }}
-            >
-              <PrincipalAvatar member={TEAM_MEMBERS[selectedMemberIdx]} size={112} />
-              <div>
-                <div style={{ fontSize: "12px", fontWeight: 700, color: BRAND.blue }}>
-                  {TEAM_MEMBERS[selectedMemberIdx].role} ·{" "}
-                  {TEAM_MEMBERS[selectedMemberIdx].focus}
-                </div>
-                <h2
-                  style={{
-                    fontFamily: SERIF,
-                    fontSize: "22px",
-                    color: BRAND.navy,
-                    margin: "4px 0 8px 0",
-                  }}
-                >
-                  {TEAM_MEMBERS[selectedMemberIdx].name}
-                </h2>
-                <p style={{ fontSize: "14px", lineHeight: 1.65, color: BRAND.ink, margin: 0 }}>
-                  {TEAM_MEMBERS[selectedMemberIdx].bio}
-                </p>
-              </div>
-            </div>
-          </main>
-        )}
-
-        {/* ==================== INSIGHTS PAGE ==================== */}
-        {page === "insights" && (
-          <main style={sectionPad}>
-            <div style={eyebrowStyle}>Insights &amp; Research</div>
-            <h1
-              style={{
-                fontFamily: SERIF,
-                fontSize: isMobile ? "24px" : "30px",
-                color: BRAND.navy,
-                margin: "0 0 10px 0",
-              }}
-            >
-              Institutional Perspectives on Private Markets Operations
-            </h1>
-            <p
-              style={{
-                fontSize: "14px",
-                color: BRAND.muted,
-                maxWidth: "720px",
-                lineHeight: 1.65,
-                margin: "0 0 22px 0",
-              }}
-            >
-              Practitioner briefs from our senior advisors on fund administration, governed AI,
-              treasury controls, and operating model transformation.
-            </p>
-
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "24px" }}>
-              {insightCategories.map((cat) => {
-                const active = insightFilter === cat;
-                return (
-                  <button
-                    key={cat}
-                    onClick={() => {
-                      setInsightFilter(cat);
-                      const firstMatch =
-                        cat === "All"
-                          ? INSIGHTS[0]
-                          : INSIGHTS.find((i) => i.category === cat);
-                      if (firstMatch) setSelectedInsightId(firstMatch.id);
-                    }}
-                    style={{
-                      padding: "7px 14px",
-                      borderRadius: "4px",
-                      fontSize: "12.5px",
-                      fontWeight: 600,
-                      cursor: "pointer",
-                      border: `1px solid ${active ? BRAND.navy : BRAND.borderStrong}`,
-                      backgroundColor: active ? BRAND.navy : BRAND.white,
-                      color: active ? BRAND.white : BRAND.navy,
-                    }}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: isMobile ? "1fr" : "360px 1fr",
-                gap: "24px",
-                alignItems: "start",
-              }}
-            >
-              <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                {filteredInsights.map((article) => {
-                  const selected = activeInsight && article.id === activeInsight.id;
-                  return (
-                    <button
-                      key={article.id}
-                      onClick={() => setSelectedInsightId(article.id)}
-                      style={{
-                        textAlign: "left",
-                        padding: "16px",
-                        borderRadius: "5px",
-                        border: `1px solid ${selected ? BRAND.blue : BRAND.border}`,
-                        backgroundColor: selected ? BRAND.blueSoft : BRAND.white,
-                        cursor: "pointer",
-                      }}
-                    >
-                      <div
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                  {CAPABILITIES.map((cap) => {
+                    const active = cap.id === activeCapability.id;
+                    return (
+                      <button
+                        key={cap.id}
+                        onClick={() => setSelectedServiceId(cap.id)}
                         style={{
-                          fontSize: "11px",
-                          fontWeight: 700,
-                          color: BRAND.blue,
-                          marginBottom: "5px",
+                          textAlign: "left",
+                          padding: "12px 14px",
+                          borderRadius: "4px",
+                          border: `1px solid ${active ? BRAND.blue : BRAND.border}`,
+                          backgroundColor: active ? BRAND.blueSoft : BRAND.white,
+                          cursor: "pointer",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "10px",
                         }}
                       >
-                        {article.category} · {article.date}
-                      </div>
-                      <div
-                        style={{
-                          fontFamily: SERIF,
-                          fontSize: "15px",
-                          fontWeight: 700,
-                          color: BRAND.navy,
-                          lineHeight: 1.35,
-                          marginBottom: "6px",
-                        }}
-                      >
-                        {article.title}
-                      </div>
-                      <div style={{ fontSize: "12px", color: BRAND.muted }}>
-                        {article.author} · {article.readTime}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+                        <span
+                          style={{
+                            fontFamily: SERIF,
+                            fontSize: "13px",
+                            fontWeight: 700,
+                            color: BRAND.blue,
+                          }}
+                        >
+                          {cap.num}
+                        </span>
+                        <span
+                          style={{
+                            fontSize: "13px",
+                            fontWeight: active ? 700 : 500,
+                            color: BRAND.navy,
+                          }}
+                        >
+                          {cap.title}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
 
-              {activeInsight && (
-                <article
+                <div
                   style={{
-                    backgroundColor: BRAND.grayBg,
                     border: `1px solid ${BRAND.border}`,
                     borderRadius: "6px",
                     padding: isMobile ? "20px" : "28px",
+                    backgroundColor: BRAND.grayBg,
                   }}
                 >
                   <div
-                    style={{
-                      display: "inline-block",
-                      fontSize: "11px",
-                      fontWeight: 700,
-                      color: BRAND.blue,
-                      backgroundColor: BRAND.blueSoft,
-                      padding: "4px 10px",
-                      borderRadius: "3px",
-                      marginBottom: "12px",
-                    }}
+                    style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "10px" }}
                   >
-                    {activeInsight.category} · {activeInsight.readTime}
+                    <div
+                      style={{
+                        width: "40px",
+                        height: "40px",
+                        borderRadius: "4px",
+                        backgroundColor: BRAND.white,
+                        border: `1px solid ${BRAND.border}`,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <CapabilityIcon id={activeCapability.id} />
+                    </div>
+                    <div style={{ ...eyebrowStyle, marginBottom: 0 }}>
+                      Capability {activeCapability.num}
+                    </div>
                   </div>
                   <h2
                     style={{
                       fontFamily: SERIF,
-                      fontSize: isMobile ? "20px" : "24px",
+                      fontSize: "24px",
                       color: BRAND.navy,
-                      margin: "0 0 8px 0",
-                      lineHeight: 1.3,
+                      margin: "0 0 10px 0",
                     }}
                   >
-                    {activeInsight.title}
+                    {activeCapability.title}
                   </h2>
-                  <div
+                  <p
                     style={{
-                      fontSize: "12.5px",
-                      color: BRAND.muted,
-                      marginBottom: "18px",
-                      paddingBottom: "14px",
-                      borderBottom: `1px solid ${BRAND.border}`,
+                      fontSize: "14px",
+                      lineHeight: 1.65,
+                      color: BRAND.ink,
+                      margin: "0 0 20px 0",
                     }}
                   >
-                    By <strong style={{ color: BRAND.navy }}>{activeInsight.author}</strong> ·{" "}
-                    {activeInsight.date}
-                  </div>
+                    {activeCapability.summary}
+                  </p>
 
-                  {activeInsight.body.map((para, idx) => (
-                    <p
-                      key={idx}
-                      style={{
-                        fontSize: "14px",
-                        lineHeight: 1.7,
-                        color: BRAND.ink,
-                        margin: "0 0 14px 0",
-                      }}
-                    >
-                      {para}
-                    </p>
-                  ))}
+                  {activeCapability.id === "ai-automation" && (
+                    <AiGovernanceVisual isMobile={isMobile} />
+                  )}
+                  {activeCapability.id === "technology-data" && <TechLoopVisual />}
+                  {!isMobile && <ExecutiveDashboardPreview capabilityId={activeCapability.id} />}
 
                   <div
                     style={{
-                      backgroundColor: BRAND.white,
-                      border: `1px solid ${BRAND.border}`,
-                      borderLeft: `3px solid ${BRAND.navy}`,
-                      borderRadius: "4px",
-                      padding: "16px",
-                      marginTop: "18px",
+                      display: "grid",
+                      gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
+                      gap: "18px",
                     }}
                   >
                     <div
                       style={{
-                        fontSize: "11.5px",
-                        fontWeight: 700,
-                        textTransform: "uppercase",
-                        letterSpacing: "0.08em",
-                        color: BRAND.navy,
-                        marginBottom: "8px",
+                        backgroundColor: BRAND.white,
+                        border: `1px solid ${BRAND.border}`,
+                        borderRadius: "4px",
+                        padding: "16px",
                       }}
                     >
-                      Key Executive Takeaways
+                      <div
+                        style={{
+                          fontSize: "12px",
+                          fontWeight: 700,
+                          textTransform: "uppercase",
+                          letterSpacing: "0.08em",
+                          color: BRAND.navy,
+                          marginBottom: "10px",
+                        }}
+                      >
+                        Target Outcomes
+                      </div>
+                      <ul
+                        style={{
+                          margin: 0,
+                          paddingLeft: "18px",
+                          fontSize: "13px",
+                          lineHeight: 1.6,
+                          color: BRAND.muted,
+                        }}
+                      >
+                        {activeCapability.outcomes.map((o) => (
+                          <li key={o} style={{ marginBottom: "6px" }}>
+                            {o}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <ul
+                    <div
                       style={{
-                        margin: 0,
-                        paddingLeft: "18px",
-                        fontSize: "13px",
-                        lineHeight: 1.6,
-                        color: BRAND.muted,
+                        backgroundColor: BRAND.white,
+                        border: `1px solid ${BRAND.border}`,
+                        borderRadius: "4px",
+                        padding: "16px",
                       }}
                     >
-                      {activeInsight.takeaways.map((t) => (
-                        <li key={t} style={{ marginBottom: "6px" }}>
-                          {t}
-                        </li>
-                      ))}
-                    </ul>
+                      <div
+                        style={{
+                          fontSize: "12px",
+                          fontWeight: 700,
+                          textTransform: "uppercase",
+                          letterSpacing: "0.08em",
+                          color: BRAND.navy,
+                          marginBottom: "10px",
+                        }}
+                      >
+                        Key Deliverables
+                      </div>
+                      <ul
+                        style={{
+                          margin: 0,
+                          paddingLeft: "18px",
+                          fontSize: "13px",
+                          lineHeight: 1.6,
+                          color: BRAND.muted,
+                        }}
+                      >
+                        {activeCapability.deliverables.map((d) => (
+                          <li key={d} style={{ marginBottom: "6px" }}>
+                            {d}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
 
-                  <div style={{ marginTop: "20px" }}>
+                  <div style={{ marginTop: "22px" }}>
                     <button
                       onClick={() => {
-                        setFormTopic(activeInsight.category);
+                        setFormTopic(activeCapability.title);
                         navigate("contact");
                       }}
                       style={{
@@ -3485,360 +3160,1138 @@ export default function ContinuumRedesignMockup() {
                         cursor: "pointer",
                       }}
                     >
-                      Discuss This Topic With Our Team →
+                      Discuss {activeCapability.title} →
                     </button>
                   </div>
-                </article>
-              )}
+                </div>
+              </div>
             </div>
           </main>
         )}
 
-        {/* ==================== CONTACT PAGE ==================== */}
-        {page === "contact" && (
-          <main style={sectionPad}>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: isMobile ? "1fr" : "1fr 1.25fr",
-                gap: "32px",
-                alignItems: "start",
-              }}
-            >
-              <div>
-                <div style={eyebrowStyle}>Contact Us</div>
-                <h1
+        {/* ==================== APPROACH PAGE ==================== */}
+        {page === "approach" && (
+          <main style={bandPad}>
+            <div style={innerStyle}>
+              <div style={eyebrowStyle}>Our Approach · Diagnose, Design, Deliver</div>
+              <h1
+                style={{
+                  fontFamily: SERIF,
+                  fontSize: isMobile ? "24px" : "30px",
+                  color: BRAND.navy,
+                  margin: "0 0 10px 0",
+                }}
+              >
+                Senior-Led, Outcome-Focused Transformation
+              </h1>
+              <p
+                style={{
+                  fontSize: "14px",
+                  color: BRAND.muted,
+                  maxWidth: "760px",
+                  lineHeight: 1.65,
+                  margin: "0 0 14px 0",
+                }}
+              >
+                We work at critical inflection points — during diligence, through post-close
+                execution, and as platforms mature — where operating risk, leverage, liquidity, and
+                systems complexity directly impact investment outcomes.
+              </p>
+              <div
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  backgroundColor: BRAND.blueSoft,
+                  color: BRAND.navy,
+                  border: `1px solid ${BRAND.border}`,
+                  borderRadius: "4px",
+                  padding: "6px 12px",
+                  fontSize: "12px",
+                  fontWeight: 700,
+                  letterSpacing: "0.04em",
+                  marginBottom: "22px",
+                }}
+              >
+                <span>Diagnose</span>
+                <span style={{ color: BRAND.blue }}>→</span>
+                <span>Design</span>
+                <span style={{ color: BRAND.blue }}>→</span>
+                <span>Deliver</span>
+              </div>
+
+              {!isMobile && <ApproachVisual />}
+
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
+                  gap: "18px",
+                  marginBottom: "36px",
+                }}
+              >
+                {APPROACH_PHASES.map((p) => (
+                  <div
+                    key={p.phase}
+                    style={{
+                      border: `1px solid ${BRAND.border}`,
+                      borderTop: `3px solid ${BRAND.navy}`,
+                      borderRadius: "4px",
+                      padding: "22px",
+                      backgroundColor: BRAND.white,
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "space-between",
+                      gap: "14px",
+                    }}
+                  >
+                    <div>
+                      <div
+                        style={{
+                          fontSize: "11px",
+                          fontWeight: 700,
+                          color: BRAND.blue,
+                          textTransform: "uppercase",
+                          letterSpacing: "0.1em",
+                          marginBottom: "6px",
+                        }}
+                      >
+                        {p.phase} · {p.shorthand} · {p.duration}
+                      </div>
+                      <h2
+                        style={{
+                          fontFamily: SERIF,
+                          fontSize: "18px",
+                          color: BRAND.navy,
+                          margin: "0 0 10px 0",
+                        }}
+                      >
+                        {p.title}
+                      </h2>
+                      <p
+                        style={{
+                          fontSize: "13px",
+                          lineHeight: 1.6,
+                          color: BRAND.muted,
+                          margin: "0 0 14px 0",
+                        }}
+                      >
+                        {p.description}
+                      </p>
+                      <ul
+                        style={{
+                          margin: 0,
+                          paddingLeft: "18px",
+                          fontSize: "12.5px",
+                          lineHeight: 1.6,
+                          color: BRAND.ink,
+                        }}
+                      >
+                        {p.bullets.map((b) => (
+                          <li key={b} style={{ marginBottom: "5px" }}>
+                            {b}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div
+                      style={{
+                        backgroundColor: BRAND.grayBg,
+                        border: `1px solid ${BRAND.border}`,
+                        borderLeft: `3px solid ${BRAND.blue}`,
+                        borderRadius: "4px",
+                        padding: "10px 12px",
+                      }}
+                    >
+                      <div
+                        style={{
+                          fontSize: "10.5px",
+                          fontWeight: 700,
+                          textTransform: "uppercase",
+                          letterSpacing: "0.08em",
+                          color: BRAND.navy,
+                          marginBottom: "6px",
+                        }}
+                      >
+                        Phase Deliverables
+                      </div>
+                      <ul
+                        style={{
+                          margin: 0,
+                          paddingLeft: "16px",
+                          fontSize: "12px",
+                          lineHeight: 1.55,
+                          color: BRAND.muted,
+                        }}
+                      >
+                        {p.deliverables.map((d) => (
+                          <li key={d} style={{ marginBottom: "3px" }}>
+                            {d}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Mission & Values */}
+              <div
+                style={{
+                  borderTop: `1px solid ${BRAND.border}`,
+                  paddingTop: "32px",
+                }}
+              >
+                <div style={eyebrowStyle}>Mission &amp; Values</div>
+                <h2
                   style={{
                     fontFamily: SERIF,
-                    fontSize: isMobile ? "24px" : "30px",
+                    fontSize: isMobile ? "22px" : "26px",
                     color: BRAND.navy,
-                    margin: "0 0 12px 0",
+                    margin: "0 0 18px 0",
                   }}
                 >
-                  Start a Conversation
-                </h1>
-                <p
-                  style={{
-                    fontSize: "14px",
-                    lineHeight: 1.65,
-                    color: BRAND.muted,
-                    margin: "0 0 20px 0",
-                  }}
-                >
-                  Connect directly with Continuum Alternative Services to discuss operating model
-                  transformation, fund administration oversight, treasury modernization, or AI
-                  readiness.
-                </p>
-
-                <EngagementReadinessVisual />
+                  What We Stand For
+                </h2>
 
                 <div
                   style={{
-                    borderTop: `1px solid ${BRAND.border}`,
-                    paddingTop: "14px",
-                    fontSize: "13px",
-                    color: BRAND.ink,
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "6px",
+                    display: "grid",
+                    gridTemplateColumns: isMobile ? "1fr" : "repeat(5, 1fr)",
+                    gap: "12px",
+                    marginBottom: "28px",
                   }}
                 >
-                  <div>
-                    <strong>Location:</strong> New York, NY
-                  </div>
-                  <div>
-                    <strong>Email:</strong>{" "}
-                    <a
-                      href={`mailto:${EMAIL_ADDRESS}`}
-                      style={{ color: BRAND.blue, textDecoration: "none", fontWeight: 600 }}
+                  {CORE_VALUES.map((val, idx) => (
+                    <div
+                      key={val.title}
+                      style={{
+                        backgroundColor: BRAND.grayBg,
+                        border: `1px solid ${BRAND.border}`,
+                        borderTop: `3px solid ${BRAND.blue}`,
+                        borderRadius: "4px",
+                        padding: "16px 14px",
+                      }}
                     >
-                      {EMAIL_ADDRESS}
-                    </a>
-                  </div>
-                  <div>
-                    <strong>LinkedIn:</strong>{" "}
-                    <a
-                      href={LINKEDIN_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{ color: BRAND.blue, textDecoration: "none", fontWeight: 600 }}
+                      <div
+                        style={{
+                          fontSize: "10px",
+                          fontWeight: 700,
+                          fontFamily: "monospace",
+                          color: BRAND.blue,
+                          marginBottom: "6px",
+                        }}
+                      >
+                        0{idx + 1}
+                      </div>
+                      <div
+                        style={{
+                          fontFamily: SERIF,
+                          fontSize: "15px",
+                          fontWeight: 700,
+                          color: BRAND.navy,
+                          marginBottom: "6px",
+                        }}
+                      >
+                        {val.title}
+                      </div>
+                      <p style={{ fontSize: "12px", lineHeight: 1.55, color: BRAND.muted, margin: 0 }}>
+                        {val.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <h3
+                  style={{
+                    fontFamily: SERIF,
+                    fontSize: isMobile ? "18px" : "20px",
+                    color: BRAND.navy,
+                    margin: "0 0 14px 0",
+                  }}
+                >
+                  How We Work With Clients
+                </h3>
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
+                    gap: "14px",
+                    marginBottom: "28px",
+                  }}
+                >
+                  {ENGAGEMENT_MODELS.map((model) => (
+                    <div
+                      key={model.title}
+                      style={{
+                        backgroundColor: BRAND.white,
+                        border: `1px solid ${BRAND.border}`,
+                        borderRadius: "5px",
+                        padding: "18px",
+                      }}
                     >
-                      Continuum Alternative Services LLC ↗
-                    </a>
+                      <div
+                        style={{
+                          fontSize: "10.5px",
+                          fontWeight: 700,
+                          textTransform: "uppercase",
+                          letterSpacing: "0.08em",
+                          color: BRAND.blue,
+                          marginBottom: "6px",
+                        }}
+                      >
+                        {model.label}
+                      </div>
+                      <div
+                        style={{
+                          fontFamily: SERIF,
+                          fontSize: "16px",
+                          fontWeight: 700,
+                          color: BRAND.navy,
+                          marginBottom: "6px",
+                        }}
+                      >
+                        {model.title}
+                      </div>
+                      <p style={{ fontSize: "12.5px", lineHeight: 1.6, color: BRAND.muted, margin: 0 }}>
+                        {model.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <div
+                  style={{
+                    backgroundColor: BRAND.navy,
+                    color: BRAND.white,
+                    borderRadius: "6px",
+                    padding: isMobile ? "20px" : "24px 28px",
+                  }}
+                >
+                  <div
+                    style={{
+                      fontSize: "10.5px",
+                      fontWeight: 700,
+                      letterSpacing: "0.12em",
+                      textTransform: "uppercase",
+                      color: BRAND.blueLight,
+                      marginBottom: "8px",
+                    }}
+                  >
+                    Our Mission
                   </div>
+                  <p
+                    style={{
+                      fontFamily: SERIF,
+                      fontSize: isMobile ? "15.5px" : "18px",
+                      lineHeight: 1.55,
+                      color: BRAND.white,
+                      margin: 0,
+                    }}
+                  >
+                    Our mission is to provide a clear, structured, and practical approach to
+                    improving the operating infrastructure of private markets platforms, enabling
+                    clients to operate with greater control, efficiency, and confidence.
+                  </p>
                 </div>
               </div>
+            </div>
+          </main>
+        )}
 
+        {/* ==================== PARTNERSHIPS PAGE ==================== */}
+        {page === "partnerships" && (
+          <main style={bandPad}>
+            <div style={innerStyle}>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: isMobile ? "1fr" : "1fr 1.15fr",
+                  gap: "32px",
+                  alignItems: "center",
+                  marginBottom: "32px",
+                }}
+              >
+                <div>
+                  <div style={eyebrowStyle}>Strategic Partnerships</div>
+                  <h1
+                    style={{
+                      fontFamily: SERIF,
+                      fontSize: isMobile ? "24px" : "30px",
+                      color: BRAND.navy,
+                      margin: "0 0 12px 0",
+                    }}
+                  >
+                    Expanded Capabilities. Independent Execution.
+                  </h1>
+                  <p
+                    style={{
+                      fontSize: "14px",
+                      color: BRAND.muted,
+                      lineHeight: 1.65,
+                      margin: "0 0 16px 0",
+                    }}
+                  >
+                    By combining senior practitioner experience with a vetted ecosystem of
+                    technology, data, and operating partners, Continuum accelerates implementation
+                    while remaining strictly vendor-agnostic and aligned with client outcomes.
+                  </p>
+                  <div
+                    style={{
+                      borderLeft: `3px solid ${BRAND.blue}`,
+                      paddingLeft: "14px",
+                      fontSize: "13px",
+                      color: BRAND.navy,
+                      fontWeight: 600,
+                      lineHeight: 1.5,
+                    }}
+                  >
+                    One network, zero vendor lock-in: we advise objectively on selection, architecture,
+                    and integration.
+                  </div>
+                </div>
+                <PartnerEcosystemVisual />
+              </div>
+
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
+                  gap: "16px",
+                }}
+              >
+                {PARTNER_CATEGORIES.map((cat) => (
+                  <div
+                    key={cat.title}
+                    style={{
+                      backgroundColor: BRAND.grayBg,
+                      border: `1px solid ${BRAND.border}`,
+                      borderRadius: "5px",
+                      padding: "20px",
+                    }}
+                  >
+                    <h3
+                      style={{
+                        fontFamily: SERIF,
+                        fontSize: "16px",
+                        color: BRAND.navy,
+                        margin: "0 0 8px 0",
+                      }}
+                    >
+                      {cat.title}
+                    </h3>
+                    <p style={{ fontSize: "13px", lineHeight: 1.6, color: BRAND.muted, margin: 0 }}>
+                      {cat.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </main>
+        )}
+
+        {/* ==================== TEAM PAGE ==================== */}
+        {page === "team" && (
+          <main style={bandPad}>
+            <div style={innerStyle}>
+              <div style={eyebrowStyle}>Leadership Team</div>
+              <h1
+                style={{
+                  fontFamily: SERIF,
+                  fontSize: isMobile ? "24px" : "30px",
+                  color: BRAND.navy,
+                  margin: "0 0 10px 0",
+                }}
+              >
+                Senior Private Markets Practitioners
+              </h1>
+              <p
+                style={{
+                  fontSize: "14px",
+                  color: BRAND.muted,
+                  maxWidth: "680px",
+                  lineHeight: 1.6,
+                  margin: "0 0 24px 0",
+                }}
+              >
+                Select any principal below to view their full background and domain specialization.
+              </p>
+
+              {/* 6-Principal Directory Grid with Real Cropped Headshots */}
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
+                  gap: "14px",
+                  marginBottom: "24px",
+                }}
+              >
+                {TEAM_MEMBERS.map((member, idx) => {
+                  const selected = idx === selectedMemberIdx;
+                  return (
+                    <button
+                      key={member.name}
+                      onClick={() => setSelectedMemberIdx(idx)}
+                      style={{
+                        textAlign: "left",
+                        padding: "14px",
+                        borderRadius: "5px",
+                        border: `1px solid ${selected ? BRAND.blue : BRAND.border}`,
+                        backgroundColor: selected ? BRAND.blueSoft : BRAND.white,
+                        cursor: "pointer",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "12px",
+                      }}
+                    >
+                      <PrincipalAvatar member={member} size={56} />
+                      <div>
+                        <div style={{ fontWeight: 700, fontSize: "13.5px", color: BRAND.navy }}>
+                          {member.name}
+                        </div>
+                        <div style={{ fontSize: "11.5px", color: BRAND.blue, fontWeight: 600 }}>
+                          {member.role}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Expanded Principal Spotlight */}
               <div
                 style={{
                   backgroundColor: BRAND.grayBg,
                   border: `1px solid ${BRAND.border}`,
                   borderRadius: "6px",
                   padding: "24px",
+                  display: "flex",
+                  flexDirection: isMobile ? "column" : "row",
+                  gap: "24px",
+                  alignItems: isMobile ? "flex-start" : "center",
                 }}
               >
-                {formSubmitted ? (
-                  <div
+                <PrincipalAvatar member={TEAM_MEMBERS[selectedMemberIdx]} size={112} />
+                <div>
+                  <div style={{ fontSize: "12px", fontWeight: 700, color: BRAND.blue }}>
+                    {TEAM_MEMBERS[selectedMemberIdx].role} ·{" "}
+                    {TEAM_MEMBERS[selectedMemberIdx].focus}
+                  </div>
+                  <h2
                     style={{
-                      backgroundColor: BRAND.successBg,
-                      border: `1px solid ${BRAND.successBorder}`,
-                      color: BRAND.successInk,
-                      padding: "18px",
-                      borderRadius: "4px",
-                      fontSize: "13px",
-                      lineHeight: 1.6,
+                      fontFamily: SERIF,
+                      fontSize: "22px",
+                      color: BRAND.navy,
+                      margin: "4px 0 8px 0",
                     }}
                   >
-                    <strong>Inquiry received (Mock-up Preview).</strong> Thank you
-                    {formName ? `, ${formName}` : ""}. A Continuum principal will follow up
-                    regarding <em>{formTopic}</em>.
-                    <div style={{ marginTop: "12px" }}>
+                    {TEAM_MEMBERS[selectedMemberIdx].name}
+                  </h2>
+                  <p style={{ fontSize: "14px", lineHeight: 1.65, color: BRAND.ink, margin: 0 }}>
+                    {TEAM_MEMBERS[selectedMemberIdx].bio}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </main>
+        )}
+
+        {/* ==================== INSIGHTS PAGE ==================== */}
+        {page === "insights" && (
+          <main style={bandPad}>
+            <div style={innerStyle}>
+              <div style={eyebrowStyle}>Insights &amp; Research</div>
+              <h1
+                style={{
+                  fontFamily: SERIF,
+                  fontSize: isMobile ? "24px" : "30px",
+                  color: BRAND.navy,
+                  margin: "0 0 10px 0",
+                }}
+              >
+                Institutional Perspectives on Private Markets Operations
+              </h1>
+              <p
+                style={{
+                  fontSize: "14px",
+                  color: BRAND.muted,
+                  maxWidth: "720px",
+                  lineHeight: 1.65,
+                  margin: "0 0 22px 0",
+                }}
+              >
+                Practitioner briefs from our senior advisors on fund administration, governed AI,
+                treasury controls, and operating model transformation.
+              </p>
+
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "24px" }}>
+                {insightCategories.map((cat) => {
+                  const active = insightFilter === cat;
+                  return (
+                    <button
+                      key={cat}
+                      onClick={() => {
+                        setInsightFilter(cat);
+                        const firstMatch =
+                          cat === "All"
+                            ? INSIGHTS[0]
+                            : INSIGHTS.find((i) => i.category === cat);
+                        if (firstMatch) setSelectedInsightId(firstMatch.id);
+                      }}
+                      style={{
+                        padding: "7px 14px",
+                        borderRadius: "4px",
+                        fontSize: "12.5px",
+                        fontWeight: 600,
+                        cursor: "pointer",
+                        border: `1px solid ${active ? BRAND.navy : BRAND.borderStrong}`,
+                        backgroundColor: active ? BRAND.navy : BRAND.white,
+                        color: active ? BRAND.white : BRAND.navy,
+                      }}
+                    >
+                      {cat}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: isMobile ? "1fr" : "360px 1fr",
+                  gap: "24px",
+                  alignItems: "start",
+                }}
+              >
+                <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                  {filteredInsights.map((article) => {
+                    const selected = activeInsight && article.id === activeInsight.id;
+                    return (
                       <button
-                        onClick={() => setFormSubmitted(false)}
+                        key={article.id}
+                        onClick={() => setSelectedInsightId(article.id)}
                         style={{
-                          backgroundColor: BRAND.white,
-                          border: `1px solid ${BRAND.successBorder}`,
-                          color: BRAND.successInk,
-                          padding: "6px 12px",
+                          textAlign: "left",
+                          padding: "16px",
+                          borderRadius: "5px",
+                          border: `1px solid ${selected ? BRAND.blue : BRAND.border}`,
+                          backgroundColor: selected ? BRAND.blueSoft : BRAND.white,
+                          cursor: "pointer",
+                        }}
+                      >
+                        <div
+                          style={{
+                            fontSize: "11px",
+                            fontWeight: 700,
+                            color: BRAND.blue,
+                            marginBottom: "5px",
+                          }}
+                        >
+                          {article.category} · {article.date}
+                        </div>
+                        <div
+                          style={{
+                            fontFamily: SERIF,
+                            fontSize: "15px",
+                            fontWeight: 700,
+                            color: BRAND.navy,
+                            lineHeight: 1.35,
+                            marginBottom: "6px",
+                          }}
+                        >
+                          {article.title}
+                        </div>
+                        <div style={{ fontSize: "12px", color: BRAND.muted }}>
+                          {article.author} · {article.readTime}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {activeInsight && (
+                  <article
+                    style={{
+                      backgroundColor: BRAND.grayBg,
+                      border: `1px solid ${BRAND.border}`,
+                      borderRadius: "6px",
+                      padding: isMobile ? "20px" : "28px",
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: "inline-block",
+                        fontSize: "11px",
+                        fontWeight: 700,
+                        color: BRAND.blue,
+                        backgroundColor: BRAND.blueSoft,
+                        padding: "4px 10px",
+                        borderRadius: "3px",
+                        marginBottom: "12px",
+                      }}
+                    >
+                      {activeInsight.category} · {activeInsight.readTime}
+                    </div>
+                    <h2
+                      style={{
+                        fontFamily: SERIF,
+                        fontSize: isMobile ? "20px" : "24px",
+                        color: BRAND.navy,
+                        margin: "0 0 8px 0",
+                        lineHeight: 1.3,
+                      }}
+                    >
+                      {activeInsight.title}
+                    </h2>
+                    <div
+                      style={{
+                        fontSize: "12.5px",
+                        color: BRAND.muted,
+                        marginBottom: "18px",
+                        paddingBottom: "14px",
+                        borderBottom: `1px solid ${BRAND.border}`,
+                      }}
+                    >
+                      By <strong style={{ color: BRAND.navy }}>{activeInsight.author}</strong> ·{" "}
+                      {activeInsight.date}
+                    </div>
+
+                    {activeInsight.body.map((para, idx) => (
+                      <p
+                        key={idx}
+                        style={{
+                          fontSize: "14px",
+                          lineHeight: 1.7,
+                          color: BRAND.ink,
+                          margin: "0 0 14px 0",
+                        }}
+                      >
+                        {para}
+                      </p>
+                    ))}
+
+                    <div
+                      style={{
+                        backgroundColor: BRAND.white,
+                        border: `1px solid ${BRAND.border}`,
+                        borderLeft: `3px solid ${BRAND.navy}`,
+                        borderRadius: "4px",
+                        padding: "16px",
+                        marginTop: "18px",
+                      }}
+                    >
+                      <div
+                        style={{
+                          fontSize: "11.5px",
+                          fontWeight: 700,
+                          textTransform: "uppercase",
+                          letterSpacing: "0.08em",
+                          color: BRAND.navy,
+                          marginBottom: "8px",
+                        }}
+                      >
+                        Key Executive Takeaways
+                      </div>
+                      <ul
+                        style={{
+                          margin: 0,
+                          paddingLeft: "18px",
+                          fontSize: "13px",
+                          lineHeight: 1.6,
+                          color: BRAND.muted,
+                        }}
+                      >
+                        {activeInsight.takeaways.map((t) => (
+                          <li key={t} style={{ marginBottom: "6px" }}>
+                            {t}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div style={{ marginTop: "20px" }}>
+                      <button
+                        onClick={() => {
+                          setFormTopic(activeInsight.category);
+                          navigate("contact");
+                        }}
+                        style={{
+                          backgroundColor: BRAND.navy,
+                          color: BRAND.white,
+                          border: "none",
                           borderRadius: "4px",
-                          fontSize: "12px",
+                          padding: "10px 18px",
+                          fontSize: "13px",
                           fontWeight: 600,
                           cursor: "pointer",
                         }}
                       >
-                        Send another message
+                        Discuss This Topic With Our Team →
                       </button>
                     </div>
-                  </div>
-                ) : (
-                  <form
-                    onSubmit={(e: { preventDefault: () => void }) => {
-                      e.preventDefault();
-                      setFormSubmitted(true);
-                    }}
-                    style={{ display: "flex", flexDirection: "column", gap: "12px" }}
-                  >
-                    <div
-                      style={{
-                        display: "grid",
-                        gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
-                        gap: "12px",
-                      }}
-                    >
-                      <div>
-                        <label
-                          style={{
-                            display: "block",
-                            fontSize: "12px",
-                            fontWeight: 600,
-                            color: BRAND.navy,
-                            marginBottom: "4px",
-                          }}
-                        >
-                          Full Name
-                        </label>
-                        <input
-                          value={formName}
-                          onChange={(e: { target: { value: string } }) => setFormName(e.target.value)}
-                          placeholder="Jane Doe"
-                          style={{
-                            width: "100%",
-                            boxSizing: "border-box",
-                            padding: "9px 10px",
-                            border: `1px solid ${BRAND.borderStrong}`,
-                            borderRadius: "4px",
-                            fontSize: "13px",
-                            backgroundColor: BRAND.white,
-                          }}
-                        />
-                      </div>
-                      <div>
-                        <label
-                          style={{
-                            display: "block",
-                            fontSize: "12px",
-                            fontWeight: 600,
-                            color: BRAND.navy,
-                            marginBottom: "4px",
-                          }}
-                        >
-                          Work Email
-                        </label>
-                        <input
-                          value={formEmail}
-                          onChange={(e: { target: { value: string } }) => setFormEmail(e.target.value)}
-                          placeholder="jane@fund.com"
-                          style={{
-                            width: "100%",
-                            boxSizing: "border-box",
-                            padding: "9px 10px",
-                            border: `1px solid ${BRAND.borderStrong}`,
-                            borderRadius: "4px",
-                            fontSize: "13px",
-                            backgroundColor: BRAND.white,
-                          }}
-                        />
-                      </div>
-                    </div>
-
-                    <div
-                      style={{
-                        display: "grid",
-                        gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
-                        gap: "12px",
-                      }}
-                    >
-                      <div>
-                        <label
-                          style={{
-                            display: "block",
-                            fontSize: "12px",
-                            fontWeight: 600,
-                            color: BRAND.navy,
-                            marginBottom: "4px",
-                          }}
-                        >
-                          Firm / Fund Name
-                        </label>
-                        <input
-                          value={formFirm}
-                          onChange={(e: { target: { value: string } }) => setFormFirm(e.target.value)}
-                          placeholder="Example Capital Partners"
-                          style={{
-                            width: "100%",
-                            boxSizing: "border-box",
-                            padding: "9px 10px",
-                            border: `1px solid ${BRAND.borderStrong}`,
-                            borderRadius: "4px",
-                            fontSize: "13px",
-                            backgroundColor: BRAND.white,
-                          }}
-                        />
-                      </div>
-                      <div>
-                        <label
-                          style={{
-                            display: "block",
-                            fontSize: "12px",
-                            fontWeight: 600,
-                            color: BRAND.navy,
-                            marginBottom: "4px",
-                          }}
-                        >
-                          Area of Interest
-                        </label>
-                        <select
-                          value={formTopic}
-                          onChange={(e: { target: { value: string } }) => setFormTopic(e.target.value)}
-                          style={{
-                            width: "100%",
-                            boxSizing: "border-box",
-                            padding: "9px 10px",
-                            border: `1px solid ${BRAND.borderStrong}`,
-                            borderRadius: "4px",
-                            fontSize: "13px",
-                            backgroundColor: BRAND.white,
-                          }}
-                        >
-                          {CAPABILITIES.map((c) => (
-                            <option key={c.id} value={c.title}>
-                              {c.title}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    </div>
-
-                    <div>
-                      <label
-                        style={{
-                          display: "block",
-                          fontSize: "12px",
-                          fontWeight: 600,
-                          color: BRAND.navy,
-                          marginBottom: "4px",
-                        }}
-                      >
-                        How can we help?
-                      </label>
-                      <textarea
-                        rows={3}
-                        value={formMessage}
-                        onChange={(e: { target: { value: string } }) => setFormMessage(e.target.value)}
-                        placeholder="Share brief context on your fund strategy, timeline, or operational priorities..."
-                        style={{
-                          width: "100%",
-                          boxSizing: "border-box",
-                          padding: "9px 10px",
-                          border: `1px solid ${BRAND.borderStrong}`,
-                          borderRadius: "4px",
-                          fontSize: "13px",
-                          backgroundColor: BRAND.white,
-                          fontFamily: SANS,
-                        }}
-                      />
-                    </div>
-
-                    <button
-                      type="submit"
-                      style={{
-                        backgroundColor: BRAND.navy,
-                        color: BRAND.white,
-                        border: "none",
-                        borderRadius: "4px",
-                        padding: "11px 18px",
-                        fontSize: "13px",
-                        fontWeight: 600,
-                        cursor: "pointer",
-                        alignSelf: "flex-start",
-                      }}
-                    >
-                      Request Consultation
-                    </button>
-                  </form>
+                  </article>
                 )}
               </div>
             </div>
           </main>
         )}
 
-        {/* Clean Institutional Footer */}
+        {/* ==================== CONTACT PAGE ==================== */}
+        {page === "contact" && (
+          <main style={bandPad}>
+            <div style={innerStyle}>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: isMobile ? "1fr" : "1fr 1.25fr",
+                  gap: "32px",
+                  alignItems: "start",
+                }}
+              >
+                <div>
+                  <div style={eyebrowStyle}>Contact Us</div>
+                  <h1
+                    style={{
+                      fontFamily: SERIF,
+                      fontSize: isMobile ? "24px" : "30px",
+                      color: BRAND.navy,
+                      margin: "0 0 12px 0",
+                    }}
+                  >
+                    Start a Conversation
+                  </h1>
+                  <p
+                    style={{
+                      fontSize: "14px",
+                      lineHeight: 1.65,
+                      color: BRAND.muted,
+                      margin: "0 0 20px 0",
+                    }}
+                  >
+                    Connect directly with Continuum Alternative Services to discuss operating model
+                    transformation, fund administration oversight, treasury modernization, or AI
+                    readiness.
+                  </p>
+
+                  <EngagementReadinessVisual />
+
+                  <div
+                    style={{
+                      borderTop: `1px solid ${BRAND.border}`,
+                      paddingTop: "14px",
+                      fontSize: "13px",
+                      color: BRAND.ink,
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "6px",
+                    }}
+                  >
+                    <div>
+                      <strong>Location:</strong> New York, NY
+                    </div>
+                    <div>
+                      <strong>Email:</strong>{" "}
+                      <a
+                        href={`mailto:${EMAIL_ADDRESS}`}
+                        style={{ color: BRAND.blue, textDecoration: "none", fontWeight: 600 }}
+                      >
+                        {EMAIL_ADDRESS}
+                      </a>
+                    </div>
+                    <div>
+                      <strong>LinkedIn:</strong>{" "}
+                      <a
+                        href={LINKEDIN_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ color: BRAND.blue, textDecoration: "none", fontWeight: 600 }}
+                      >
+                        Continuum Alternative Services LLC ↗
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    backgroundColor: BRAND.grayBg,
+                    border: `1px solid ${BRAND.border}`,
+                    borderRadius: "6px",
+                    padding: "24px",
+                  }}
+                >
+                  {formSubmitted ? (
+                    <div
+                      style={{
+                        backgroundColor: BRAND.successBg,
+                        border: `1px solid ${BRAND.successBorder}`,
+                        color: BRAND.successInk,
+                        padding: "18px",
+                        borderRadius: "4px",
+                        fontSize: "13px",
+                        lineHeight: 1.6,
+                      }}
+                    >
+                      <strong>Inquiry received (Mock-up Preview).</strong> Thank you
+                      {formName ? `, ${formName}` : ""}. A Continuum principal will follow up
+                      regarding <em>{formTopic}</em>.
+                      <div style={{ marginTop: "12px" }}>
+                        <button
+                          onClick={() => setFormSubmitted(false)}
+                          style={{
+                            backgroundColor: BRAND.white,
+                            border: `1px solid ${BRAND.successBorder}`,
+                            color: BRAND.successInk,
+                            padding: "6px 12px",
+                            borderRadius: "4px",
+                            fontSize: "12px",
+                            fontWeight: 600,
+                            cursor: "pointer",
+                          }}
+                        >
+                          Send another message
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <form
+                      onSubmit={(e: { preventDefault: () => void }) => {
+                        e.preventDefault();
+                        setFormSubmitted(true);
+                      }}
+                      style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+                    >
+                      <div
+                        style={{
+                          display: "grid",
+                          gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
+                          gap: "12px",
+                        }}
+                      >
+                        <div>
+                          <label
+                            style={{
+                              display: "block",
+                              fontSize: "12px",
+                              fontWeight: 600,
+                              color: BRAND.navy,
+                              marginBottom: "4px",
+                            }}
+                          >
+                            Full Name
+                          </label>
+                          <input
+                            value={formName}
+                            onChange={(e: { target: { value: string } }) => setFormName(e.target.value)}
+                            placeholder="Jane Doe"
+                            style={{
+                              width: "100%",
+                              boxSizing: "border-box",
+                              padding: "9px 10px",
+                              border: `1px solid ${BRAND.borderStrong}`,
+                              borderRadius: "4px",
+                              fontSize: "13px",
+                              backgroundColor: BRAND.white,
+                            }}
+                          />
+                        </div>
+                        <div>
+                          <label
+                            style={{
+                              display: "block",
+                              fontSize: "12px",
+                              fontWeight: 600,
+                              color: BRAND.navy,
+                              marginBottom: "4px",
+                            }}
+                          >
+                            Work Email
+                          </label>
+                          <input
+                            value={formEmail}
+                            onChange={(e: { target: { value: string } }) => setFormEmail(e.target.value)}
+                            placeholder="jane@fund.com"
+                            style={{
+                              width: "100%",
+                              boxSizing: "border-box",
+                              padding: "9px 10px",
+                              border: `1px solid ${BRAND.borderStrong}`,
+                              borderRadius: "4px",
+                              fontSize: "13px",
+                              backgroundColor: BRAND.white,
+                            }}
+                          />
+                        </div>
+                      </div>
+
+                      <div
+                        style={{
+                          display: "grid",
+                          gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
+                          gap: "12px",
+                        }}
+                      >
+                        <div>
+                          <label
+                            style={{
+                              display: "block",
+                              fontSize: "12px",
+                              fontWeight: 600,
+                              color: BRAND.navy,
+                              marginBottom: "4px",
+                            }}
+                          >
+                            Firm / Fund Name
+                          </label>
+                          <input
+                            value={formFirm}
+                            onChange={(e: { target: { value: string } }) => setFormFirm(e.target.value)}
+                            placeholder="Example Capital Partners"
+                            style={{
+                              width: "100%",
+                              boxSizing: "border-box",
+                              padding: "9px 10px",
+                              border: `1px solid ${BRAND.borderStrong}`,
+                              borderRadius: "4px",
+                              fontSize: "13px",
+                              backgroundColor: BRAND.white,
+                            }}
+                          />
+                        </div>
+                        <div>
+                          <label
+                            style={{
+                              display: "block",
+                              fontSize: "12px",
+                              fontWeight: 600,
+                              color: BRAND.navy,
+                              marginBottom: "4px",
+                            }}
+                          >
+                            Area of Interest
+                          </label>
+                          <select
+                            value={formTopic}
+                            onChange={(e: { target: { value: string } }) => setFormTopic(e.target.value)}
+                            style={{
+                              width: "100%",
+                              boxSizing: "border-box",
+                              padding: "9px 10px",
+                              border: `1px solid ${BRAND.borderStrong}`,
+                              borderRadius: "4px",
+                              fontSize: "13px",
+                              backgroundColor: BRAND.white,
+                            }}
+                          >
+                            {CAPABILITIES.map((c) => (
+                              <option key={c.id} value={c.title}>
+                                {c.title}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label
+                          style={{
+                            display: "block",
+                            fontSize: "12px",
+                            fontWeight: 600,
+                            color: BRAND.navy,
+                            marginBottom: "4px",
+                          }}
+                        >
+                          How can we help?
+                        </label>
+                        <textarea
+                          rows={3}
+                          value={formMessage}
+                          onChange={(e: { target: { value: string } }) => setFormMessage(e.target.value)}
+                          placeholder="Share brief context on your fund strategy, timeline, or operational priorities..."
+                          style={{
+                            width: "100%",
+                            boxSizing: "border-box",
+                            padding: "9px 10px",
+                            border: `1px solid ${BRAND.borderStrong}`,
+                            borderRadius: "4px",
+                            fontSize: "13px",
+                            backgroundColor: BRAND.white,
+                            fontFamily: SANS,
+                          }}
+                        />
+                      </div>
+
+                      <button
+                        type="submit"
+                        style={{
+                          backgroundColor: BRAND.navy,
+                          color: BRAND.white,
+                          border: "none",
+                          borderRadius: "4px",
+                          padding: "11px 18px",
+                          fontSize: "13px",
+                          fontWeight: 600,
+                          cursor: "pointer",
+                          alignSelf: "flex-start",
+                        }}
+                      >
+                        Request Consultation
+                      </button>
+                    </form>
+                  )}
+                </div>
+              </div>
+            </div>
+          </main>
+        )}
+
+        {/* Full-Bleed Institutional Footer */}
         <footer
           style={{
+            width: "100%",
             backgroundColor: BRAND.navyDeep,
             color: "#CBD5E1",
-            padding: isMobile ? "24px 20px" : "28px 48px",
+            paddingTop: isMobile ? "24px" : "28px",
+            paddingBottom: isMobile ? "24px" : "28px",
             fontSize: "12px",
-            display: "flex",
-            flexDirection: isMobile ? "column" : "row",
-            alignItems: isMobile ? "flex-start" : "center",
-            justifyContent: "space-between",
-            gap: "12px",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-            <ContinuumEmblem size={24} inverted />
-            <span>
-              <strong style={{ color: BRAND.white }}>Continuum Alternative Services LLC</strong> ·
-              New York, NY ·{" "}
-              <a
-                href={`mailto:${EMAIL_ADDRESS}`}
-                style={{ color: BRAND.blueLight, textDecoration: "none" }}
-              >
-                {EMAIL_ADDRESS}
-              </a>{" "}
-              ·{" "}
-              <a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: BRAND.blueLight, textDecoration: "none" }}
-              >
-                LinkedIn ↗
-              </a>
-            </span>
+          <div
+            style={{
+              ...innerStyle,
+              display: "flex",
+              flexDirection: isMobile ? "column" : "row",
+              alignItems: isMobile ? "flex-start" : "center",
+              justifyContent: "space-between",
+              gap: "12px",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+              <ContinuumEmblem size={24} inverted />
+              <span>
+                <strong style={{ color: BRAND.white }}>Continuum Alternative Services LLC</strong> ·
+                New York, NY ·{" "}
+                <a
+                  href={`mailto:${EMAIL_ADDRESS}`}
+                  style={{ color: BRAND.blueLight, textDecoration: "none" }}
+                >
+                  {EMAIL_ADDRESS}
+                </a>{" "}
+                ·{" "}
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: BRAND.blueLight, textDecoration: "none" }}
+                >
+                  LinkedIn ↗
+                </a>
+              </span>
+            </div>
+            <div>© 2026 Continuum Alternative Services LLC. All rights reserved.</div>
           </div>
-          <div>© 2026 Continuum Alternative Services LLC. All rights reserved.</div>
         </footer>
       </div>
     </div>
