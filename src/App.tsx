@@ -1859,11 +1859,14 @@ function PartnerEcosystemVisual() {
   );
 }
 
+/* While this is a mock-up the logo intro plays on every page load. Set to false before launch to play it once per visitor. */
+const INTRO_EVERY_LOAD = true;
+
 export default function ContinuumRedesignMockup() {
   const [page, setPage] = useState<PageId>("home");
   const [viewport, setViewport] = useState<ViewportMode>("desktop");
   const [showIntro, setShowIntro] = useState<boolean>(() => {
-    // Play the logo intro once per visitor; "Replay Intro" still shows it on demand.
+    if (INTRO_EVERY_LOAD) return true;
     try {
       return window.localStorage.getItem("cas-intro-seen") !== "1";
     } catch {
