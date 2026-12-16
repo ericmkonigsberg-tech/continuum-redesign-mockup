@@ -8,6 +8,25 @@ const IS_MOCKUP = import.meta.env.VITE_SITE_MODE !== "production";
 /* Version 2 of the mock-up uses the more open page layouts. */
 const OPEN_LAYOUT = import.meta.env.VITE_LAYOUT === "open";
 
+/* Version 2 ("open") scales type and spacing on every page. In Version 1 these return the value unchanged. */
+const isPhoneWidth = () => typeof window !== "undefined" && window.matchMedia("(max-width: 760px)").matches;
+function scalePx(value: string, factor: number): string {
+  return value.replace(/(\d+(?:\.\d+)?)px/g, (_, n) => `${Math.round(parseFloat(n) * factor * 10) / 10}px`);
+}
+function fs(value: string): string {
+  if (!OPEN_LAYOUT) return value;
+  const size = parseFloat(value);
+  if (isPhoneWidth()) return scalePx(value, size >= 22 ? 1.1 : 1.06);
+  return scalePx(value, size >= 24 ? 1.32 : size >= 17 ? 1.2 : size >= 12.5 ? 1.14 : 1.08);
+}
+function sp(value: string): string {
+  return OPEN_LAYOUT ? scalePx(value, isPhoneWidth() ? 1.12 : 1.4) : value;
+}
+function mw(value: string): string {
+  return OPEN_LAYOUT ? scalePx(value, 1.15) : value;
+}
+
+
 type PageId = "home" | "services" | "partnerships" | "team" | "insights" | "contact" | "privacy" | "terms";
 type ViewportMode = "desktop" | "mobile";
 
@@ -2301,10 +2320,14 @@ export default function ContinuumRedesignMockup() {
         boxSizing: "border-box",
       };
 
+  // Version 2 centres the page headings on Team and Insights, to match its Advisory Services pages
+  const openHead: CSSProperties = OPEN_LAYOUT ? { textAlign: "center", marginLeft: "auto", marginRight: "auto" } : {};
+  const openRow: CSSProperties = OPEN_LAYOUT ? { justifyContent: "center" } : {};
+
   const bandPad: CSSProperties = {
     width: "100%",
-    paddingTop: isMobile ? "28px" : "48px",
-    paddingBottom: isMobile ? "28px" : "48px",
+    paddingTop: isMobile ? sp("28px") : sp("48px"),
+    paddingBottom: isMobile ? sp("28px") : sp("48px"),
     boxSizing: "border-box",
   };
 
@@ -2660,7 +2683,7 @@ export default function ContinuumRedesignMockup() {
                   ...innerStyle,
                   display: "grid",
                   gridTemplateColumns: isMobile ? "1fr" : "1.12fr 1fr",
-                  gap: isMobile ? "24px" : "40px",
+                  gap: isMobile ? sp("24px") : sp("40px"),
                   alignItems: "center",
                 }}
               >
@@ -2679,10 +2702,10 @@ export default function ContinuumRedesignMockup() {
                   <h1
                     style={{
                       fontFamily: SERIF,
-                      fontSize: isMobile ? "24px" : "34px",
+                      fontSize: isMobile ? fs("24px") : fs("34px"),
                       lineHeight: 1.2,
                       color: BRAND.navy,
-                      margin: "0 0 12px 0",
+                      margin: sp("0 0 12px 0"),
                       fontWeight: 700,
                     }}
                   >
@@ -2690,10 +2713,10 @@ export default function ContinuumRedesignMockup() {
                   </h1>
                   <p
                     style={{
-                      fontSize: "15px",
+                      fontSize: fs("15px"),
                       lineHeight: 1.65,
                       color: BRAND.muted,
-                      margin: "0 0 24px 0",
+                      margin: sp("0 0 24px 0"),
                     }}
                   >
                     Continuum Alternative Services helps private equity and private credit managers
@@ -2709,8 +2732,8 @@ export default function ContinuumRedesignMockup() {
                         color: BRAND.white,
                         border: "none",
                         borderRadius: "4px",
-                        padding: "11px 20px",
-                        fontSize: "13px",
+                        padding: sp("11px 20px"),
+                        fontSize: fs("13px"),
                         fontWeight: 600,
                         cursor: "pointer",
                       }}
@@ -2724,8 +2747,8 @@ export default function ContinuumRedesignMockup() {
                         color: BRAND.navy,
                         border: `1px solid ${BRAND.borderStrong}`,
                         borderRadius: "4px",
-                        padding: "11px 20px",
-                        fontSize: "13px",
+                        padding: sp("11px 20px"),
+                        fontSize: fs("13px"),
                         fontWeight: 600,
                         cursor: "pointer",
                       }}
@@ -2748,18 +2771,18 @@ export default function ContinuumRedesignMockup() {
                 width: "100%",
                 backgroundColor: BRAND.navy,
                 color: BRAND.white,
-                paddingTop: isMobile ? "24px" : "30px",
-                paddingBottom: isMobile ? "24px" : "30px",
+                paddingTop: isMobile ? sp("24px") : sp("30px"),
+                paddingBottom: isMobile ? sp("24px") : sp("30px"),
               }}
             >
               <div style={innerStyle}>
                 <p
                   style={{
                     fontFamily: SERIF,
-                    fontSize: isMobile ? "16px" : "19px",
+                    fontSize: isMobile ? fs("16px") : fs("19px"),
                     lineHeight: 1.5,
                     margin: 0,
-                    maxWidth: "980px",
+                    maxWidth: mw("980px"),
                   }}
                 >
                   Continuum looks across the operating platform, not individual functions in
@@ -2778,8 +2801,8 @@ export default function ContinuumRedesignMockup() {
                     flexWrap: "wrap",
                     justifyContent: "space-between",
                     alignItems: "flex-end",
-                    gap: "12px",
-                    marginBottom: "28px",
+                    gap: sp("12px"),
+                    marginBottom: sp("28px"),
                   }}
                 >
                   <div>
@@ -2787,7 +2810,7 @@ export default function ContinuumRedesignMockup() {
                     <h2
                       style={{
                         fontFamily: SERIF,
-                        fontSize: isMobile ? "22px" : "26px",
+                        fontSize: isMobile ? fs("22px") : fs("26px"),
                         color: BRAND.navy,
                         margin: 0,
                       }}
@@ -2801,7 +2824,7 @@ export default function ContinuumRedesignMockup() {
                       background: "none",
                       border: "none",
                       color: BRAND.blue,
-                      fontSize: "13px",
+                      fontSize: fs("13px"),
                       fontWeight: 600,
                       cursor: "pointer",
                       padding: 0,
@@ -2815,7 +2838,7 @@ export default function ContinuumRedesignMockup() {
                   style={{
                     display: "grid",
                     gridTemplateColumns: isMobile ? "1fr" : "repeat(2, 1fr)",
-                    gap: "18px",
+                    gap: sp("18px"),
                   }}
                 >
                   {HOME_CAPABILITIES.map((cap) => (
@@ -2826,13 +2849,13 @@ export default function ContinuumRedesignMockup() {
                       style={{
                         border: `1px solid ${BRAND.border}`,
                         borderRadius: "5px",
-                        padding: "22px",
+                        padding: sp("22px"),
                         backgroundColor: BRAND.white,
                         cursor: "pointer",
                         display: "flex",
                         flexDirection: "column",
                         justifyContent: "space-between",
-                        gap: "14px",
+                        gap: sp("14px"),
                       }}
                     >
                       <div>
@@ -2841,7 +2864,7 @@ export default function ContinuumRedesignMockup() {
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "space-between",
-                            marginBottom: "12px",
+                            marginBottom: sp("12px"),
                           }}
                         >
                           <div
@@ -2860,7 +2883,7 @@ export default function ContinuumRedesignMockup() {
                           <span
                             style={{
                               fontFamily: SERIF,
-                              fontSize: "18px",
+                              fontSize: fs("18px"),
                               color: "#93B7E2",
                               fontWeight: 700,
                             }}
@@ -2871,9 +2894,9 @@ export default function ContinuumRedesignMockup() {
                         <h3
                           style={{
                             fontFamily: SERIF,
-                            fontSize: "17px",
+                            fontSize: fs("17px"),
                             color: BRAND.navy,
-                            margin: "0 0 8px 0",
+                            margin: sp("0 0 8px 0"),
                           }}
                         >
                           {cap.title}
@@ -2905,9 +2928,9 @@ export default function ContinuumRedesignMockup() {
                 <h2
                   style={{
                     fontFamily: SERIF,
-                    fontSize: isMobile ? "22px" : "26px",
+                    fontSize: isMobile ? fs("22px") : fs("26px"),
                     color: BRAND.navy,
-                    margin: "0 0 20px 0",
+                    margin: sp("0 0 20px 0"),
                   }}
                 >
                   Built Around the Private Markets Operating Platform
@@ -2916,7 +2939,7 @@ export default function ContinuumRedesignMockup() {
                   style={{
                     display: "grid",
                     gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(6, 1fr)",
-                    gap: "10px",
+                    gap: sp("10px"),
                   }}
                 >
                   {PLATFORM_STAGES.map((stage) => (
@@ -2927,16 +2950,16 @@ export default function ContinuumRedesignMockup() {
                         border: `1px solid ${BRAND.border}`,
                         borderTop: `3px solid ${BRAND.blue}`,
                         borderRadius: "4px",
-                        padding: "14px 12px",
+                        padding: sp("14px 12px"),
                       }}
                     >
                       <div
                         style={{
                           fontFamily: SERIF,
-                          fontSize: "14px",
+                          fontSize: fs("14px"),
                           fontWeight: 700,
                           color: BRAND.navy,
-                          marginBottom: "4px",
+                          marginBottom: sp("4px"),
                         }}
                       >
                         {stage.label}
@@ -2954,9 +2977,9 @@ export default function ContinuumRedesignMockup() {
                 <h2
                   style={{
                     fontFamily: SERIF,
-                    fontSize: isMobile ? "22px" : "26px",
+                    fontSize: isMobile ? fs("22px") : fs("26px"),
                     color: BRAND.navy,
-                    margin: "0 0 24px 0",
+                    margin: sp("0 0 24px 0"),
                   }}
                 >
                   Recent Work for Institutional Managers
@@ -2965,7 +2988,7 @@ export default function ContinuumRedesignMockup() {
                   style={{
                     display: "grid",
                     gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
-                    gap: "18px",
+                    gap: sp("18px"),
                   }}
                 >
                   {CASE_VIGNETTES.map((item) => (
@@ -2975,7 +2998,7 @@ export default function ContinuumRedesignMockup() {
                         backgroundColor: BRAND.grayBg,
                         border: `1px solid ${BRAND.border}`,
                         borderRadius: "5px",
-                        padding: "20px",
+                        padding: sp("20px"),
                         display: "flex",
                         flexDirection: "column",
                       }}
@@ -2985,17 +3008,17 @@ export default function ContinuumRedesignMockup() {
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "space-between",
-                          gap: "8px",
-                          marginBottom: "12px",
+                          gap: sp("8px"),
+                          marginBottom: sp("12px"),
                         }}
                       >
                         <span
                           style={{
-                            fontSize: "11px",
+                            fontSize: fs("11px"),
                             fontWeight: 600,
                             color: BRAND.blue,
                             backgroundColor: BRAND.blueSoft,
-                            padding: "3px 8px",
+                            padding: sp("3px 8px"),
                             borderRadius: "3px",
                           }}
                         >
@@ -3008,9 +3031,9 @@ export default function ContinuumRedesignMockup() {
                       <h3
                         style={{
                           fontFamily: SERIF,
-                          fontSize: "16px",
+                          fontSize: fs("16px"),
                           color: BRAND.navy,
-                          margin: "0 0 8px 0",
+                          margin: sp("0 0 8px 0"),
                           lineHeight: 1.35,
                         }}
                       >
@@ -3034,7 +3057,7 @@ export default function ContinuumRedesignMockup() {
                           border: "none",
                           padding: 0,
                           color: BRAND.blue,
-                          fontSize: "12px",
+                          fontSize: fs("12px"),
                           fontWeight: 600,
                           cursor: "pointer",
                         }}
@@ -3062,8 +3085,8 @@ export default function ContinuumRedesignMockup() {
                     flexWrap: "wrap",
                     justifyContent: "space-between",
                     alignItems: "flex-end",
-                    gap: "12px",
-                    marginBottom: "22px",
+                    gap: sp("12px"),
+                    marginBottom: sp("22px"),
                   }}
                 >
                   <div>
@@ -3071,7 +3094,7 @@ export default function ContinuumRedesignMockup() {
                     <h2
                       style={{
                         fontFamily: SERIF,
-                        fontSize: isMobile ? "22px" : "26px",
+                        fontSize: isMobile ? fs("22px") : fs("26px"),
                         color: BRAND.navy,
                         margin: 0,
                       }}
@@ -3085,7 +3108,7 @@ export default function ContinuumRedesignMockup() {
                       background: "none",
                       border: "none",
                       color: BRAND.blue,
-                      fontSize: "13px",
+                      fontSize: fs("13px"),
                       fontWeight: 600,
                       cursor: "pointer",
                       padding: 0,
@@ -3098,7 +3121,7 @@ export default function ContinuumRedesignMockup() {
                   style={{
                     display: "grid",
                     gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
-                    gap: "14px",
+                    gap: sp("14px"),
                   }}
                 >
                   {TEAM_MEMBERS.map((member, idx) => (
@@ -3116,11 +3139,11 @@ export default function ContinuumRedesignMockup() {
                         backgroundColor: BRAND.white,
                         border: `1px solid ${BRAND.border}`,
                         borderRadius: "5px",
-                        padding: "14px",
+                        padding: sp("14px"),
                         cursor: "pointer",
                         display: "flex",
                         alignItems: "center",
-                        gap: "12px",
+                        gap: sp("12px"),
                       }}
                     >
                       <PrincipalAvatar member={member} size={84} />
@@ -3156,8 +3179,8 @@ export default function ContinuumRedesignMockup() {
                     flexWrap: "wrap",
                     justifyContent: "space-between",
                     alignItems: "flex-end",
-                    gap: "12px",
-                    marginBottom: "22px",
+                    gap: sp("12px"),
+                    marginBottom: sp("22px"),
                   }}
                 >
                   <div>
@@ -3165,7 +3188,7 @@ export default function ContinuumRedesignMockup() {
                     <h2
                       style={{
                         fontFamily: SERIF,
-                        fontSize: isMobile ? "22px" : "26px",
+                        fontSize: isMobile ? fs("22px") : fs("26px"),
                         color: BRAND.navy,
                         margin: 0,
                       }}
@@ -3179,7 +3202,7 @@ export default function ContinuumRedesignMockup() {
                       background: "none",
                       border: "none",
                       color: BRAND.blue,
-                      fontSize: "13px",
+                      fontSize: fs("13px"),
                       fontWeight: 600,
                       cursor: "pointer",
                       padding: 0,
@@ -3192,7 +3215,7 @@ export default function ContinuumRedesignMockup() {
                   style={{
                     display: "grid",
                     gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
-                    gap: "16px",
+                    gap: sp("16px"),
                   }}
                 >
                   {INSIGHTS.filter((a) => a.category === "White Papers")
@@ -3214,21 +3237,21 @@ export default function ContinuumRedesignMockup() {
                         backgroundColor: BRAND.grayBg,
                         border: `1px solid ${BRAND.border}`,
                         borderRadius: "5px",
-                        padding: "18px",
+                        padding: sp("18px"),
                         cursor: "pointer",
                         display: "flex",
                         flexDirection: "column",
                         justifyContent: "space-between",
-                        gap: "12px",
+                        gap: sp("12px"),
                       }}
                     >
                       <div>
                         <div
                           style={{
-                            fontSize: "11px",
+                            fontSize: fs("11px"),
                             fontWeight: 600,
                             color: BRAND.blue,
-                            marginBottom: "6px",
+                            marginBottom: sp("6px"),
                           }}
                         >
                           {article.date}
@@ -3236,9 +3259,9 @@ export default function ContinuumRedesignMockup() {
                         <h3
                           style={{
                             fontFamily: SERIF,
-                            fontSize: "15.5px",
+                            fontSize: fs("15.5px"),
                             color: BRAND.navy,
-                            margin: "0 0 8px 0",
+                            margin: sp("0 0 8px 0"),
                             lineHeight: 1.35,
                           }}
                         >
@@ -3263,8 +3286,8 @@ export default function ContinuumRedesignMockup() {
                 width: "100%",
                 backgroundColor: BRAND.navy,
                 color: BRAND.white,
-                paddingTop: isMobile ? "32px" : "44px",
-                paddingBottom: isMobile ? "32px" : "44px",
+                paddingTop: isMobile ? sp("32px") : sp("44px"),
+                paddingBottom: isMobile ? sp("32px") : sp("44px"),
               }}
             >
               <div
@@ -3274,15 +3297,15 @@ export default function ContinuumRedesignMockup() {
                   flexDirection: isMobile ? "column" : "row",
                   alignItems: isMobile ? "flex-start" : "center",
                   justifyContent: "space-between",
-                  gap: "20px",
+                  gap: sp("20px"),
                 }}
               >
                 <div>
                   <h2
                     style={{
                       fontFamily: SERIF,
-                      fontSize: isMobile ? "22px" : "26px",
-                      margin: "0 0 6px 0",
+                      fontSize: isMobile ? fs("22px") : fs("26px"),
+                      margin: sp("0 0 6px 0"),
                       color: BRAND.white,
                     }}
                   >
@@ -3299,8 +3322,8 @@ export default function ContinuumRedesignMockup() {
                     color: BRAND.navy,
                     border: "none",
                     borderRadius: "4px",
-                    padding: "12px 22px",
-                    fontSize: "13px",
+                    padding: sp("12px 22px"),
+                    fontSize: fs("13px"),
                     fontWeight: 700,
                     cursor: "pointer",
                     flexShrink: 0,
@@ -4351,9 +4374,9 @@ export default function ContinuumRedesignMockup() {
                 style={{
                   display: "grid",
                   gridTemplateColumns: isMobile ? "1fr" : "1fr 1.15fr",
-                  gap: "32px",
+                  gap: sp("32px"),
                   alignItems: "center",
-                  marginBottom: "32px",
+                  marginBottom: sp("32px"),
                 }}
               >
                 <div>
@@ -4361,19 +4384,19 @@ export default function ContinuumRedesignMockup() {
                   <h1
                     style={{
                       fontFamily: SERIF,
-                      fontSize: isMobile ? "24px" : "30px",
+                      fontSize: isMobile ? fs("24px") : fs("30px"),
                       color: BRAND.navy,
-                      margin: "0 0 12px 0",
+                      margin: sp("0 0 12px 0"),
                     }}
                   >
                     Strategic Partners. Expanded Capabilities. Greater Value.
                   </h1>
                   <p
                     style={{
-                      fontSize: "14px",
+                      fontSize: fs("14px"),
                       color: BRAND.muted,
                       lineHeight: 1.65,
-                      margin: "0 0 16px 0",
+                      margin: sp("0 0 16px 0"),
                     }}
                   >
                     Our strategic partners provide specialized expertise across critical areas of the
@@ -4385,7 +4408,7 @@ export default function ContinuumRedesignMockup() {
                     style={{
                       borderLeft: `3px solid ${BRAND.blue}`,
                       paddingLeft: "14px",
-                      fontSize: "13px",
+                      fontSize: fs("13px"),
                       color: BRAND.navy,
                       fontWeight: 600,
                       lineHeight: 1.5,
@@ -4402,8 +4425,8 @@ export default function ContinuumRedesignMockup() {
                 style={{
                   display: "grid",
                   gridTemplateColumns: isMobile ? "1fr" : "repeat(4, 1fr)",
-                  gap: "16px",
-                  marginBottom: "32px",
+                  gap: sp("16px"),
+                  marginBottom: sp("32px"),
                 }}
               >
                 {PARTNER_BENEFITS.map(([title, text]) => (
@@ -4413,7 +4436,7 @@ export default function ContinuumRedesignMockup() {
                       backgroundColor: BRAND.grayBg,
                       border: `1px solid ${BRAND.border}`,
                       borderRadius: "5px",
-                      padding: "18px",
+                      padding: sp("18px"),
                     }}
                   >
                     <h3
@@ -4430,11 +4453,11 @@ export default function ContinuumRedesignMockup() {
               <ul
                 style={{
                   listStyle: "none",
-                  margin: "0 0 32px 0",
+                  margin: sp("0 0 32px 0"),
                   padding: 0,
                   display: "grid",
                   gridTemplateColumns: isMobile ? "1fr" : "repeat(2, 1fr)",
-                  gap: "0 32px",
+                  gap: sp("0 32px"),
                   borderTop: `1px solid ${BRAND.border}`,
                 }}
               >
@@ -4442,9 +4465,9 @@ export default function ContinuumRedesignMockup() {
                   <li
                     key={cat.title}
                     style={{
-                      padding: "12px 0",
+                      padding: sp("12px 0"),
                       borderBottom: `1px solid ${BRAND.border}`,
-                      fontSize: "14px",
+                      fontSize: fs("14px"),
                       fontWeight: 600,
                       color: BRAND.navy,
                     }}
@@ -4459,7 +4482,7 @@ export default function ContinuumRedesignMockup() {
                 style={{
                   display: "grid",
                   gridTemplateColumns: isMobile ? "1fr" : "repeat(5, 1fr)",
-                  gap: "20px",
+                  gap: sp("20px"),
                 }}
               >
                 {PARTNER_VALUES.map(([title, text]) => (
@@ -4483,24 +4506,26 @@ export default function ContinuumRedesignMockup() {
         {page === "team" && (
           <main style={bandPad}>
             <div style={innerStyle}>
-              <div style={eyebrowStyle}>Leadership Team</div>
+              <div style={{ ...eyebrowStyle, ...openRow }}>Leadership Team</div>
               <h1
                 style={{
                   fontFamily: SERIF,
-                  fontSize: isMobile ? "24px" : "30px",
+                  fontSize: isMobile ? fs("24px") : fs("30px"),
                   color: BRAND.navy,
-                  margin: "0 0 10px 0",
+                  margin: sp("0 0 10px 0"),
+                  ...openHead,
                 }}
               >
                 Senior Private Markets Practitioners
               </h1>
               <p
                 style={{
-                  fontSize: "14px",
+                  fontSize: fs("14px"),
                   color: BRAND.muted,
-                  maxWidth: "680px",
+                  maxWidth: mw("680px"),
                   lineHeight: 1.6,
-                  margin: "0 0 24px 0",
+                  margin: sp("0 0 24px 0"),
+                  ...openHead,
                 }}
               >
                 Select a team member to read their full biography.
@@ -4511,8 +4536,8 @@ export default function ContinuumRedesignMockup() {
                 style={{
                   display: "grid",
                   gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
-                  gap: "14px",
-                  marginBottom: "24px",
+                  gap: sp("14px"),
+                  marginBottom: sp("24px"),
                 }}
               >
                 {TEAM_MEMBERS.map((member, idx) => {
@@ -4523,14 +4548,14 @@ export default function ContinuumRedesignMockup() {
                       onClick={() => setSelectedMemberIdx(idx)}
                       style={{
                         textAlign: "left",
-                        padding: "14px",
+                        padding: sp("14px"),
                         borderRadius: "5px",
                         border: `1px solid ${selected ? BRAND.blue : BRAND.border}`,
                         backgroundColor: selected ? BRAND.blueSoft : BRAND.white,
                         cursor: "pointer",
                         display: "flex",
                         alignItems: "center",
-                        gap: "12px",
+                        gap: sp("12px"),
                       }}
                     >
                       <PrincipalAvatar member={member} size={84} />
@@ -4553,10 +4578,10 @@ export default function ContinuumRedesignMockup() {
                   backgroundColor: BRAND.grayBg,
                   border: `1px solid ${BRAND.border}`,
                   borderRadius: "6px",
-                  padding: "24px",
+                  padding: sp("24px"),
                   display: "flex",
                   flexDirection: isMobile ? "column" : "row",
-                  gap: isMobile ? "16px" : "28px",
+                  gap: isMobile ? sp("16px") : sp("28px"),
                   alignItems: "flex-start",
                 }}
               >
@@ -4570,9 +4595,9 @@ export default function ContinuumRedesignMockup() {
                   <h2
                     style={{
                       fontFamily: SERIF,
-                      fontSize: "22px",
+                      fontSize: fs("22px"),
                       color: BRAND.navy,
-                      margin: "4px 0 8px 0",
+                      margin: sp("4px 0 8px 0"),
                     }}
                   >
                     {TEAM_MEMBERS[selectedMemberIdx].name}
@@ -4598,30 +4623,32 @@ export default function ContinuumRedesignMockup() {
         {page === "insights" && (
           <main style={bandPad}>
             <div style={innerStyle}>
-              <div style={eyebrowStyle}>Insights &amp; Research</div>
+              <div style={{ ...eyebrowStyle, ...openRow }}>Insights &amp; Research</div>
               <h1
                 style={{
                   fontFamily: SERIF,
-                  fontSize: isMobile ? "24px" : "30px",
+                  fontSize: isMobile ? fs("24px") : fs("30px"),
                   color: BRAND.navy,
-                  margin: "0 0 10px 0",
+                  margin: sp("0 0 10px 0"),
+                  ...openHead,
                 }}
               >
                 Institutional Perspectives on Private Markets Operations
               </h1>
               <p
                 style={{
-                  fontSize: "14px",
+                  fontSize: fs("14px"),
                   color: BRAND.muted,
-                  maxWidth: "720px",
+                  maxWidth: mw("720px"),
                   lineHeight: 1.65,
-                  margin: "0 0 22px 0",
+                  margin: sp("0 0 22px 0"),
+                  ...openHead,
                 }}
               >
                 White papers and use cases from the Continuum Insights library.
               </p>
 
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "24px" }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: sp("24px"), ...openRow }}>
                 {insightCategories.map((cat) => {
                   const active = insightFilter === cat;
                   return (
@@ -4636,9 +4663,9 @@ export default function ContinuumRedesignMockup() {
                         if (firstMatch) setSelectedInsightId(firstMatch.id);
                       }}
                       style={{
-                        padding: "7px 14px",
+                        padding: sp("7px 14px"),
                         borderRadius: "4px",
-                        fontSize: "12.5px",
+                        fontSize: fs("12.5px"),
                         fontWeight: 600,
                         cursor: "pointer",
                         border: `1px solid ${active ? BRAND.navy : BRAND.borderStrong}`,
@@ -4656,7 +4683,7 @@ export default function ContinuumRedesignMockup() {
                 style={{
                   display: "grid",
                   gridTemplateColumns: isMobile ? "1fr" : "360px 1fr",
-                  gap: "24px",
+                  gap: sp("24px"),
                   alignItems: "start",
                 }}
               >
@@ -4669,7 +4696,7 @@ export default function ContinuumRedesignMockup() {
                         onClick={() => setSelectedInsightId(article.id)}
                         style={{
                           textAlign: "left",
-                          padding: "16px",
+                          padding: sp("16px"),
                           borderRadius: "5px",
                           border: `1px solid ${selected ? BRAND.blue : BRAND.border}`,
                           backgroundColor: selected ? BRAND.blueSoft : BRAND.white,
@@ -4678,10 +4705,10 @@ export default function ContinuumRedesignMockup() {
                       >
                         <div
                           style={{
-                            fontSize: "11px",
+                            fontSize: fs("11px"),
                             fontWeight: 700,
                             color: BRAND.blue,
-                            marginBottom: "5px",
+                            marginBottom: sp("5px"),
                           }}
                         >
                           {article.category} · {article.date}
@@ -4689,11 +4716,11 @@ export default function ContinuumRedesignMockup() {
                         <div
                           style={{
                             fontFamily: SERIF,
-                            fontSize: "15px",
+                            fontSize: fs("15px"),
                             fontWeight: 700,
                             color: BRAND.navy,
                             lineHeight: 1.35,
-                            marginBottom: "6px",
+                            marginBottom: sp("6px"),
                           }}
                         >
                           {article.title}
@@ -4712,19 +4739,23 @@ export default function ContinuumRedesignMockup() {
                       backgroundColor: BRAND.grayBg,
                       border: `1px solid ${BRAND.border}`,
                       borderRadius: "6px",
-                      padding: isMobile ? "20px" : "28px",
+                      padding: isMobile ? sp("20px") : sp("28px"),
+                      /* Version 2: the open document stays in view while the list scrolls */
+                      position: OPEN_LAYOUT && !isMobile ? "sticky" : "static",
+                      top: "16px",
+                      alignSelf: "start",
                     }}
                   >
                     <div
                       style={{
                         display: "inline-block",
-                        fontSize: "11px",
+                        fontSize: fs("11px"),
                         fontWeight: 700,
                         color: BRAND.blue,
                         backgroundColor: BRAND.blueSoft,
-                        padding: "4px 10px",
+                        padding: sp("4px 10px"),
                         borderRadius: "3px",
-                        marginBottom: "12px",
+                        marginBottom: sp("12px"),
                       }}
                     >
                       {activeInsight.category}
@@ -4732,9 +4763,9 @@ export default function ContinuumRedesignMockup() {
                     <h2
                       style={{
                         fontFamily: SERIF,
-                        fontSize: isMobile ? "20px" : "24px",
+                        fontSize: isMobile ? fs("20px") : fs("24px"),
                         color: BRAND.navy,
-                        margin: "0 0 8px 0",
+                        margin: sp("0 0 8px 0"),
                         lineHeight: 1.3,
                       }}
                     >
@@ -4742,10 +4773,10 @@ export default function ContinuumRedesignMockup() {
                     </h2>
                     <div
                       style={{
-                        fontSize: "12.5px",
+                        fontSize: fs("12.5px"),
                         color: BRAND.muted,
-                        marginBottom: "18px",
-                        paddingBottom: "14px",
+                        marginBottom: sp("18px"),
+                        paddingBottom: sp("14px"),
                         borderBottom: `1px solid ${BRAND.border}`,
                       }}
                     >
@@ -4756,10 +4787,10 @@ export default function ContinuumRedesignMockup() {
                       <>
                         <p
                           style={{
-                            fontSize: "14px",
+                            fontSize: fs("14px"),
                             lineHeight: 1.7,
                             color: BRAND.ink,
-                            margin: "0 0 14px 0",
+                            margin: sp("0 0 14px 0"),
                           }}
                         >
                           {activeInsight.summary}
@@ -4770,18 +4801,18 @@ export default function ContinuumRedesignMockup() {
                             border: `1px solid ${BRAND.border}`,
                             borderLeft: `3px solid ${BRAND.navy}`,
                             borderRadius: "4px",
-                            padding: "16px",
-                            margin: "0 0 16px 0",
+                            padding: sp("16px"),
+                            margin: sp("0 0 16px 0"),
                           }}
                         >
                           <div
                             style={{
-                              fontSize: "11.5px",
+                              fontSize: fs("11.5px"),
                               fontWeight: 700,
                               textTransform: "uppercase",
                               letterSpacing: "0.08em",
                               color: BRAND.navy,
-                              marginBottom: "8px",
+                              marginBottom: sp("8px"),
                             }}
                           >
                             Key Points
@@ -4790,7 +4821,7 @@ export default function ContinuumRedesignMockup() {
                             style={{
                               margin: 0,
                               paddingLeft: "18px",
-                              fontSize: "13px",
+                              fontSize: fs("13px"),
                               lineHeight: 1.6,
                               color: BRAND.muted,
                             }}
@@ -4815,10 +4846,10 @@ export default function ContinuumRedesignMockup() {
                       <>
                         <p
                           style={{
-                            fontSize: "14px",
+                            fontSize: fs("14px"),
                             lineHeight: 1.7,
                             color: BRAND.ink,
-                            margin: "0 0 14px 0",
+                            margin: sp("0 0 14px 0"),
                           }}
                         >
                           Summary and direct link to follow once this document is added. For now
@@ -4846,8 +4877,8 @@ export default function ContinuumRedesignMockup() {
                           color: BRAND.white,
                           border: "none",
                           borderRadius: "4px",
-                          padding: "10px 18px",
-                          fontSize: "13px",
+                          padding: sp("10px 18px"),
+                          fontSize: fs("13px"),
                           fontWeight: 600,
                           cursor: "pointer",
                         }}
@@ -4870,9 +4901,9 @@ export default function ContinuumRedesignMockup() {
               <h1
                 style={{
                   fontFamily: SERIF,
-                  fontSize: isMobile ? "26px" : "34px",
+                  fontSize: isMobile ? fs("26px") : fs("34px"),
                   color: BRAND.navy,
-                  margin: "0 0 8px 0",
+                  margin: sp("0 0 8px 0"),
                 }}
               >
                 {LEGAL_PAGES[page].title}
@@ -4887,11 +4918,11 @@ export default function ContinuumRedesignMockup() {
                   border: `1px solid ${BRAND.border}`,
                   borderLeft: `3px solid ${BRAND.blue}`,
                   borderRadius: "4px",
-                  padding: "12px 14px",
-                  fontSize: "13px",
+                  padding: sp("12px 14px"),
+                  fontSize: fs("13px"),
                   lineHeight: 1.55,
                   color: BRAND.navy,
-                  marginBottom: "28px",
+                  marginBottom: sp("28px"),
                 }}
               >
                 <strong>Draft for legal review.</strong> This page has not been reviewed by counsel and is not yet in
@@ -4902,9 +4933,9 @@ export default function ContinuumRedesignMockup() {
                   <h2
                     style={{
                       fontFamily: SERIF,
-                      fontSize: isMobile ? "18px" : "20px",
+                      fontSize: isMobile ? fs("18px") : fs("20px"),
                       color: BRAND.navy,
-                      margin: "0 0 8px 0",
+                      margin: sp("0 0 8px 0"),
                     }}
                   >
                     {index + 1}. {section.heading}
@@ -4926,7 +4957,7 @@ export default function ContinuumRedesignMockup() {
                   border: "none",
                   padding: 0,
                   color: BRAND.blue,
-                  fontSize: "14px",
+                  fontSize: fs("14px"),
                   fontWeight: 600,
                   cursor: "pointer",
                 }}
@@ -4945,7 +4976,7 @@ export default function ContinuumRedesignMockup() {
                 style={{
                   display: "grid",
                   gridTemplateColumns: isMobile ? "1fr" : "1fr 1.25fr",
-                  gap: "32px",
+                  gap: sp("32px"),
                   alignItems: "start",
                 }}
               >
@@ -4954,19 +4985,19 @@ export default function ContinuumRedesignMockup() {
                   <h1
                     style={{
                       fontFamily: SERIF,
-                      fontSize: isMobile ? "24px" : "30px",
+                      fontSize: isMobile ? fs("24px") : fs("30px"),
                       color: BRAND.navy,
-                      margin: "0 0 12px 0",
+                      margin: sp("0 0 12px 0"),
                     }}
                   >
                     Start a Conversation
                   </h1>
                   <p
                     style={{
-                      fontSize: "14px",
+                      fontSize: fs("14px"),
                       lineHeight: 1.65,
                       color: BRAND.muted,
-                      margin: "0 0 20px 0",
+                      margin: sp("0 0 20px 0"),
                     }}
                   >
                     Connect directly with Continuum Alternative Services to discuss operating model
@@ -4977,12 +5008,12 @@ export default function ContinuumRedesignMockup() {
                   <div
                     style={{
                       borderTop: `1px solid ${BRAND.border}`,
-                      paddingTop: "14px",
-                      fontSize: "13px",
+                      paddingTop: sp("14px"),
+                      fontSize: fs("13px"),
                       color: BRAND.ink,
                       display: "flex",
                       flexDirection: "column",
-                      gap: "6px",
+                      gap: sp("6px"),
                     }}
                   >
                     <div>
@@ -5016,7 +5047,7 @@ export default function ContinuumRedesignMockup() {
                     backgroundColor: BRAND.grayBg,
                     border: `1px solid ${BRAND.border}`,
                     borderRadius: "6px",
-                    padding: "24px",
+                    padding: sp("24px"),
                   }}
                 >
                   {formSubmitted ? (
@@ -5025,9 +5056,9 @@ export default function ContinuumRedesignMockup() {
                         backgroundColor: BRAND.successBg,
                         border: `1px solid ${BRAND.successBorder}`,
                         color: BRAND.successInk,
-                        padding: "18px",
+                        padding: sp("18px"),
                         borderRadius: "4px",
-                        fontSize: "13px",
+                        fontSize: fs("13px"),
                         lineHeight: 1.6,
                       }}
                     >
@@ -5045,9 +5076,9 @@ export default function ContinuumRedesignMockup() {
                             backgroundColor: BRAND.white,
                             border: `1px solid ${BRAND.successBorder}`,
                             color: BRAND.successInk,
-                            padding: "6px 12px",
+                            padding: sp("6px 12px"),
                             borderRadius: "4px",
-                            fontSize: "12px",
+                            fontSize: fs("12px"),
                             fontWeight: 600,
                             cursor: "pointer",
                           }}
@@ -5081,7 +5112,7 @@ export default function ContinuumRedesignMockup() {
                         style={{
                           display: "grid",
                           gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
-                          gap: "12px",
+                          gap: sp("12px"),
                         }}
                       >
                         <div>
@@ -5089,10 +5120,10 @@ export default function ContinuumRedesignMockup() {
                             htmlFor="cas-name"
                             style={{
                               display: "block",
-                              fontSize: "12px",
+                              fontSize: fs("12px"),
                               fontWeight: 600,
                               color: BRAND.navy,
-                              marginBottom: "4px",
+                              marginBottom: sp("4px"),
                             }}
                           >
                             Full Name
@@ -5108,10 +5139,10 @@ export default function ContinuumRedesignMockup() {
                             style={{
                               width: "100%",
                               boxSizing: "border-box",
-                              padding: "9px 10px",
+                              padding: sp("9px 10px"),
                               border: `1px solid ${BRAND.borderStrong}`,
                               borderRadius: "4px",
-                              fontSize: "13px",
+                              fontSize: fs("13px"),
                               backgroundColor: BRAND.white,
                             }}
                           />
@@ -5121,10 +5152,10 @@ export default function ContinuumRedesignMockup() {
                             htmlFor="cas-email"
                             style={{
                               display: "block",
-                              fontSize: "12px",
+                              fontSize: fs("12px"),
                               fontWeight: 600,
                               color: BRAND.navy,
-                              marginBottom: "4px",
+                              marginBottom: sp("4px"),
                             }}
                           >
                             Work Email
@@ -5140,10 +5171,10 @@ export default function ContinuumRedesignMockup() {
                             style={{
                               width: "100%",
                               boxSizing: "border-box",
-                              padding: "9px 10px",
+                              padding: sp("9px 10px"),
                               border: `1px solid ${BRAND.borderStrong}`,
                               borderRadius: "4px",
-                              fontSize: "13px",
+                              fontSize: fs("13px"),
                               backgroundColor: BRAND.white,
                             }}
                           />
@@ -5154,7 +5185,7 @@ export default function ContinuumRedesignMockup() {
                         style={{
                           display: "grid",
                           gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
-                          gap: "12px",
+                          gap: sp("12px"),
                         }}
                       >
                         <div>
@@ -5162,10 +5193,10 @@ export default function ContinuumRedesignMockup() {
                             htmlFor="cas-firm"
                             style={{
                               display: "block",
-                              fontSize: "12px",
+                              fontSize: fs("12px"),
                               fontWeight: 600,
                               color: BRAND.navy,
-                              marginBottom: "4px",
+                              marginBottom: sp("4px"),
                             }}
                           >
                             Firm / Fund Name
@@ -5180,10 +5211,10 @@ export default function ContinuumRedesignMockup() {
                             style={{
                               width: "100%",
                               boxSizing: "border-box",
-                              padding: "9px 10px",
+                              padding: sp("9px 10px"),
                               border: `1px solid ${BRAND.borderStrong}`,
                               borderRadius: "4px",
-                              fontSize: "13px",
+                              fontSize: fs("13px"),
                               backgroundColor: BRAND.white,
                             }}
                           />
@@ -5193,10 +5224,10 @@ export default function ContinuumRedesignMockup() {
                             htmlFor="cas-topic"
                             style={{
                               display: "block",
-                              fontSize: "12px",
+                              fontSize: fs("12px"),
                               fontWeight: 600,
                               color: BRAND.navy,
-                              marginBottom: "4px",
+                              marginBottom: sp("4px"),
                             }}
                           >
                             Area of Interest
@@ -5208,10 +5239,10 @@ export default function ContinuumRedesignMockup() {
                             style={{
                               width: "100%",
                               boxSizing: "border-box",
-                              padding: "9px 10px",
+                              padding: sp("9px 10px"),
                               border: `1px solid ${BRAND.borderStrong}`,
                               borderRadius: "4px",
-                              fontSize: "13px",
+                              fontSize: fs("13px"),
                               backgroundColor: BRAND.white,
                             }}
                           >
@@ -5229,10 +5260,10 @@ export default function ContinuumRedesignMockup() {
                             htmlFor="cas-message"
                           style={{
                             display: "block",
-                            fontSize: "12px",
+                            fontSize: fs("12px"),
                             fontWeight: 600,
                             color: BRAND.navy,
-                            marginBottom: "4px",
+                            marginBottom: sp("4px"),
                           }}
                         >
                           How can we help?
@@ -5246,10 +5277,10 @@ export default function ContinuumRedesignMockup() {
                           style={{
                             width: "100%",
                             boxSizing: "border-box",
-                            padding: "9px 10px",
+                            padding: sp("9px 10px"),
                             border: `1px solid ${BRAND.borderStrong}`,
                             borderRadius: "4px",
-                            fontSize: "13px",
+                            fontSize: fs("13px"),
                             backgroundColor: BRAND.white,
                             fontFamily: SANS,
                           }}
@@ -5263,8 +5294,8 @@ export default function ContinuumRedesignMockup() {
                           color: BRAND.white,
                           border: "none",
                           borderRadius: "4px",
-                          padding: "11px 18px",
-                          fontSize: "13px",
+                          padding: sp("11px 18px"),
+                          fontSize: fs("13px"),
                           fontWeight: 600,
                           cursor: "pointer",
                           alignSelf: "flex-start",
@@ -5282,7 +5313,7 @@ export default function ContinuumRedesignMockup() {
                             border: "none",
                             padding: 0,
                             color: BRAND.blue,
-                            fontSize: "12px",
+                            fontSize: fs("12px"),
                             cursor: "pointer",
                             textDecoration: "underline",
                           }}
