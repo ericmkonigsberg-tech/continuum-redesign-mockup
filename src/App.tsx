@@ -338,7 +338,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     initials: "JW",
     accent: "#1D63B8",
     photoUrl:
-      "https://static.wixstatic.com/media/806fd1_0ac094a5f6e24829ac269a59b3158d8f~mv2.png/v1/crop/x_35,y_40,w_520,h_580/fill/w_240,h_240,al_c,q_85,enc_jpeg/headshot.jpg",
+      "/continuum-redesign-mockup/team/jim-wilk.jpg",
     bio: "Founder of Continuum Alternative Services with 20+ years in private markets operations and treasury. Advises private equity sponsors, private credit funds, and alternative investment managers on operating model transformation, NAV process acceleration, treasury optimization, administrator oversight, and technology modernization.",
   },
   {
@@ -348,7 +348,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     initials: "KA",
     accent: "#2563EB",
     photoUrl:
-      "https://static.wixstatic.com/media/806fd1_05a312b4b4614958becc1256479cbfb7~mv2.png/v1/crop/x_40,y_175,w_480,h_540/fill/w_240,h_240,al_c,q_85,enc_jpeg/headshot.jpg",
+      "/continuum-redesign-mockup/team/kelly-adams.jpg",
     bio: "40+ years across asset management, financial technology, and data architecture. Former Director and Global Head of Data Governance at Aflac Global Investments, with senior leadership roles at AIG ($350B portfolio), FX Concepts, Indus Valley Partners, Deutsche Bank, and Morgan Stanley.",
   },
   {
@@ -358,7 +358,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     initials: "AA",
     accent: "#1A325C",
     photoUrl:
-      "https://static.wixstatic.com/media/806fd1_b1a9e4468d1f450bafe681d81f29453b~mv2.png/v1/crop/x_35,y_180,w_480,h_540/fill/w_240,h_240,al_c,q_85,enc_jpeg/headshot.jpg",
+      "/continuum-redesign-mockup/team/adam-alesandro.jpg",
     bio: "Founder and Principal of Elevenscale with 20+ years of alternative investment technology leadership across private equity, private credit, hedge funds, and fund administration. Previously held senior technology roles at Steadfast Financial, HedgeServ, and Stonegate Global Fund Services.",
   },
   {
@@ -369,7 +369,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     initials: "EK",
     accent: "#1D63B8",
     photoUrl:
-      "https://static.wixstatic.com/media/806fd1_2011918c277341c7acf8a5d49e3c2bc0~mv2.png/v1/crop/x_25,y_30,w_395,h_445/fill/w_240,h_240,al_c,q_85,enc_jpeg/headshot.jpg",
+      "/continuum-redesign-mockup/team/eric-konigsberg.jpg",
     bio: "20+ years across asset management, alternative investments, investment risk, and operating transformation. Former Managing Director and COO of Rockefeller Asset Management ($16B+ division), with prior senior leadership roles at Fiera Capital and Larch Lane Advisors.",
   },
   {
@@ -379,7 +379,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     initials: "ST",
     accent: "#233F70",
     photoUrl:
-      "https://static.wixstatic.com/media/806fd1_38ad975e0802434f8586f9d5cea381c9~mv2.png/v1/crop/x_35,y_175,w_485,h_545/fill/w_240,h_240,al_c,q_85,enc_jpeg/headshot.jpg",
+      "/continuum-redesign-mockup/team/stuart-thomson.jpg",
     bio: "30+ years in investment-management technology, portfolio accounting, and operations transformation. Previously led global multi-year platform implementations at SimCorp and held transformation leadership roles at OppenheimerFunds, EY, and Sapient Global Markets.",
   },
   {
@@ -390,7 +390,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     initials: "MJ",
     accent: "#1D63B8",
     photoUrl:
-      "https://static.wixstatic.com/media/806fd1_ac5e0f98a8874b2b8db42afa06d8a7f7~mv2.png/v1/crop/x_35,y_40,w_520,h_580/fill/w_240,h_240,al_c,q_85,enc_jpeg/headshot.jpg",
+      "/continuum-redesign-mockup/team/michael-james.jpg",
     bio: "Founder of Winstone Advisory with 20+ years in fund accounting and financial reporting. Spent 12+ years at FIS Global (Investran) as Principal and Head of Financial Reporting for Private Equity advising Bain Capital, Goldman Sachs, Apollo, KKR, Blackstone, and TPG; earlier at EY and KPMG.",
   },
 ];
@@ -1284,7 +1284,7 @@ function AiGovernanceVisual({ isMobile }: { isMobile: boolean }) {
           GOVERNED AI CONTROL ARCHITECTURE
         </span>
         <span style={{ fontSize: "11px", color: BRAND.blueLight }}>
-          Human-in-the-Loop · Auditable · Vendor-Agnostic
+          Human-in-the-Loop · Auditable
         </span>
       </div>
 
@@ -1590,75 +1590,6 @@ function CapabilityIcon({ id }: { id: string }) {
   );
 }
 
-function ServicesBannerVisual() {
-  return (
-    <svg
-      viewBox="0 0 920 156"
-      role="img"
-      aria-label="End-to-end private markets operating architecture schematic"
-      style={{
-        width: "100%",
-        height: "auto",
-        display: "block",
-        borderRadius: "6px",
-        border: `1px solid ${BRAND.border}`,
-        marginBottom: "24px",
-      }}
-    >
-      <rect width="920" height="156" fill={BRAND.navy} />
-      <g stroke={BRAND.navyMuted} strokeWidth="1">
-        <line x1="0" y1="39" x2="920" y2="39" />
-        <line x1="0" y1="78" x2="920" y2="78" />
-        <line x1="0" y1="117" x2="920" y2="117" />
-      </g>
-      <text
-        x="28"
-        y="34"
-        fill={BRAND.blueLight}
-        fontSize="10"
-        fontFamily={SANS}
-        fontWeight="700"
-        letterSpacing="1.6"
-      >
-        END-TO-END OPERATING ARCHITECTURE
-      </text>
-      <text x="28" y="60" fill={BRAND.white} fontSize="20" fontFamily={SERIF} fontWeight="700">
-        Aligned Controls Across Every Fund Function
-      </text>
-      {["Investments", "Operations", "Treasury", "Accounting", "Data & AI", "Oversight"].map(
-        (lbl, i) => {
-          const x = 28 + i * 146;
-          return (
-            <g key={lbl} transform={`translate(${x}, 82)`}>
-              <rect
-                width="134"
-                height="48"
-                rx="4"
-                fill={BRAND.navyMuted}
-                stroke={BRAND.blueMid}
-                strokeWidth="1"
-              />
-              <text
-                x="12"
-                y="20"
-                fill={BRAND.blueLight}
-                fontSize="9.5"
-                fontFamily="monospace"
-                fontWeight="700"
-              >
-                0{i + 1}
-              </text>
-              <text x="12" y="36" fill={BRAND.white} fontSize="11.5" fontFamily={SANS} fontWeight="600">
-                {lbl}
-              </text>
-            </g>
-          );
-        }
-      )}
-    </svg>
-  );
-}
-
 function ApproachVisual() {
   return (
     <svg
@@ -1858,9 +1789,7 @@ function EngagementReadinessVisual() {
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
         {[
-          { k: "Senior-Led", v: "Principal response" },
           { k: "Confidential", v: "NDA-ready discovery" },
-          { k: "Vendor-Agnostic", v: "Objective advice" },
           { k: "New York, NY", v: "Where we are based" },
         ].map((item) => (
           <div
@@ -1886,7 +1815,14 @@ function EngagementReadinessVisual() {
 export default function ContinuumRedesignMockup() {
   const [page, setPage] = useState<PageId>("home");
   const [viewport, setViewport] = useState<ViewportMode>("desktop");
-  const [showIntro, setShowIntro] = useState<boolean>(true);
+  const [showIntro, setShowIntro] = useState<boolean>(() => {
+    // Play the logo intro once per browser session; "Replay Intro" still shows it on demand.
+    try {
+      return window.sessionStorage.getItem("cas-intro-seen") !== "1";
+    } catch {
+      return true;
+    }
+  });
   const [introKey, setIntroKey] = useState<number>(0);
   const [selectedServiceId, setSelectedServiceId] = useState<string>(CAPABILITIES[0].id);
   const [selectedMemberIdx, setSelectedMemberIdx] = useState<number>(0);
@@ -2099,7 +2035,14 @@ export default function ContinuumRedesignMockup() {
           <ContinuumIntroOverlay
             key={introKey}
             isMobile={isMobile}
-            onComplete={() => setShowIntro(false)}
+            onComplete={() => {
+              try {
+                window.sessionStorage.setItem("cas-intro-seen", "1");
+              } catch {
+                /* storage unavailable: the intro simply plays again next load */
+              }
+              setShowIntro(false);
+            }}
           />
         )}
 
@@ -2166,13 +2109,14 @@ export default function ContinuumRedesignMockup() {
             </button>
 
             {!isMobile ? (
-              <nav style={{ display: "flex", alignItems: "center", gap: "18px" }}>
+              <nav aria-label="Primary" style={{ display: "flex", alignItems: "center", gap: "18px" }}>
                 {navItems.map((item) => {
                   const active = page === item.id;
                   return (
                     <button
                       key={item.id}
                       onClick={() => navigate(item.id)}
+                      aria-current={active ? "page" : undefined}
                       style={{
                         background: "none",
                         border: "none",
@@ -2209,6 +2153,7 @@ export default function ContinuumRedesignMockup() {
             ) : (
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                aria-expanded={mobileMenuOpen}
                 style={{
                   backgroundColor: BRAND.grayBg,
                   border: `1px solid ${BRAND.border}`,
@@ -2737,7 +2682,7 @@ export default function ContinuumRedesignMockup() {
                         margin: 0,
                       }}
                     >
-                      Practitioner-Led Across Every Engagement
+                      The Continuum Team
                     </h2>
                   </div>
                   <button
@@ -2988,11 +2933,8 @@ export default function ContinuumRedesignMockup() {
                   margin: "0 0 22px 0",
                 }}
               >
-                Select a capability below to inspect rebuilt executive visuals, target outcomes, and
-                deliverables.
+                Select a capability below to see its target outcomes and deliverables.
               </p>
-
-              {!isMobile && <ServicesBannerVisual />}
 
               <div
                 style={{
@@ -3573,8 +3515,7 @@ export default function ContinuumRedesignMockup() {
                     }}
                   >
                     By combining senior practitioner experience with a vetted ecosystem of
-                    technology, data, and operating partners, Continuum accelerates implementation
-                    while remaining strictly vendor-agnostic and aligned with client outcomes.
+                    technology, data, and operating partners, Continuum accelerates implementation.
                   </p>
                   <div
                     style={{
@@ -4103,9 +4044,13 @@ export default function ContinuumRedesignMockup() {
                         lineHeight: 1.6,
                       }}
                     >
-                      <strong>Inquiry received (Mock-up Preview).</strong> Thank you
-                      {formName ? `, ${formName}` : ""}. A Continuum principal will follow up
-                      regarding <em>{formTopic}</em>.
+                      <strong>Almost done{formName ? `, ${formName}` : ""}.</strong> Your email app should
+                      have opened with your request about <em>{formTopic}</em> ready to send. If it
+                      did not, email us at{" "}
+                      <a href={`mailto:${EMAIL_ADDRESS}`} style={{ color: BRAND.successInk, fontWeight: 600 }}>
+                        {EMAIL_ADDRESS}
+                      </a>
+                      .
                       <div style={{ marginTop: "12px" }}>
                         <button
                           onClick={() => setFormSubmitted(false)}
@@ -4128,6 +4073,19 @@ export default function ContinuumRedesignMockup() {
                     <form
                       onSubmit={(e: { preventDefault: () => void }) => {
                         e.preventDefault();
+                        // No form service is connected yet: open the visitor's email app with the request filled in.
+                        const subject = `Consultation request: ${formTopic}`;
+                        const body = [
+                          `Name: ${formName}`,
+                          `Work email: ${formEmail}`,
+                          `Firm / fund: ${formFirm}`,
+                          `Area of interest: ${formTopic}`,
+                          "",
+                          formMessage,
+                        ].join("\n");
+                        window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(
+                          subject,
+                        )}&body=${encodeURIComponent(body)}`;
                         setFormSubmitted(true);
                       }}
                       style={{ display: "flex", flexDirection: "column", gap: "12px" }}
@@ -4141,6 +4099,7 @@ export default function ContinuumRedesignMockup() {
                       >
                         <div>
                           <label
+                            htmlFor="cas-name"
                             style={{
                               display: "block",
                               fontSize: "12px",
@@ -4152,6 +4111,10 @@ export default function ContinuumRedesignMockup() {
                             Full Name
                           </label>
                           <input
+                            id="cas-name"
+                            type="text"
+                            autoComplete="name"
+                            required
                             value={formName}
                             onChange={(e: { target: { value: string } }) => setFormName(e.target.value)}
                             placeholder="Jane Doe"
@@ -4168,6 +4131,7 @@ export default function ContinuumRedesignMockup() {
                         </div>
                         <div>
                           <label
+                            htmlFor="cas-email"
                             style={{
                               display: "block",
                               fontSize: "12px",
@@ -4179,6 +4143,10 @@ export default function ContinuumRedesignMockup() {
                             Work Email
                           </label>
                           <input
+                            id="cas-email"
+                            type="email"
+                            autoComplete="email"
+                            required
                             value={formEmail}
                             onChange={(e: { target: { value: string } }) => setFormEmail(e.target.value)}
                             placeholder="jane@fund.com"
@@ -4204,6 +4172,7 @@ export default function ContinuumRedesignMockup() {
                       >
                         <div>
                           <label
+                            htmlFor="cas-firm"
                             style={{
                               display: "block",
                               fontSize: "12px",
@@ -4215,6 +4184,9 @@ export default function ContinuumRedesignMockup() {
                             Firm / Fund Name
                           </label>
                           <input
+                            id="cas-firm"
+                            type="text"
+                            autoComplete="organization"
                             value={formFirm}
                             onChange={(e: { target: { value: string } }) => setFormFirm(e.target.value)}
                             placeholder="Example Capital Partners"
@@ -4231,6 +4203,7 @@ export default function ContinuumRedesignMockup() {
                         </div>
                         <div>
                           <label
+                            htmlFor="cas-topic"
                             style={{
                               display: "block",
                               fontSize: "12px",
@@ -4242,6 +4215,7 @@ export default function ContinuumRedesignMockup() {
                             Area of Interest
                           </label>
                           <select
+                            id="cas-topic"
                             value={formTopic}
                             onChange={(e: { target: { value: string } }) => setFormTopic(e.target.value)}
                             style={{
@@ -4265,6 +4239,7 @@ export default function ContinuumRedesignMockup() {
 
                       <div>
                         <label
+                            htmlFor="cas-message"
                           style={{
                             display: "block",
                             fontSize: "12px",
@@ -4276,6 +4251,7 @@ export default function ContinuumRedesignMockup() {
                           How can we help?
                         </label>
                         <textarea
+                            id="cas-message"
                           rows={3}
                           value={formMessage}
                           onChange={(e: { target: { value: string } }) => setFormMessage(e.target.value)}
