@@ -1091,26 +1091,23 @@ const CASE_VIGNETTES = [
 
 /* ==================== REBUILT ORIGINAL CONTINUUM VISUALS ==================== */
 
-/* The Continuum mark: a hexagon, a smaller hexagon inside it, and a centre dot. */
-const EMBLEM_OUTER = "24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5";
-const EMBLEM_INNER = "24,13.5 33,18.75 33,29.25 24,34.5 15,29.25 15,18.75";
+/* The Continuum logo, supplied by the Founder. Replace public/logo.png to update it everywhere. */
+const LOGO_URL = "/continuum-redesign-mockup/logo.png";
 
 function ContinuumEmblem({ size = 34, inverted = false }: { size?: number; inverted?: boolean }) {
-  const primary = inverted ? BRAND.white : BRAND.navy;
-  const accent = inverted ? BRAND.blueLight : BRAND.blue;
   return (
-    <svg
+    <img
+      src={LOGO_URL}
+      alt="Continuum logo"
       width={size}
       height={size}
-      viewBox="0 0 48 48"
-      role="img"
-      aria-label="Continuum Alternative Services emblem"
-      style={{ display: "block", flexShrink: 0 }}
-    >
-      <polygon points={EMBLEM_OUTER} fill="none" stroke={primary} strokeWidth="2.6" strokeLinejoin="round" />
-      <polygon points={EMBLEM_INNER} fill="none" stroke={accent} strokeWidth="2.6" strokeLinejoin="round" />
-      <circle cx="24" cy="24" r="3.2" fill={primary} />
-    </svg>
+      style={{
+        display: "block",
+        flexShrink: 0,
+        /* The logo has a white background, so on dark bands it sits in a small white tile */
+        borderRadius: inverted ? "4px" : 0,
+      }}
+    />
   );
 }
 
@@ -1156,13 +1153,9 @@ function ContinuumIntroOverlay({
       }}
     >
       <style>{`
-        @keyframes casIntroDraw {
-          from { opacity: 0.3; }
-          to { stroke-dashoffset: 0; opacity: 1; }
-        }
-        @keyframes casIntroPop {
-          0% { opacity: 0; transform: scale(0.5); }
-          100% { opacity: 1; transform: scale(1); }
+        @keyframes casIntroLogo {
+          0% { opacity: 0; transform: scale(0.82) rotate(-8deg); }
+          100% { opacity: 1; transform: scale(1) rotate(0deg); }
         }
         @keyframes casIntroWordmark {
           from { opacity: 0; transform: translateY(8px); }
@@ -1183,27 +1176,13 @@ function ContinuumIntroOverlay({
         }
         .cas-intro-overlay { animation: casIntroExit 2.15s ease-in-out forwards; }
         .cas-intro-band { animation: casIntroBandExit 2.15s ease-in-out forwards; }
-        .cas-intro-hex {
-          stroke-dasharray: 126;
-          stroke-dashoffset: 126;
-          animation: casIntroDraw 0.6s ease-out forwards;
-        }
-        .cas-intro-inner {
-          stroke-dasharray: 63;
-          stroke-dashoffset: 63;
-          opacity: 0;
-          animation: casIntroDraw 0.5s ease-out 0.35s forwards;
-        }
-        .cas-intro-core { opacity: 0; transform-origin: 24px 24px; animation: casIntroPop 0.25s ease-out 0.8s forwards; }
-        .cas-intro-title { opacity: 0; animation: casIntroWordmark 0.45s ease-out 0.7s forwards; }
+        .cas-intro-logo { opacity: 0; animation: casIntroLogo 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         .cas-intro-rule { transform-origin: center; animation: casIntroRule 0.4s ease-out 0.95s both; }
         .cas-intro-sub { opacity: 0; animation: casIntroWordmark 0.45s ease-out 1.05s forwards; }
         @media (prefers-reduced-motion: reduce) {
-          .cas-intro-hex, .cas-intro-inner, .cas-intro-core,
-          .cas-intro-title, .cas-intro-rule, .cas-intro-sub {
+          .cas-intro-logo, .cas-intro-rule, .cas-intro-sub {
             animation: none;
             opacity: 1;
-            stroke-dashoffset: 0;
           }
         }
       `}</style>
@@ -1215,7 +1194,8 @@ function ContinuumIntroOverlay({
           /* Match the page content column (innerStyle), not the full screen */
           maxWidth: isMobile ? "none" : "calc(1320px - 2 * clamp(24px, 4vw, 64px))",
           borderRadius: isMobile ? 0 : "6px",
-          backgroundColor: BRAND.navyDeep,
+          backgroundColor: BRAND.white,
+          border: `1px solid ${BRAND.border}`,
           padding: isMobile ? "44px 20px" : "64px clamp(24px, 4vw, 64px)",
           boxSizing: "border-box",
           display: "flex",
@@ -1223,52 +1203,21 @@ function ContinuumIntroOverlay({
           alignItems: "center",
         }}
       >
-        <svg
-          width={isMobile ? 112 : 144}
-          height={isMobile ? 112 : 144}
-          viewBox="0 0 48 48"
-          aria-hidden="true"
-          style={{ display: "block", marginBottom: "22px" }}
-        >
-          <polygon
-            className="cas-intro-hex"
-            points={EMBLEM_OUTER}
-            fill="none"
-            stroke={BRAND.white}
-            strokeWidth="2.2"
-            strokeLinejoin="round"
-          />
-          <polygon
-            className="cas-intro-inner"
-            points={EMBLEM_INNER}
-            fill="none"
-            stroke={BRAND.blueLight}
-            strokeWidth="2.2"
-            strokeLinejoin="round"
-          />
-          <circle className="cas-intro-core" cx="24" cy="24" r="3" fill={BRAND.white} />
-        </svg>
-
-        <div
-          className="cas-intro-title"
-          style={{
-            fontFamily: SERIF,
-            fontSize: isMobile ? "22px" : "28px",
-            fontWeight: 700,
-            letterSpacing: "0.18em",
-            color: BRAND.white,
-            textAlign: "center",
-          }}
-        >
-          CONTINUUM
-        </div>
+        <img
+          className="cas-intro-logo"
+          src={LOGO_URL}
+          alt=""
+          width={isMobile ? 168 : 220}
+          height={isMobile ? 168 : 220}
+          style={{ display: "block", marginBottom: "14px" }}
+        />
 
         <div
           className="cas-intro-rule"
           style={{
             width: "72px",
             height: "1.5px",
-            backgroundColor: BRAND.blueMid,
+            backgroundColor: BRAND.blue,
             margin: "12px 0",
           }}
         />
@@ -1276,11 +1225,11 @@ function ContinuumIntroOverlay({
         <div
           className="cas-intro-sub"
           style={{
-            fontSize: isMobile ? "10.5px" : "11.5px",
+            fontSize: isMobile ? "12px" : "14px",
             fontWeight: 600,
             letterSpacing: "0.24em",
             textTransform: "uppercase",
-            color: BRAND.blueLight,
+            color: BRAND.navy,
             textAlign: "center",
           }}
         >
@@ -2156,7 +2105,7 @@ export default function ContinuumRedesignMockup() {
                 flexShrink: 0,
               }}
             >
-              <ContinuumEmblem size={34} />
+              <ContinuumEmblem size={46} />
               <div>
                 <div
                   style={{
@@ -4337,7 +4286,7 @@ export default function ContinuumRedesignMockup() {
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-              <ContinuumEmblem size={24} inverted />
+              <ContinuumEmblem size={34} inverted />
               <span>
                 <strong style={{ color: BRAND.white }}>Continuum Alternative Services LLC</strong> ·
                 New York, NY ·{" "}
