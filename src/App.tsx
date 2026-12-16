@@ -3,12 +3,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 type PageId = "home" | "services" | "approach" | "partnerships" | "team" | "insights" | "contact";
 type ViewportMode = "desktop" | "mobile";
 type PillarKey = "data" | "processes" | "technology" | "people";
-type InsightCategory =
-  | "All"
-  | "Fund Administration"
-  | "Automation & AI"
-  | "Operating Model"
-  | "Treasury & NAV";
+type InsightCategory = "All" | "White Papers" | "Use Cases";
 
 const BRAND = {
   navy: "#0F1F3D",
@@ -33,8 +28,8 @@ const BRAND = {
   successInk: "#065F46",
 };
 
-const SERIF = 'Georgia, "Times New Roman", Times, serif';
-const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+const SERIF = '"Source Serif 4", Georgia, "Times New Roman", Times, serif';
+const SANS = 'Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 const LINKEDIN_URL = "https://www.linkedin.com/company/continuum-alternative-services-llc";
 const EMAIL_ADDRESS = "info@continuumaltservices.com";
 
@@ -434,129 +429,123 @@ interface InsightArticle {
   category: Exclude<InsightCategory, "All">;
   title: string;
   date: string;
-  readTime: string;
-  author: string;
-  summary: string;
-  takeaways: string[];
-  body: string[];
+  url: string;
 }
 
+/* Documents currently published in the Insights library on continuumaltservices.com.
+   Titles are cleaned up from the PDF file names; dates are each file's "last updated" month. */
 const INSIGHTS: InsightArticle[] = [
   {
-    id: "ai-middle-back-office",
-    category: "Automation & AI",
-    title: "Practical AI in Middle- & Back-Office Operations: Where Governance Meets ROI",
-    date: "November 2026",
-    readTime: "6 min read",
-    author: "Adam Alesandro & Kelly Adams",
-    summary:
-      "How private equity and private credit managers move beyond AI pilots to auditable, exception-based workflows across NAV, cash, and borrower document ingestion.",
-    takeaways: [
-      "Prioritize high-friction, repeatable workflows (credit notices, capital call/distribution checks, cash break triage) over broad chatbot rollouts.",
-      "Anchor every use case on clean data lineage, human-in-the-loop sign-off, and full audit trails that withstand LP ODD and SEC scrutiny.",
-      "Align Data, Processes, Technology, and People before selecting point solutions to avoid creating a new layer of disconnected tools.",
-    ],
-    body: [
-      "Alternative investment managers face growing pressure to scale AUM and fund complexity without linearly expanding back-office headcount. Yet many early AI initiatives stall because they focus on standalone tools rather than the underlying data and control architecture.",
-      "In private markets, institutional credibility depends on explainability and auditability. The highest-ROI deployments treat AI as an intelligent exception-management layer: ingesting unstructured loan and portfolio documents, flagging reconciliation breaks early, and routing anomalies to experienced fund controllers for governed approval.",
-    ],
-  },
-  {
-    id: "nav-close-acceleration",
-    category: "Treasury & NAV",
-    title: "Accelerating the Private Credit NAV Close Without Compromising Controls",
+    id: "wp-ai-private-credit",
+    category: "White Papers",
+    title: "AI and the Future of Private Credit Operating Models",
     date: "October 2026",
-    readTime: "5 min read",
-    author: "Jim Wilk & Michael F. James",
-    summary:
-      "A practical framework for compressing close timelines by fixing upstream loan data handoffs, daily cash reconciliations, and administrator SLA accountability.",
-    takeaways: [
-      "Most close delays originate upstream in trade capture, accrual cutoffs, and unstandardized borrower reporting—not in final GL sign-off.",
-      "Shifting from month-end detective checks to daily/weekly exception reconciliations eliminates late-cycle surprises.",
-      "Clear RACI boundaries between internal shadow oversight and third-party administrators prevent duplicated effort.",
-    ],
-    body: [
-      "As private credit platforms add evergreen vehicles, SMAs, and rated feeders, traditional quarterly close rhythms break down. Compressing the close calendar requires redesigning the entire data handoff from investment teams and agents to the fund administrator.",
-      "By establishing standardized close calendars, automated cash and position ties, and objective SLA scorecards, managers routinely cut close cycles by 30–40% while strengthening audit readiness.",
-    ],
+    url: "https://www.continuumaltservices.com/tools-and-tips/a22a114b-12c6-4752-9585-d68677a7201b",
   },
   {
-    id: "fund-admin-transitions",
-    category: "Fund Administration",
-    title: "De-Risking Fund Administrator Transitions: A Parallel-Close Playbook",
-    date: "September 2026",
-    readTime: "7 min read",
-    author: "Michael F. James",
-    summary:
-      "Key governance checkpoints for running an objective administrator RFP, structuring data migration, and managing parallel NAV runs across complex fund structures.",
-    takeaways: [
-      "Evaluate administrators on operational depth in your exact asset class (e.g., direct lending waterfalls, multi-currency credit) rather than headline fee schedules.",
-      "Treat historical data cleansing and security-master normalization as a prerequisite phase before kickoff.",
-      "Define explicit parallel-close exit criteria (tolerance thresholds, LP statement tie-outs, sign-off gates) before cutting over.",
-    ],
-    body: [
-      "Switching fund administrators is one of the highest-risk operational events a sponsor can undertake. Without structured transition governance, migrations routinely drift across quarters and strain LP communications.",
-      "A disciplined playbook combines independent RFP scoring, contracted SLA remedies, clean historical data migration, and structured parallel closes—ensuring zero disruption to investors or auditors.",
-    ],
+    id: "uc-15bn-pe-fund",
+    category: "Use Cases",
+    title: "$15bn Private Equity Fund: Operating Model Transformation",
+    date: "October 2026",
+    url: "https://www.continuumaltservices.com/tools-and-tips/ea6005a3-17b9-491a-9d9e-cbbeaf60c5f2",
   },
   {
-    id: "target-operating-model-scale",
-    category: "Operating Model",
-    title: "Designing a Scalable Target Operating Model Ahead of Multi-Fund Expansion",
-    date: "August 2026",
-    readTime: "5 min read",
-    author: "Eric Konigsberg & Stuart Thomson",
-    summary:
-      "How COOs and CFOs evolve from bespoke spreadsheet workflows to institutional platforms ready for flagship fundraises and institutional LP due diligence.",
-    takeaways: [
-      "Map operational bottlenecks across the 6-stage lifecycle (Investments through Reporting & Oversight) before buying new software.",
-      "Separate core strategic oversight (kept in-house) from repeatable processing (standardized or outsourced under SLAs).",
-      "Build modular fund-launch playbooks so new vehicles onboard in weeks rather than months.",
-    ],
-    body: [
-      "Growing sponsors often discover that the operating model that worked for Fund I and Fund II buckles under the weight of co-investments, continuation vehicles, and institutional LP reporting demands.",
-      "A target operating model aligns organizational design, service-provider roles, data architecture, and control matrices into a single blueprint that scales smoothly with fundraising momentum.",
-    ],
+    id: "uc-10bn-private-credit",
+    category: "Use Cases",
+    title: "$10bn Private Credit Fund Transformation",
+    date: "October 2026",
+    url: "https://www.continuumaltservices.com/tools-and-tips/ea6005a3-17b9-491a-9d9e-cbbeaf60c5f2",
   },
   {
-    id: "treasury-borrowing-base",
-    category: "Treasury & NAV",
-    title: "Modernizing Subscription Line & Borrowing-Base Governance for Private Funds",
-    date: "July 2026",
-    readTime: "4 min read",
-    author: "Jim Wilk",
-    summary:
-      "Strengthening liquidity visibility, covenant monitoring, and bank entitlement controls across multi-lender credit facilities.",
-    takeaways: [
-      "Centralize 13-week cash forecasting alongside facility availability and capital-call timing to optimize fund IRR and liquidity buffers.",
-      "Automate borrowing-base eligibility and covenant checks to eliminate manual spreadsheet risk ahead of lender reporting dates.",
-      "Enforce dual-control wire governance and periodic bank-entitlement recertifications across every fund entity.",
-    ],
-    body: [
-      "Higher interest rates and tighter lender scrutiny have elevated treasury from a back-office cash function to a core strategic discipline for private equity and private credit CFOs.",
-      "Modernizing liquidity infrastructure gives leadership real-time visibility into cash, facility headroom, and covenant compliance while hardening operational controls against payment and reporting risk.",
-    ],
+    id: "uc-global-professional-services",
+    category: "Use Cases",
+    title: "Global Professional Services Firm: Private Markets Operating Model Transformation",
+    date: "October 2026",
+    url: "https://www.continuumaltservices.com/tools-and-tips/ea6005a3-17b9-491a-9d9e-cbbeaf60c5f2",
+  },
+  {
+    id: "wp-ai-not-a-bubble",
+    category: "White Papers",
+    title: "AI Is Not a Bubble",
+    date: "January 2026",
+    url: "https://www.continuumaltservices.com/tools-and-tips/a22a114b-12c6-4752-9585-d68677a7201b",
+  },
+  {
+    id: "wp-boutique-vs-larger",
+    category: "White Papers",
+    title: "Boutique vs. Larger Players",
+    date: "January 2026",
+    url: "https://www.continuumaltservices.com/tools-and-tips/a22a114b-12c6-4752-9585-d68677a7201b",
+  },
+  {
+    id: "wp-senior-led",
+    category: "White Papers",
+    title: "Senior-Led Specialist Advisory",
+    date: "January 2026",
+    url: "https://www.continuumaltservices.com/tools-and-tips/a22a114b-12c6-4752-9585-d68677a7201b",
+  },
+  {
+    id: "wp-why-continuum",
+    category: "White Papers",
+    title: "Why Continuum Can Transform Modern Private Markets",
+    date: "January 2026",
+    url: "https://www.continuumaltservices.com/tools-and-tips/a22a114b-12c6-4752-9585-d68677a7201b",
+  },
+  {
+    id: "uc-fund-admin",
+    category: "Use Cases",
+    title: "Fund Administration Use Case",
+    date: "January 2026",
+    url: "https://www.continuumaltservices.com/tools-and-tips/ea6005a3-17b9-491a-9d9e-cbbeaf60c5f2",
+  },
+  {
+    id: "uc-tier1-asset-manager",
+    category: "Use Cases",
+    title: "Outsourced Tier 1 Asset Management Firm: $400 Billion Hybrid Private and Liquid Platform",
+    date: "January 2026",
+    url: "https://www.continuumaltservices.com/tools-and-tips/ea6005a3-17b9-491a-9d9e-cbbeaf60c5f2",
+  },
+  {
+    id: "uc-fintech-private-debt",
+    category: "Use Cases",
+    title: "Outsourced Fintech Service Provider Supporting a $400 Billion Private Debt Firm",
+    date: "January 2026",
+    url: "https://www.continuumaltservices.com/tools-and-tips/ea6005a3-17b9-491a-9d9e-cbbeaf60c5f2",
+  },
+  {
+    id: "uc-25bn-private-credit",
+    category: "Use Cases",
+    title: "$25 Billion Private Credit Firm",
+    date: "January 2026",
+    url: "https://www.continuumaltservices.com/tools-and-tips/ea6005a3-17b9-491a-9d9e-cbbeaf60c5f2",
+  },
+  {
+    id: "uc-fintech-platform",
+    category: "Use Cases",
+    title: "Fintech Outsourced Platform Advisory",
+    date: "January 2026",
+    url: "https://www.continuumaltservices.com/tools-and-tips/ea6005a3-17b9-491a-9d9e-cbbeaf60c5f2",
   },
 ];
 
 const CASE_VIGNETTES = [
   {
     tag: "Private Credit Manager",
-    metric: "40% Faster Close",
+    metric: "Illustrative",
     title: "Accelerated Quarterly NAV Close & Hardened Cash Controls",
     detail:
       "Redesigned administrator oversight, automated daily cash and loan reconciliations, and established borrowing-base governance across a multi-strategy credit platform.",
   },
   {
     tag: "Middle-Market PE Sponsor",
-    metric: "6 Vehicles Migrated",
-    title: "De-Risked Fund Administrator Transition Across 6 Vehicles",
+    metric: "Illustrative",
+    title: "De-Risked Fund Administrator Transition",
     detail:
-      "Led vendor RFP, parallel close governance, and data migration with zero disruption to LP reporting or audit timelines.",
+      "Led vendor RFP, parallel close governance, and data migration.",
   },
   {
     tag: "Alternative Asset Manager",
-    metric: "Golden-Source Data",
+    metric: "Illustrative",
     title: "Enterprise Data & Governed AI Roadmap",
     detail:
       "Unified portfolio, accounting, and treasury data feeds and deployed human-in-the-loop exception management for investor reporting.",
@@ -1968,13 +1957,7 @@ export default function ContinuumRedesignMockup() {
     { id: "insights", label: "Insights" },
   ];
 
-  const insightCategories: InsightCategory[] = [
-    "All",
-    "Automation & AI",
-    "Fund Administration",
-    "Operating Model",
-    "Treasury & NAV",
-  ];
+  const insightCategories: InsightCategory[] = ["All", "White Papers", "Use Cases"];
 
   const filteredInsights =
     insightFilter === "All"
@@ -2596,7 +2579,7 @@ export default function ContinuumRedesignMockup() {
             {/* Representative Outcomes */}
             <section style={{ ...bandPad, backgroundColor: BRAND.white }}>
               <div style={innerStyle}>
-                <div style={eyebrowStyle}>Representative Outcomes</div>
+                <div style={eyebrowStyle}>Illustrative Engagements</div>
                 <h2
                   style={{
                     fontFamily: SERIF,
@@ -2605,7 +2588,7 @@ export default function ContinuumRedesignMockup() {
                     margin: "0 0 24px 0",
                   }}
                 >
-                  Measurable Impact for Institutional Managers
+                  Typical Engagements for Institutional Managers
                 </h2>
                 <div
                   style={{
@@ -2741,7 +2724,7 @@ export default function ContinuumRedesignMockup() {
                         gap: "12px",
                       }}
                     >
-                      <PrincipalAvatar member={member} size={56} />
+                      <PrincipalAvatar member={member} size={84} />
                       <div style={{ minWidth: 0 }}>
                         <div style={{ fontWeight: 700, fontSize: "13.5px", color: BRAND.navy }}>
                           {member.name}
@@ -2788,7 +2771,7 @@ export default function ContinuumRedesignMockup() {
                         margin: 0,
                       }}
                     >
-                      Practitioner Briefs for Private Markets Leaders
+                      White Papers &amp; Use Cases
                     </h2>
                   </div>
                   <button
@@ -2842,7 +2825,7 @@ export default function ContinuumRedesignMockup() {
                             marginBottom: "6px",
                           }}
                         >
-                          {article.category} · {article.readTime}
+                          {article.category} · {article.date}
                         </div>
                         <h3
                           style={{
@@ -2856,11 +2839,11 @@ export default function ContinuumRedesignMockup() {
                           {article.title}
                         </h3>
                         <p style={{ fontSize: "12.5px", color: BRAND.muted, lineHeight: 1.55, margin: 0 }}>
-                          {article.summary}
+                          PDF · Continuum Insights library
                         </p>
                       </div>
                       <div style={{ fontSize: "12px", fontWeight: 600, color: BRAND.blue }}>
-                        Read brief →
+                        View document →
                       </div>
                     </div>
                   ))}
@@ -3645,7 +3628,7 @@ export default function ContinuumRedesignMockup() {
                         gap: "12px",
                       }}
                     >
-                      <PrincipalAvatar member={member} size={56} />
+                      <PrincipalAvatar member={member} size={84} />
                       <div>
                         <div style={{ fontWeight: 700, fontSize: "13.5px", color: BRAND.navy }}>
                           {member.name}
@@ -3672,7 +3655,7 @@ export default function ContinuumRedesignMockup() {
                   alignItems: isMobile ? "flex-start" : "center",
                 }}
               >
-                <PrincipalAvatar member={TEAM_MEMBERS[selectedMemberIdx]} size={112} />
+                <PrincipalAvatar member={TEAM_MEMBERS[selectedMemberIdx]} size={144} />
                 <div>
                   <div style={{ fontSize: "12px", fontWeight: 700, color: BRAND.blue }}>
                     {TEAM_MEMBERS[selectedMemberIdx].role} ·{" "}
@@ -3721,8 +3704,7 @@ export default function ContinuumRedesignMockup() {
                   margin: "0 0 22px 0",
                 }}
               >
-                Practitioner briefs from our senior advisors on fund administration, governed AI,
-                treasury controls, and operating model transformation.
+                White papers and use cases from the Continuum Insights library.
               </p>
 
               <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "24px" }}>
@@ -3803,7 +3785,7 @@ export default function ContinuumRedesignMockup() {
                           {article.title}
                         </div>
                         <div style={{ fontSize: "12px", color: BRAND.muted }}>
-                          {article.author} · {article.readTime}
+                          PDF
                         </div>
                       </button>
                     );
@@ -3831,7 +3813,7 @@ export default function ContinuumRedesignMockup() {
                         marginBottom: "12px",
                       }}
                     >
-                      {activeInsight.category} · {activeInsight.readTime}
+                      {activeInsight.category}
                     </div>
                     <h2
                       style={{
@@ -3853,67 +3835,33 @@ export default function ContinuumRedesignMockup() {
                         borderBottom: `1px solid ${BRAND.border}`,
                       }}
                     >
-                      By <strong style={{ color: BRAND.navy }}>{activeInsight.author}</strong> ·{" "}
-                      {activeInsight.date}
+                      Published {activeInsight.date} · PDF
                     </div>
 
-                    {activeInsight.body.map((para, idx) => (
-                      <p
-                        key={idx}
-                        style={{
-                          fontSize: "14px",
-                          lineHeight: 1.7,
-                          color: BRAND.ink,
-                          margin: "0 0 14px 0",
-                        }}
-                      >
-                        {para}
-                      </p>
-                    ))}
-
-                    <div
+                    <p
                       style={{
-                        backgroundColor: BRAND.white,
-                        border: `1px solid ${BRAND.border}`,
-                        borderLeft: `3px solid ${BRAND.navy}`,
-                        borderRadius: "4px",
-                        padding: "16px",
-                        marginTop: "18px",
+                        fontSize: "14px",
+                        lineHeight: 1.7,
+                        color: BRAND.ink,
+                        margin: "0 0 14px 0",
                       }}
                     >
-                      <div
-                        style={{
-                          fontSize: "11.5px",
-                          fontWeight: 700,
-                          textTransform: "uppercase",
-                          letterSpacing: "0.08em",
-                          color: BRAND.navy,
-                          marginBottom: "8px",
-                        }}
-                      >
-                        Key Executive Takeaways
-                      </div>
-                      <ul
-                        style={{
-                          margin: 0,
-                          paddingLeft: "18px",
-                          fontSize: "13px",
-                          lineHeight: 1.6,
-                          color: BRAND.muted,
-                        }}
-                      >
-                        {activeInsight.takeaways.map((t) => (
-                          <li key={t} style={{ marginBottom: "6px" }}>
-                            {t}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                      This document is published in the Insights library on the current Continuum
+                      site. A short summary can be added here once it is written from the document.
+                    </p>
+                    <a
+                      href={activeInsight.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ fontSize: "13px", fontWeight: 600, color: BRAND.blue }}
+                    >
+                      Open in the Insights library ↗
+                    </a>
 
                     <div style={{ marginTop: "20px" }}>
                       <button
                         onClick={() => {
-                          setFormTopic(activeInsight.category);
+                          setFormTopic(activeInsight.title);
                           navigate("contact");
                         }}
                         style={{
