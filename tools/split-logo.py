@@ -1,34 +1,52 @@
-"""Split public/logo.png into the three arrow pieces used by the intro animation.
+"""Split public/logo.png into the three ribbons used by the intro animation.
 
-Run from the repository root after replacing public/logo.png:
+Run from the repository root after replacing public/logo.png (needs Pillow, numpy, scipy):
     python3 tools/split-logo.py
-Each piece is one third of the hexagon, cut around the centre so that it holds one arrow.
-White is made transparent so the pieces can pass over each other while they move.
+
+The artwork has thin white edges between its shapes. The script finds each separate blue shape,
+then groups the shapes into three ribbons, each ending in one arrow. The name in the centre and
+the soft shadow are left out; they appear when the complete logo fades in over the ribbons.
+White is made transparent so the ribbons can pass over each other while they move.
 """
-import math
 import numpy as np
 from PIL import Image
+from scipy import ndimage as ndi
 
 SRC = "public/logo.png"
-# Angles are measured clockwise from straight up. Each sector holds one arrow.
-SECTORS = {"logo-piece-1.png": (14, 131), "logo-piece-2.png": (131, 266), "logo-piece-3.png": (266, 374)}
-# The name in the centre is left out of the pieces; it fades in once they have met.
-NAME_BOX = (0.24, 0.435, 0.79, 0.555)  # left, top, right, bottom as fractions
+SCALE = 4          # shapes are traced on an enlarged copy for cleaner edges
+THRESHOLD = 185    # darker than this counts as part of a shape
+# One point inside each shape, as fractions of the image (x, y), grouped by ribbon.
+RIBBONS = {
+    "logo-piece-1.png": [(0.21, 0.41), (0.28, 0.73)],                              # left band and up arrow, lower-left band
+    "logo-piece-2.png": [(0.31, 0.23), (0.66, 0.22), (0.70, 0.38), (0.84, 0.50)],  # top fold, top band, down arrow, right fold
+    "logo-piece-3.png": [(0.85, 0.67), (0.60, 0.72), (0.53, 0.89)],                # lower-right band, left arrow, bottom fold
+}
 
 im = Image.open(SRC).convert("RGB")
 w, h = im.size
+big = np.asarray(im.resize((w * SCALE, h * SCALE), Image.LANCZOS)).astype(int)
+labels, _ = ndi.label(big.min(axis=2) < THRESHOLD)
+
+group = np.zeros(labels.shape, dtype=np.uint8)
+for index, points in enumerate(RIBBONS.values(), start=1):
+    for fx, fy in points:
+        label = labels[int(fy * h * SCALE), int(fx * w * SCALE)]
+        if label == 0:
+            raise SystemExit(f"No shape found at {fx}, {fy}; adjust RIBBONS for this artwork")
+        group[labels == label] = index
+
+# Give each shape its soft edge: nearby light pixels join the closest ribbon.
+distance, (near_y, near_x) = ndi.distance_transform_edt(group == 0, return_indices=True)
+nearest = group[near_y, near_x]
+grown = np.where(distance <= 1.6 * SCALE, nearest, 0)
+
 rgb = np.asarray(im).astype(np.float64)
 alpha = 1.0 - rgb.min(axis=2) / 255.0
 safe = np.where(alpha > 0, alpha, 1.0)[..., None]
 colour = np.clip((rgb - (1.0 - alpha[..., None]) * 255.0) / safe, 0, 255)
 
-ys, xs = np.mgrid[0:h, 0:w]
-angle = (np.degrees(np.arctan2(xs - (w - 1) / 2, -(ys - (h - 1) / 2))) + 360) % 360
-in_name = (xs >= NAME_BOX[0] * w) & (xs <= NAME_BOX[2] * w) & (ys >= NAME_BOX[1] * h) & (ys <= NAME_BOX[3] * h)
-
-for name, (start, end) in SECTORS.items():
-    a = np.where(angle < start, angle + 360, angle) if end > 360 else angle
-    keep = (a >= start) & (a < end) & ~in_name
-    out = np.dstack([colour, np.where(keep, alpha, 0) * 255]).round().astype(np.uint8)
+for index, name in enumerate(RIBBONS, start=1):
+    share = (grown == index).reshape(h, SCALE, w, SCALE).mean(axis=(1, 3))
+    out = np.dstack([colour, alpha * share * 255]).round().astype(np.uint8)
     Image.fromarray(out, "RGBA").save(f"public/{name}")
-    print(name, int(keep.sum()), "pixels")
+    print(name, "covers", round(float(share.mean()) * 100, 1), "% of the image")
