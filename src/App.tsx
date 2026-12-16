@@ -1651,6 +1651,14 @@ function FourPillarsVisual({
 }
 
 /** Dedicated Governed AI & Automation Workflow Schematic for Advisory Services -> Automation & AI */
+/* The technology cycle as text, for small screens where the diagram is too small to read. */
+const TECH_CYCLE: [string, string][] = [
+  ["DECIDE", "Smarter decisions with AI insights"],
+  ["INTEGRATE", "Unify systems and data"],
+  ["ACT", "Automate and execute with confidence"],
+  ["MEASURE", "Monitor, learn, and continuously improve"],
+];
+
 function TechLoopVisual() {
   const steps = [
     { x: 260, y: 40, title: "DECIDE", sub: ["Smarter decisions", "with AI insights"] },
@@ -1956,7 +1964,19 @@ export default function ContinuumRedesignMockup() {
   const [formMessage, setFormMessage] = useState("");
   const [formSubmitted, setFormSubmitted] = useState(false);
 
-  const isMobile = viewport === "mobile";
+  // Small screens always get the mobile layout; the preview toggle is only for wider screens.
+  const [narrowScreen, setNarrowScreen] = useState<boolean>(
+    () => typeof window !== "undefined" && window.matchMedia("(max-width: 760px)").matches,
+  );
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 760px)");
+    const update = () => setNarrowScreen(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  const isMobile = narrowScreen || viewport === "mobile";
 
   const navigate = (next: PageId, serviceId?: string) => {
     setPage(next);
@@ -2111,36 +2131,40 @@ export default function ContinuumRedesignMockup() {
             >
               Replay Intro
             </button>
-            <button
-              onClick={() => setViewport("desktop")}
-              style={{
-                padding: "5px 10px",
-                fontSize: "12px",
-                fontWeight: 600,
-                borderRadius: "4px",
-                border: `1px solid ${viewport === "desktop" ? BRAND.blue : "#334155"}`,
-                backgroundColor: viewport === "desktop" ? BRAND.blue : "transparent",
-                color: BRAND.white,
-                cursor: "pointer",
-              }}
-            >
-              Desktop
-            </button>
-            <button
-              onClick={() => setViewport("mobile")}
-              style={{
-                padding: "5px 10px",
-                fontSize: "12px",
-                fontWeight: 600,
-                borderRadius: "4px",
-                border: `1px solid ${viewport === "mobile" ? BRAND.blue : "#334155"}`,
-                backgroundColor: viewport === "mobile" ? BRAND.blue : "transparent",
-                color: BRAND.white,
-                cursor: "pointer",
-              }}
-            >
-              Mobile (390px)
-            </button>
+            {!narrowScreen && (
+              <>
+              <button
+                onClick={() => setViewport("desktop")}
+                style={{
+                  padding: "5px 10px",
+                  fontSize: "12px",
+                  fontWeight: 600,
+                  borderRadius: "4px",
+                  border: `1px solid ${viewport === "desktop" ? BRAND.blue : "#334155"}`,
+                  backgroundColor: viewport === "desktop" ? BRAND.blue : "transparent",
+                  color: BRAND.white,
+                  cursor: "pointer",
+                }}
+              >
+                Desktop
+              </button>
+              <button
+                onClick={() => setViewport("mobile")}
+                style={{
+                  padding: "5px 10px",
+                  fontSize: "12px",
+                  fontWeight: 600,
+                  borderRadius: "4px",
+                  border: `1px solid ${viewport === "mobile" ? BRAND.blue : "#334155"}`,
+                  backgroundColor: viewport === "mobile" ? BRAND.blue : "transparent",
+                  color: BRAND.white,
+                  cursor: "pointer",
+                }}
+              >
+                Mobile (390px)
+              </button>
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -2474,7 +2498,7 @@ export default function ContinuumRedesignMockup() {
                   }}
                 >
                   <div>
-                    <div style={eyebrowStyle}>Core Capabilities</div>
+                    <div style={eyebrowStyle}>Advisory Services</div>
                     <h2
                       style={{
                         fontFamily: SERIF,
@@ -2483,7 +2507,7 @@ export default function ContinuumRedesignMockup() {
                         margin: 0,
                       }}
                     >
-                      Across the Private Markets Operating Platform
+                      Six Core Capabilities
                     </h2>
                   </div>
                   <button
@@ -3168,7 +3192,38 @@ export default function ContinuumRedesignMockup() {
 
                   {activeService.id === "technology-data" && (
                     <div style={{ marginTop: "12px" }}>
-                      <TechLoopVisual />
+                      {isMobile ? (
+                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
+                          {TECH_CYCLE.map(([title, text]) => (
+                            <div
+                              key={title}
+                              style={{
+                                backgroundColor: BRAND.white,
+                                border: `1px solid ${BRAND.navy}`,
+                                borderRadius: "4px",
+                                padding: "12px",
+                              }}
+                            >
+                              <div
+                                style={{
+                                  fontSize: "12px",
+                                  fontWeight: 700,
+                                  letterSpacing: "0.06em",
+                                  color: BRAND.navy,
+                                  marginBottom: "4px",
+                                }}
+                              >
+                                {title}
+                              </div>
+                              <div style={{ fontSize: "12.5px", lineHeight: 1.5, color: BRAND.muted }}>
+                                {text}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <TechLoopVisual />
+                      )}
                     </div>
                   )}
 
@@ -3193,6 +3248,13 @@ export default function ContinuumRedesignMockup() {
                           borderTop: `2px solid ${BRAND.blue}`,
                           borderRadius: "4px",
                           padding: "16px",
+                          gridColumn:
+                            !isMobile &&
+                            activeService.caps.length % 3 !== 0 &&
+                            activeService.caps.length % 2 === 1 &&
+                            idx === activeService.caps.length - 1
+                              ? "1 / -1"
+                              : undefined,
                         }}
                       >
                         <div
@@ -3427,7 +3489,8 @@ export default function ContinuumRedesignMockup() {
                     One network. More solutions. Better outcomes.
                   </div>
                 </div>
-                <PartnerEcosystemVisual />
+                {/* The seven categories are listed below, so the diagram is left out on small screens. */}
+                {!isMobile && <PartnerEcosystemVisual />}
               </div>
 
               <div
