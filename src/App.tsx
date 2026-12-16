@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from "react";
 
-type PageId = "home" | "services" | "approach" | "partnerships" | "team" | "insights" | "contact";
+type PageId = "home" | "services" | "partnerships" | "team" | "insights" | "contact";
 type ViewportMode = "desktop" | "mobile";
 type PillarKey = "data" | "processes" | "technology" | "people";
 type InsightCategory = "All" | "White Papers" | "Use Cases";
@@ -33,196 +33,577 @@ const SANS = 'Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", R
 const LINKEDIN_URL = "https://www.linkedin.com/company/continuum-alternative-services-llc";
 const EMAIL_ADDRESS = "info@continuumaltservices.com";
 
-interface Capability {
-  num: string;
-  id: string;
+interface ServiceCapability {
   title: string;
-  summary: string;
-  outcomes: string[];
-  deliverables: string[];
+  desc?: string;
+  bullets: string[];
 }
 
-const CAPABILITIES: Capability[] = [
+interface Service {
+  id: string;
+  num: string;
+  title: string;
+  fullTitle?: string;
+  headline: string;
+  intro: string[];
+  benefits?: [string, string][];
+  capsHeading: string;
+  caps: ServiceCapability[];
+  processHeading?: string;
+  process?: [string, string][];
+  value?: string[];
+}
+
+/* The seven advisory services on continuumaltservices.com, transcribed from its service pages. */
+const SERVICES: Service[] = [
   {
-    num: "01",
-    id: "operating-model",
-    title: "Operating Model Transformation",
-    summary:
-      "Design and implement scalable target operating models across accounting, investment operations, treasury, technology, and data.",
-    outcomes: [
-      "Clear ownership across internal teams and third-party administrators",
-      "Institutional governance and documented control frameworks",
-      "Scalable workflows built for multi-fund and strategy growth",
+    "id": "ai-automation",
+    "num": "01",
+    "title": "AI Modernization",
+    "headline": "Transforming Operations. Strengthening Controls. Enabling Scale.",
+    "intro": [
+      "We help private equity, private credit, and alternative investment managers identify, prioritize, and implement practical AI and automation solutions across their operating platforms.",
+      "Our approach combines deep industry expertise with technology, data, and AI capabilities to reduce manual effort, strengthen governance, and enable more scalable, efficient, and institutional-grade operations."
     ],
-    deliverables: [
-      "Current-state diagnostic & target operating model blueprint",
-      "Middle/back-office workflow redesign & RACI matrix",
-      "Implementation roadmap & executive PMO oversight",
-    ],
+    "capsHeading": "Our AI Advisory Services",
+    "caps": [
+      {
+        "title": "AI Readiness & Opportunity Assessment",
+        "desc": "Evaluate your operating model, data readiness, and technology environment to identify and prioritize high-value AI use cases with a clear roadmap.",
+        "bullets": [
+          "Current-state process and data assessment",
+          "High-value use case identification",
+          "Business impact and ROI analysis",
+          "Prioritized implementation roadmap"
+        ]
+      },
+      {
+        "title": "Intelligent Automation & Exception Management",
+        "desc": "Design and implement AI-enabled workflows to automate manual processes, reduce breaks, and enable exception-based oversight across key operating functions.",
+        "bullets": [
+          "NAV and accounting exception processing",
+          "Reconciliation and data validation",
+          "Treasury and cash workflows",
+          "Investment and loan lifecycle events",
+          "Investor reporting automation"
+        ]
+      },
+      {
+        "title": "Data Governance & AI Infrastructure",
+        "desc": "Assess and strengthen data quality, integration architecture, and governance to support reliable and scalable AI solutions across the enterprise.",
+        "bullets": [
+          "Data quality and lineage assessment",
+          "Integration architecture (APIs, systems, custodians, banks)",
+          "Reference data and security master governance",
+          "Data warehouse and analytics design"
+        ]
+      },
+      {
+        "title": "AI Governance, Risk & Controls",
+        "desc": "Establish frameworks, controls, and oversight to ensure auditability, regulatory alignment, and responsible use of AI in private markets environments.",
+        "bullets": [
+          "Use case risk assessment",
+          "Control framework and approval processes",
+          "Model validation and audit trails",
+          "Human-in-the-loop oversight",
+          "Regulatory and LP considerations"
+        ]
+      },
+      {
+        "title": "Implementation & Integration Oversight",
+        "desc": "Support solution selection, implementation planning, and integration to ensure successful adoption and measurable outcomes.",
+        "bullets": [
+          "Vendor and solution evaluation",
+          "Implementation planning and project management",
+          "System integration and testing",
+          "Change management and adoption",
+          "Ongoing optimization and support"
+        ]
+      }
+    ]
   },
   {
-    num: "02",
-    id: "fund-accounting",
-    title: "Fund Accounting & NAV",
-    summary:
-      "Optimize NAV close, financial reporting, post-NAV workflows, and accounting controls with stronger administrator oversight and audit remediation support.",
-    outcomes: [
-      "Faster, more predictable monthly and quarterly NAV close cycles",
-      "Audit-ready valuation, fee, and waterfall validation with workpaper standardization",
-      "Reduced reconciliation breaks across custodians and admins",
+    "id": "fund-admin",
+    "num": "02",
+    "title": "Fund Administration",
+    "headline": "Accurate Data. Reliable Reporting. Institutional Confidence.",
+    "intro": [
+      "We help private equity and private credit firms strengthen fund administration operations to deliver accurate NAVs, timely reporting, and investor-ready information across complex fund structures."
     ],
-    deliverables: [
-      "Close calendar compression, control checklists & workpaper standardization",
-      "Post-NAV workflow design (reporting & analytics) and waterfall validation",
-      "Audit remediation support, LP financial reporting & audit readiness playbooks",
+    "benefits": [
+      [
+        "Stronger Controls",
+        "Reduce risk and improve accuracy."
+      ],
+      [
+        "Timely Reporting",
+        "Meeting investor expectations."
+      ],
+      [
+        "Institutional Readiness",
+        "Built for LPs, auditors and ICs."
+      ],
+      [
+        "Operational Efficiency",
+        "Streamlined workflows and technology."
+      ]
     ],
+    "capsHeading": "Core Capabilities",
+    "caps": [
+      {
+        "title": "NAV & Valuation Oversight",
+        "bullets": [
+          "NAV cycle redesign and close optimization",
+          "Valuation governance and price validation",
+          "Model sourcing and signoff workflows",
+          "Complex fund structure support"
+        ]
+      },
+      {
+        "title": "Fund Accounting & Close Management",
+        "bullets": [
+          "Close calendar engineering",
+          "Workpaper standardization",
+          "Fee and waterfall validation",
+          "Multi-entity and multi-strategy structures",
+          "Audit readiness and support"
+        ]
+      },
+      {
+        "title": "Reporting & Disclosures",
+        "bullets": [
+          "Investor reporting and capital activity statements",
+          "Regulatory and LP disclosures",
+          "Data quality and control frameworks",
+          "Timely, accurate and consistent deliverables"
+        ]
+      },
+      {
+        "title": "Reconciliation & Data Integrity",
+        "bullets": [
+          "Reconciliation architecture design",
+          "Exception management workflows",
+          "Break analysis and resolution",
+          "Data governance and integrity checks"
+        ]
+      },
+      {
+        "title": "Administrator & Vendor Oversight",
+        "bullets": [
+          "RFP and vendor selection support",
+          "SLA design and performance monitoring",
+          "Operational risk assessment",
+          "Transition and onboarding management"
+        ]
+      }
+    ]
   },
   {
-    num: "03",
-    id: "treasury",
-    title: "Treasury & Liquidity",
-    summary:
-      "Modernize cash forecasting, liquidity management, credit-facility workflows, and banking infrastructure.",
-    outcomes: [
-      "Real-time visibility into fund-level cash and liquidity runway",
-      "Controlled borrowing-base and covenant compliance monitoring",
-      "Hardened bank entitlements and cash movement controls",
+    "id": "treasury",
+    "num": "03",
+    "title": "Treasury",
+    "headline": "Strategic Treasury. Optimized Liquidity.",
+    "intro": [
+      "We help private equity and private credit firms build treasury operations that improve visibility, strengthen controls, and maximize liquidity across complex multi-entity structures.",
+      "From cash forecasting and bank architecture to facility management and covenant monitoring, we bring deep expertise and proven systems to help you deploy capital with confidence."
     ],
-    deliverables: [
-      "13-week & multi-quarter cash forecasting architecture",
-      "Subscription line & credit-facility operating workflows",
-      "Bank connectivity, entitlement governance & wire controls",
-    ],
+    "capsHeading": "Core Capabilities",
+    "caps": [
+      {
+        "title": "Cash Forecasting & Liquidity Planning",
+        "bullets": [
+          "Build accurate cash flow models and liquidity scenarios",
+          "Support capital deployment and investor obligations",
+          "Stress test liquidity under multiple scenarios"
+        ]
+      },
+      {
+        "title": "Bank Architecture & Account Structure",
+        "bullets": [
+          "Design optimal banking structures with strong controls",
+          "Segregation, entitlement and governance",
+          "Multi-entity and multi-currency management"
+        ]
+      },
+      {
+        "title": "Credit Facility Management",
+        "bullets": [
+          "Oversee sub/NAV facilities, borrowing base calculations",
+          "Covenant monitoring and compliance",
+          "Lender reporting and relationship management"
+        ]
+      },
+      {
+        "title": "Treasury Operations & Controls",
+        "bullets": [
+          "Strengthen day-to-day operations and cash controls",
+          "Payments, approvals and SoD",
+          "Exception management and audit readiness"
+        ]
+      },
+      {
+        "title": "Liquidity & Covenant Monitoring",
+        "bullets": [
+          "Monitor leverage, covenants and liquidity metrics",
+          "Design reporting frameworks",
+          "Early warning indicators and scenario analysis"
+        ]
+      },
+      {
+        "title": "Systems & Technology Enablement",
+        "bullets": [
+          "Evaluate and implement treasury systems (Hazeltree, Kyriba, GTreasury, Trovata)",
+          "Integration and automation",
+          "Data quality and governance"
+        ]
+      }
+    ]
   },
   {
-    num: "04",
-    id: "technology-data",
-    title: "Technology & Data",
-    summary:
-      "Assess and modernize the technology architecture supporting the investment platform, post-NAV reporting workflows, integrations, and enterprise data strategy.",
-    outcomes: [
-      "Unified golden-source data across portfolio, accounting, and LP reporting",
-      "Vendor-agnostic system selection with clear ROI",
-      "Elimination of brittle spreadsheet-driven handoffs",
+    "id": "fund-accounting",
+    "num": "04",
+    "title": "Accounting & Operations",
+    "headline": "Operational Excellence.",
+    "intro": [
+      "We partner with private markets firms to modernize accounting and operations from end to end, delivering accurate NAVs, timely reporting, and scalable processes across complex fund structures.",
+      "By combining deep domain expertise with technology and AI-enabled automation, we help you strengthen controls, improve efficiency, and drive institutional confidence at every step of the lifecycle."
     ],
-    deliverables: [
-      "Platform architecture, data lineage & post-NAV workflow design",
-      "RFP management & vendor evaluation (GL, loan, portfolio systems)",
-      "API integration, workpaper standardization & enterprise data blueprint",
-    ],
+    "capsHeading": "Core Capabilities",
+    "caps": [
+      {
+        "title": "Fund Accounting & NAV Oversight",
+        "desc": "Accurate NAVs across PE, credit, hedge and GP structures, with robust close calendars and controls.",
+        "bullets": []
+      },
+      {
+        "title": "End-to-End Operations",
+        "desc": "Full lifecycle support from trade capture to treasury, accounting and investor reporting, with scalable processes.",
+        "bullets": []
+      },
+      {
+        "title": "Financial Reporting & Disclosures",
+        "desc": "Timely, accurate financial statements and investor reporting, regulatory filings and DDQs.",
+        "bullets": []
+      },
+      {
+        "title": "Valuation & Pricing Oversight",
+        "desc": "Strengthen valuation governance and price validation with model oversight and independent challenge.",
+        "bullets": []
+      },
+      {
+        "title": "Reconciliation & Data Integrity",
+        "desc": "Design robust reconciliation frameworks, exception management, and data quality and integrity controls.",
+        "bullets": []
+      },
+      {
+        "title": "Process Automation & AI Enablement",
+        "desc": "Leverage automation and AI to eliminate manual work, integrate systems (e.g., Hazeltree, Kyriba, GTreasury) and improve data quality.",
+        "bullets": []
+      }
+    ]
   },
   {
-    num: "05",
-    id: "fund-admin",
-    title: "Fund Administration & Oversight",
-    summary:
-      "Support administrator selection, transition, and ongoing governance with measurable SLAs and performance metrics.",
-    outcomes: [
-      "De-risked administrator onboarding and parallel-run transitions",
-      "Objective KPI/SLA scorecards holding service providers accountable",
-      "Clear delineation between shadow accounting and oversight",
+    "id": "technology-data",
+    "num": "05",
+    "title": "Technology",
+    "headline": "Technology Thinks Ahead. Insight That Drives Value.",
+    "intro": [
+      "We design intelligent, integrated technology ecosystems that streamline operations, strengthen controls, and unlock the power of data and AI to drive smarter decisions and better outcomes.",
+      "From system strategy and integration to automation and analytics, we help private markets firms modernize technology to support scale, efficiency, and long-term value."
     ],
-    deliverables: [
-      "Administrator RFP, scoring model & contract negotiation support",
-      "Transition playbook, data migration & parallel close governance",
-      "Ongoing oversight operating model & quarterly service reviews",
+    "capsHeading": "Core Capabilities",
+    "caps": [
+      {
+        "title": "AI-Driven Intelligence",
+        "bullets": [
+          "Transform data into actionable insights with predictive analytics and AI.",
+          "Enhance decision-making across investment and operational workflows."
+        ]
+      },
+      {
+        "title": "Seamless Integration",
+        "bullets": [
+          "Connect systems across operations, treasury, accounting, and reporting.",
+          "Design scalable integrations with data accuracy and security."
+        ]
+      },
+      {
+        "title": "Data Excellence",
+        "bullets": [
+          "Establish a trusted, governed data foundation for better decisions.",
+          "Improve data quality, lineage, and access across platforms and entities."
+        ]
+      },
+      {
+        "title": "Automation That Delivers",
+        "bullets": [
+          "Eliminate manual work, reduce errors, and increase operational speed.",
+          "Automate core processes with standard controls and auditability."
+        ]
+      },
+      {
+        "title": "Platforms Built to Scale",
+        "bullets": [
+          "Deploy flexible, modern technology that adapts as you grow.",
+          "Support multi-entity, multi-asset, and global operations."
+        ]
+      }
     ],
+    "processHeading": "Our Process: From Strategy to Impact",
+    "process": [
+      [
+        "Discover",
+        "Assess current state, business objectives, and technology priorities."
+      ],
+      [
+        "Design",
+        "Develop a tailored technology strategy and operating model."
+      ],
+      [
+        "Build",
+        "Implement and integrate systems, data, and automation with precision."
+      ],
+      [
+        "Enable",
+        "Optimize workflows, controls, and user adoption."
+      ],
+      [
+        "Monitor",
+        "Track performance, data quality, and operational impact."
+      ],
+      [
+        "Deliver Value",
+        "Drive efficiency, better decisions, and scalable growth."
+      ]
+    ],
+    "value": [
+      "Smarter, data-driven decision-making",
+      "End-to-end system integration",
+      "Greater operational efficiency and cost savings",
+      "Stronger controls and data governance",
+      "Improved data quality and transparency",
+      "Scalable technology that grows with you",
+      "Increased confidence and long-term value"
+    ]
   },
   {
-    num: "06",
-    id: "ai-automation",
-    title: "Automation & AI",
-    summary:
-      "Identify and implement practical, governed AI and automation across data ingestion, reconciliations, and exception management.",
-    outcomes: [
-      "Reduced manual effort across NAV, cash, and loan lifecycle events",
-      "Human-in-the-loop controls aligned with LP and regulatory expectations",
-      "Prioritized use cases tied to measurable operational ROI",
+    "id": "operating-model",
+    "num": "06",
+    "title": "Middle/Back Office",
+    "fullTitle": "Middle/Back Office Operating Model & Institutional Readiness",
+    "headline": "Building Institutional Infrastructure. Enabling Scalable Growth.",
+    "intro": [
+      "We design and optimize middle and back office operating models that bring structure, control, and scalability to private markets platforms.",
+      "Our work strengthens governance, streamlines workflows, enhances data and reporting, and prepares organizations for institutional growth, investor scrutiny, and operational complexity."
     ],
-    deliverables: [
-      "AI readiness & high-value use-case opportunity assessment",
-      "Exception-based reconciliation & document ingestion workflows",
-      "AI governance, audit trail & model risk control framework",
+    "capsHeading": "Our Framework Is Built on Six Core Pillars",
+    "caps": [
+      {
+        "title": "Operating Model Design",
+        "bullets": [
+          "Design future state workflows across middle and back office functions aligned to strategy and scale.",
+          "Define operating model, processes, and success metrics."
+        ]
+      },
+      {
+        "title": "Governance & Controls",
+        "bullets": [
+          "Build robust control frameworks, approval matrices, SoD models, and exception management processes.",
+          "Enhance compliance and audit readiness."
+        ]
+      },
+      {
+        "title": "Data & Reporting",
+        "bullets": [
+          "Enhance data architecture, reporting, and KPIs to improve visibility, accuracy, and decision-making.",
+          "Implement data standardization and governance."
+        ]
+      },
+      {
+        "title": "Organizational Readiness",
+        "bullets": [
+          "Assess team structure, roles, and capabilities to support growth and institutional expectations.",
+          "Define talent, operating procedures, and change management plans."
+        ]
+      },
+      {
+        "title": "Scalability & Efficiency",
+        "bullets": [
+          "Optimize processes, eliminate friction, and implement automation to drive efficiency and scalability.",
+          "Leverage technology to support multi-entity and multi-asset growth."
+        ]
+      },
+      {
+        "title": "Institutional Readiness",
+        "bullets": [
+          "Prepare for audits, LP due diligence, and regulatory expectations.",
+          "Strengthen documentation, controls, and consistency across the platform."
+        ]
+      }
     ],
+    "processHeading": "Our Process: From Design to Institutional Excellence",
+    "process": [
+      [
+        "Assess",
+        "Evaluate current state across people, processes, systems, data, and controls."
+      ],
+      [
+        "Define",
+        "Define future state operating model, governance structure, and success metrics."
+      ],
+      [
+        "Design",
+        "Develop workflows, control frameworks, reporting structures, and role accountabilities."
+      ],
+      [
+        "Implement",
+        "Execute in phases with clear change management and stakeholder alignment."
+      ],
+      [
+        "Measure",
+        "Track KPIs, monitor control effectiveness, and drive continuous improvement."
+      ],
+      [
+        "Sustain",
+        "Embed best practices, reinforce governance, and evolve with your platform as you scale."
+      ]
+    ],
+    "value": [
+      "Institutional-grade operating models",
+      "Stronger governance and controls",
+      "Improved scalability and efficiency",
+      "Enhanced data and reporting",
+      "Readiness for growth and scrutiny",
+      "Greater operational consistency and confidence"
+    ]
   },
   {
-    num: "07",
-    id: "investment-diligence",
-    title: "Investment & Operating Diligence",
-    summary:
-      "Independent, operator-led due diligence for private equity deals across operating platforms, service providers, and financing structures.",
-    outcomes: [
-      "Clear visibility into pre-close operating risk, leverage, and scalability",
-      "Objective trade finance and working capital structure review",
-      "End-to-end credit facility lifecycle evaluation prior to commitment",
+    "id": "investment-diligence",
+    "num": "07",
+    "title": "Investment & Operating Diligence",
+    "headline": "Clarity. Confidence. Control.",
+    "intro": [
+      "Our Investment & Operating Diligence gives private equity sponsors, investors, and deal teams a clear, independent view of operational quality, scalability, and risk across the full investment lifecycle.",
+      "We combine deep practitioner expertise with a structured, repeatable framework to evaluate operating models, technology, people, controls, treasury, and financial infrastructure, so you can make smarter, de-risked investment decisions."
     ],
-    deliverables: [
-      "Operating platform, service-provider & financing structure assessment",
-      "Trade finance, working capital & credit facility lifecycle review",
-      "Investment/Operating Committee–ready due diligence narratives and risk assessments",
+    "capsHeading": "Our Diligence Covers Eight Critical Dimensions",
+    "caps": [
+      {
+        "title": "Operating Model",
+        "desc": "Evaluate structure, governance, workflow efficiency, and operating scalability.",
+        "bullets": []
+      },
+      {
+        "title": "Fund Accounting & NAV",
+        "desc": "Assess NAV processes, controls, valuation oversight, and financial reporting quality.",
+        "bullets": []
+      },
+      {
+        "title": "Treasury & Liquidity",
+        "desc": "Review cash management, forecasting, bank architecture, and liquidity governance.",
+        "bullets": []
+      },
+      {
+        "title": "Credit Facility Management",
+        "desc": "Evaluate facility structures, covenants, borrowing base processes, and compliance.",
+        "bullets": []
+      },
+      {
+        "title": "Technology & Data",
+        "desc": "Assess systems, integrations, data quality, and technology roadmap and risk.",
+        "bullets": []
+      },
+      {
+        "title": "Risk & Controls",
+        "desc": "Assess control environment, SoD, access, exception management, and risk.",
+        "bullets": []
+      },
+      {
+        "title": "People & Organization",
+        "desc": "Evaluate team structure, capabilities, and scalability for future growth.",
+        "bullets": []
+      },
+      {
+        "title": "Admin & Third Parties",
+        "desc": "Review administration vendor performance, SLAs, and reconciliation integrity.",
+        "bullets": []
+      }
     ],
-  },
-  {
-    num: "08",
-    id: "specialty-finance",
-    title: "Specialty Finance Advisory",
-    summary:
-      "Design and evaluate accounts receivable finance, supply chain finance, and working capital programs integrated with treasury and operational controls.",
-    outcomes: [
-      "Improved liquidity and cash conversion through DSO and DPO optimization",
-      "Disciplined risk, eligibility, and concentration oversight",
-      "Seamless alignment between specialty finance programs and treasury controls",
+    "processHeading": "Our Diligence Process: Structured. Thorough. Actionable.",
+    "process": [
+      [
+        "Kickoff & Scope",
+        "Align on objectives, investment thesis, and key diligence focus areas."
+      ],
+      [
+        "Data Request",
+        "Provide targeted diligence requests tailored to the opportunity and platform."
+      ],
+      [
+        "Analyze & Evaluate",
+        "Deep-dive analysis across eight dimensions using proven frameworks and benchmarks."
+      ],
+      [
+        "Risk & Opportunity",
+        "Identify key risks, control gaps, and operational opportunities."
+      ],
+      [
+        "Insights & Report",
+        "Deliver clear findings, prioritized recommendations, and risk ratings."
+      ],
+      [
+        "Support Decision",
+        "Provide Q&A, IC-ready narratives, and ongoing diligence support."
+      ]
     ],
-    deliverables: [
-      "Accounts receivable finance (true-sale, non-recourse) program evaluation",
-      "Supply chain finance program design & DSO/DPO optimization roadmap",
-      "Risk, eligibility & concentration analysis integrated with treasury and controls",
-    ],
-  },
+    "value": [
+      "Independent, practitioner-led insight",
+      "Reduced operational and execution risk",
+      "Stronger negotiation leverage",
+      "Actionable recommendations",
+      "Confidence to move forward"
+    ]
+  }
 ];
 
-const CORE_VALUES = [
+/* The six core capabilities on the current homepage; each links to the matching service. */
+const HOME_CAPABILITIES: { id: string; num: string; title: string; summary: string }[] = [
   {
-    title: "Independence",
-    detail: "Non-biased assessments free from vendor, administrator, or product conflicts.",
+    "id": "operating-model",
+    "num": "01",
+    "title": "Operating Model Transformation",
+    "summary": "Design and implement scalable target operating models across accounting, investment operations, treasury, technology and data. Align workflows, governance, organizational responsibilities and third-party providers."
   },
   {
-    title: "Institutional Rigor",
-    detail: "Standards aligned with Investment Committees, LPs, auditors, and regulators.",
+    "id": "fund-accounting",
+    "num": "02",
+    "title": "Fund Accounting & NAV",
+    "summary": "Optimize NAV close, financial reporting and accounting workflows. Strengthen administrator oversight, reconciliations, valuation controls, fee and waterfall validation, and exception management."
   },
   {
-    title: "Operational Depth",
-    detail: "First-hand operating experience across private equity and private credit platforms.",
+    "id": "treasury",
+    "num": "03",
+    "title": "Treasury & Liquidity",
+    "summary": "Modernize cash forecasting, liquidity management and banking infrastructure. Design credit-facility workflows, borrowing-base and covenant monitoring, bank entitlements and cash controls."
   },
   {
-    title: "Focused Execution",
-    detail: "Speed to insight paired with practical, hands-on implementation.",
+    "id": "technology-data",
+    "num": "04",
+    "title": "Technology & Data",
+    "summary": "Assess and modernize the technology architecture supporting the investment platform. Evaluate platforms, integrations, data flows, reporting environments and enterprise data strategy."
   },
   {
-    title: "Outcome Orientation",
-    detail: "Measurable improvements in performance, control, and institutional scalability.",
-  },
-];
-
-const ENGAGEMENT_MODELS = [
-  {
-    label: "Model 01",
-    title: "Discovery",
-    detail:
-      "Targeted diagnostic engagements to surface operating risk, control gaps, and a defined scope for deeper execution.",
+    "id": "fund-admin",
+    "num": "05",
+    "title": "Fund Administration & Oversight",
+    "summary": "Support administrator selection, transition and governance. Establish SLAs, operating controls, oversight frameworks, performance metrics and scalable service-provider models."
   },
   {
-    label: "Model 02",
-    title: "Project-Based",
-    detail:
-      "Focused, milestone-driven delivery across diligence, administrator transitions, close acceleration, or technology modernization.",
-  },
-  {
-    label: "Model 03",
-    title: "Ongoing Advisory",
-    detail:
-      "Sustained senior practitioner counsel and governance oversight as AUM, fund structures, and platform complexity grow.",
-  },
+    "id": "ai-automation",
+    "num": "06",
+    "title": "Automation & AI",
+    "summary": "Identify opportunities to automate data ingestion, reconciliations, validation and exception management while integrating AI into controlled private-markets operating processes."
+  }
 ];
 
 const FOUR_PILLARS: Record<
@@ -231,91 +612,37 @@ const FOUR_PILLARS: Record<
 > = {
   data: {
     label: "Data",
-    headline: "Golden-Source Data & Lineage",
+    headline: "Governance & Infrastructure",
     detail:
-      "Establish governed, reconciled data pipelines across custodians, fund administrators, loan systems, and LP reporting.",
+      "Data quality and lineage, integration architecture, and reference data and security master governance.",
   },
   processes: {
     label: "Processes",
-    headline: "Controlled, Exception-Based Workflows",
+    headline: "Workflows & Controls",
     detail:
-      "Standardize NAV close, treasury, cash, and investment lifecycle processes with clear accountability and audit trails.",
+      "Future state workflows, control frameworks, and exception management across middle and back office functions.",
   },
   technology: {
     label: "Technology",
-    headline: "Modern, Integrated Architecture",
+    headline: "Integration & Automation",
     detail:
-      "Align accounting, portfolio, treasury, and reporting platforms through clean APIs without vendor lock-in.",
+      "Connected systems across operations, treasury, accounting, and reporting, with core processes automated.",
   },
   people: {
     label: "People",
-    headline: "Senior Governance & Operating Ownership",
+    headline: "Organizational Readiness",
     detail:
-      "Clarify roles between internal finance/ops teams and external service providers so institutional knowledge scales.",
+      "Team structure, roles, and capabilities to support growth and institutional expectations.",
   },
 };
 
 const PLATFORM_STAGES = [
-  { step: "01", label: "Investments", detail: "Deal & loan lifecycle capture" },
-  { step: "02", label: "Operations", detail: "Trade, middle & back-office workflows" },
-  { step: "03", label: "Treasury", detail: "Cash, facilities & liquidity controls" },
-  { step: "04", label: "Accounting & NAV", detail: "Close, valuations & waterfalls" },
-  { step: "05", label: "Data & Technology", detail: "Integrations, golden source & AI" },
-  { step: "06", label: "Reporting & Oversight", detail: "LP reporting & admin governance" },
-];
-
-const APPROACH_PHASES = [
-  {
-    phase: "Phase 01",
-    shorthand: "Diagnose",
-    title: "Diagnostic & Target Operating Model",
-    duration: "Discovery & Alignment",
-    description:
-      "Rapid, senior-led assessment of current workflows, controls, service providers, and data architecture to pinpoint operational bottlenecks and risk.",
-    bullets: [
-      "Stakeholder interviews across CFO, COO, and investment teams",
-      "End-to-end process, control, and technology gap analysis",
-      "Prioritized target operating model and business case",
-    ],
-    deliverables: [
-      "Executive summary of findings",
-      "Defined scope for deeper engagement",
-    ],
-  },
-  {
-    phase: "Phase 02",
-    shorthand: "Design",
-    title: "Design & Hands-On Implementation",
-    duration: "Execution",
-    description:
-      "Practitioner-led execution alongside your team and service providers—translating strategy into working workflows, systems, and governed processes.",
-    bullets: [
-      "Administrator transitions, system implementations, and integrations",
-      "Treasury, NAV close, and reconciliation workflow buildout",
-      "Controlled AI and automation deployment with clear audit trails",
-    ],
-    deliverables: [
-      "Investment/Operating Committee–ready (IC/OC-ready) report",
-      "Target workflow, system, and control implementation playbooks",
-    ],
-  },
-  {
-    phase: "Phase 03",
-    shorthand: "Deliver",
-    title: "Controls, Governance & Institutional Scale",
-    duration: "Embed & Sustain",
-    description:
-      "Embed KPIs, SLAs, and operating playbooks so your platform scales smoothly across new funds, strategies, and LP due diligence.",
-    bullets: [
-      "Service-provider SLA scorecards and oversight cadence",
-      "Documented SOPs, control matrices, and team enablement",
-      "Ongoing advisory support as AUM and complexity grow",
-    ],
-    deliverables: [
-      "SLA scorecards, governance cadence & operating SOPs",
-      "Ongoing advisory and oversight handoff",
-    ],
-  },
+  { step: "01", label: "Investments" },
+  { step: "02", label: "Operations" },
+  { step: "03", label: "Treasury" },
+  { step: "04", label: "Accounting & NAV" },
+  { step: "05", label: "Data & Technology" },
+  { step: "06", label: "Reporting & Oversight" },
 ];
 
 interface TeamMember {
@@ -327,7 +654,8 @@ interface TeamMember {
   initials: string;
   accent: string;
   photoUrl: string;
-  bio: string;
+  /** Full biography as published on the current site, one entry per paragraph. */
+  bio: string[];
 }
 
 const TEAM_MEMBERS: TeamMember[] = [
@@ -339,7 +667,14 @@ const TEAM_MEMBERS: TeamMember[] = [
     accent: "#1D63B8",
     photoUrl:
       "/continuum-redesign-mockup/team/jim-wilk.jpg",
-    bio: "Founder of Continuum Alternative Services with 20+ years in private markets operations and treasury. Advises private equity sponsors, private credit funds, and alternative investment managers on operating model transformation, NAV process acceleration, treasury optimization, administrator oversight, and technology modernization.",
+    bio: [
+      "Jim Wilk is the Founder of Continuum Alternative Services, where he advises private equity sponsors, private credit funds, and alternative investment managers on operating model transformation, NAV process acceleration, treasury and liquidity optimization, administrator oversight, and technology and data modernization.",
+      "Jim brings more than 20 years of experience in private markets operations and treasury, designing and leading institutional-grade operating platforms for private equity, private credit, and other alternative investment strategies. He works with firm leadership and investors to drive scale, control risk, and deliver investor-ready insights.",
+      "Throughout his career, Jim has advised funds and service providers on complex operational and technology initiatives, including treasury and liquidity management, cash forecasting, NAV and fund accounting process acceleration, administrator oversight, and the implementation of scalable technology and data solutions.",
+      "Prior to founding Continuum, Jim held senior leadership roles at leading alternative investment firms and operated as an independent advisor to private equity sponsors and fund managers. His experience spans front-, middle-, and back-office operations, with deep expertise across fund accounting, treasury, cash management, data integration, and the design and implementation of technology-enabled operating models.",
+      "Jim is particularly effective at translating strategic objectives into practical, scalable solutions. He works closely with CFOs, COOs, and investment teams to align business, operational, and technology initiatives, improve controls and governance, and strengthen financial and operational infrastructure.",
+      "At Continuum, Jim partners with clients to optimize fund operations, modernize technology, enhance data and reporting capabilities, and implement best-in-class processes that support long-term growth, institutional readiness, and investor confidence."
+    ],
   },
   {
     name: "Kelly Adams",
@@ -349,7 +684,14 @@ const TEAM_MEMBERS: TeamMember[] = [
     accent: "#2563EB",
     photoUrl:
       "/continuum-redesign-mockup/team/kelly-adams.jpg",
-    bio: "40+ years across asset management, financial technology, and data architecture. Former Director and Global Head of Data Governance at Aflac Global Investments, with senior leadership roles at AIG ($350B portfolio), FX Concepts, Indus Valley Partners, Deutsche Bank, and Morgan Stanley.",
+    bio: [
+      "Kelly Adams is a Senior Advisor at Continuum Alternative Services, where he focuses on data governance, technology strategy, platform transformation, and AI-enabled solutions across private markets and alternative investment platforms.",
+      "Kelly brings more than 40 years of experience across asset management, financial technology, software development, and data architecture. Throughout his career, he has held senior technology and data leadership roles at Aflac Global Investments, AIG, FX Concepts, Indus Valley Partners, Deutsche Bank, and Morgan Stanley.",
+      "Most recently, Kelly served as Director and Global Head of Data Governance at Aflac Global Investments, where he rebuilt the firm's data governance organization and helped develop its strategic roadmap for public and private asset data. His work included advancing a centralized data warehouse strategy, implementing data governance and reference-data platforms, and integrating private credit technology across investment management and accounting systems.",
+      "Previously, Kelly held senior technology leadership roles at AIG, where he oversaw global investment technology supporting a $350 billion asset portfolio and led major initiatives involving cloud-based data warehouses, data governance, front-office analytics, cybersecurity, and the migration of enterprise data infrastructure to Snowflake.",
+      "Kelly combines deep technical expertise with extensive investment-industry experience across private credit, fixed income, equities, derivatives, structured products, and real estate. He is particularly skilled at translating complex technology and data challenges into practical operating solutions that connect investment, operations, accounting, risk, and reporting requirements.",
+      "At Continuum, Kelly works with clients to modernize their data and technology environments, strengthen data governance, evaluate and integrate investment platforms, develop scalable data architectures, and identify opportunities to leverage AI across the private markets operating model."
+    ],
   },
   {
     name: "Adam Alesandro",
@@ -359,7 +701,14 @@ const TEAM_MEMBERS: TeamMember[] = [
     accent: "#1A325C",
     photoUrl:
       "/continuum-redesign-mockup/team/adam-alesandro.jpg",
-    bio: "Founder and Principal of Elevenscale with 20+ years of alternative investment technology leadership across private equity, private credit, hedge funds, and fund administration. Previously held senior technology roles at Steadfast Financial, HedgeServ, and Stonegate Global Fund Services.",
+    bio: [
+      "Adam Alesandro is a Strategic Technology Advisor to Continuum Alternative Services and Founder and Principal of Elevenscale, where he focuses on technology strategy, platform architecture, data infrastructure, engineering, automation, and AI-enabled solutions across private markets and alternative investment platforms.",
+      "Adam brings more than 20 years of alternative investment technology experience across private equity, private credit, hedge funds, and fund administration. Throughout his career, he has held senior technology leadership roles spanning technology strategy, platform development, systems architecture, data management, integrations, and application development.",
+      "Adam has held senior technology leadership roles at Steadfast Financial, HedgeServ, and Stonegate Global Fund Services and previously founded and led Signalbase, Inc. His experience includes designing and modernizing technology platforms that support complex investment, operational, accounting, data, and reporting requirements across alternative asset managers and service providers.",
+      "Adam combines deep technical and engineering expertise with extensive knowledge of alternative investment operating environments. He is particularly skilled at translating complex business and operational requirements into scalable technology architectures, integrated data solutions, automated workflows, and practical implementation strategies.",
+      "Through Continuum's strategic partnership with Elevenscale, Adam works with clients to evaluate and modernize their technology environments, design systems and data architectures, integrate investment and accounting platforms, automate workflows and exception management, and develop proprietary technology and AI-enabled solutions.",
+      "Together, Continuum and Elevenscale provide an integrated operating-model and technology perspective—helping private equity and private credit managers connect people, process, data, controls, systems, and service providers to design and implement more scalable private markets operating platforms."
+    ],
   },
   {
     name: "Eric Konigsberg",
@@ -370,7 +719,14 @@ const TEAM_MEMBERS: TeamMember[] = [
     accent: "#1D63B8",
     photoUrl:
       "/continuum-redesign-mockup/team/eric-konigsberg.jpg",
-    bio: "20+ years across asset management, alternative investments, investment risk, and operating transformation. Former Managing Director and COO of Rockefeller Asset Management ($16B+ division), with prior senior leadership roles at Fiera Capital and Larch Lane Advisors.",
+    bio: [
+      "Eric Konigsberg is a Senior Advisor at Continuum Alternative Services, where he focuses on alternative investments, operating-model transformation, investment and operational diligence, and the development of scalable private markets and investment-management platforms.",
+      "Eric brings more than 20 years of experience across asset management, alternative investments, investment risk, product development, and business transformation. Throughout his career, he has worked across hedge funds, private equity, private credit, family office, and institutional investment platforms, combining investment expertise with deep experience building the infrastructure, governance, and operating capabilities required to support growth.",
+      "Most recently, Eric served as Managing Director and Chief Operating Officer of Rockefeller Asset Management, Rockefeller Capital Management's $16 billion-plus asset management division. He held leadership responsibilities across trading, operations, risk management, sales, and product development and played a central role in expanding and institutionalizing the firm's investment platform. His work included launching alternative and traditional strategies, enhancing front-to-back infrastructure, supporting geographic expansion, executing manager acquisitions, and developing new investment vehicles for family office and institutional clients.",
+      "Previously, Eric held senior investment and risk leadership roles at Fiera Capital and Larch Lane Advisors, including Deputy Chief Investment Officer, Head of Investment Risk, and Partner and Chief Risk Officer. His experience included manager selection and due diligence, hedge fund seeding and acquisitions, investment risk oversight, fund launches, platform integrations, and the transformation of front-to-back investment workflows.",
+      "Eric combines investment judgment with hands-on operating experience and a strong risk-management foundation. He is particularly skilled at evaluating investment and operational platforms, designing and launching funds, SPVs, and co-investment vehicles, strengthening governance and controls, and connecting investment, risk, operations, product, and technology requirements.",
+      "At Continuum, Eric works with clients to evaluate and strengthen alternative investment platforms, assess investment and operational capabilities, design scalable fund and governance structures, and modernize the processes, technology, and organizational infrastructure required to support growth and institutional readiness."
+    ],
   },
   {
     name: "Stuart Thomson",
@@ -380,7 +736,15 @@ const TEAM_MEMBERS: TeamMember[] = [
     accent: "#233F70",
     photoUrl:
       "/continuum-redesign-mockup/team/stuart-thomson.jpg",
-    bio: "30+ years in investment-management technology, portfolio accounting, and operations transformation. Previously led global multi-year platform implementations at SimCorp and held transformation leadership roles at OppenheimerFunds, EY, and Sapient Global Markets.",
+    bio: [
+      "Stuart Thomson is a Senior Advisor at Continuum Alternative Services, where he focuses on investment technology, operating-model transformation, platform implementation, and operations across private markets and the broader investment-management industry.",
+      "Stuart brings more than 30 years of investment-management technology and operations experience across consulting firms, asset managers, and software vendors. Throughout his career, he has worked across front-, middle-, and back-office functions, with deep expertise in portfolio accounting, performance measurement, data integration, enterprise technology platforms, and program leadership.",
+      "Most recently, Stuart spent five years with SimCorp, where he held senior project leadership roles on multi-year SimCorp Dimension implementations for global insurance investment organizations. These programs replaced legacy portfolio accounting, regulatory reporting, and data environments as part of broader investment-operations transformations, involving complex integrations and large international teams.",
+      "Previously, Stuart held project and transformation leadership roles at OppenheimerFunds, EY, and Sapient Global Markets. At OppenheimerFunds, he led enterprise initiatives supporting trading, investment performance, compliance, and new product launches. At EY and Sapient, he advised financial-services organizations on technology and operating-model transformation, data governance, regulatory change, and the implementation of scalable process and technology solutions.",
+      "Earlier in his career, Stuart spent more than a decade consulting to investment managers, private banks, hedge funds, private credit firms, and fund administrators. His work included implementations of Advent Axys, Moxy, and Geneva, along with platform selection, data warehouse design, system integration, and operational transformation.",
+      "Stuart combines broad investment-industry knowledge with hands-on technology experience and disciplined program leadership. He is particularly effective at translating business and operational requirements into practical implementation strategies across systems, data, processes, controls, and organizational change.",
+      "At Continuum, Stuart works with clients to modernize their investment operating environments, evaluate and implement technology platforms, improve operational processes and data flows, and lead complex transformation initiatives from strategy through implementation."
+    ],
   },
   {
     name: "Michael F. James",
@@ -391,41 +755,89 @@ const TEAM_MEMBERS: TeamMember[] = [
     accent: "#1D63B8",
     photoUrl:
       "/continuum-redesign-mockup/team/michael-james.jpg",
-    bio: "Founder of Winstone Advisory with 20+ years in fund accounting and financial reporting. Spent 12+ years at FIS Global (Investran) as Principal and Head of Financial Reporting for Private Equity advising Bain Capital, Goldman Sachs, Apollo, KKR, Blackstone, and TPG; earlier at EY and KPMG.",
+    bio: [
+      "Michael F. James is a Senior Advisor at Continuum Alternative Services, where he focuses on fund accounting, financial reporting, operational transformation, and technology-enabled solutions for private markets and the broader investment-management industry.",
+      "Michael brings more than 20 years of experience within asset management and capital markets, with deep expertise in fund accounting, financial reporting, and the implementation of technology solutions. Throughout his career, he has led multiple work streams for operational functions and technology initiatives at many of the most complex and prestigious firms in the alternative investment industry, partnering with CFOs, COOs, and CTOs to deliver practical solutions to critical business needs.",
+      "Most recently, Michael founded Winstone Advisory, an independent consultancy serving asset management and capital markets clients with technology and operational processes. His work includes representing fund accounting groups on technology initiatives, developing automation solutions, and creating audit trail and data management processes. Representative projects include supporting TPG with SSRS report enhancements, allocation rule automations, online journal entry processes, expense processing testing, and the development of monthly and quarterly Investran audit trail processes.",
+      "Previously, Michael spent more than 12 years at FIS Global (formerly SunGard), where he served as Principal and Head of Financial Reporting for Private Equity. He was a key member of the FIS Private Capital Suite (Investran) senior leadership team, responsible for business development, client relationship management, product ownership and enhancements, and delivery of implementation projects for a global client base including Bain Capital, Goldman Sachs, JPMorgan, Citi, Apollo, KKR, Blackstone, Carlyle, TPG, and many others. He architected Investran's standard financial reporting package, led SEC and ILPA reporting initiatives, and was recognized as a thought leader in fund accounting, SSRS technology, waterfall models, management fee and NAV calculations, and complex fund structures.",
+      "Earlier in his career, Michael held advisory and consulting roles at Ernst & Young, KPMG, and Synergy, where he led internal audit, process and controls, and operational improvement engagements for leading asset managers, banks, and capital markets firms.",
+      "Michael combines deep subject-matter expertise in fund accounting with hands-on technology experience and a strong track record of delivering scalable solutions. He is particularly skilled at translating business and operational requirements into technology-enabled processes, connecting finance, operations, and technology teams, and leading complex initiatives from design through implementation.",
+      "At Continuum, Michael works with clients to optimize fund accounting and financial reporting processes, implement and enhance technology platforms, improve operational controls, and support transformation initiatives that strengthen scale, efficiency, and institutional readiness."
+    ],
   },
 ];
 
 const PARTNER_CATEGORIES = [
   {
-    short: "Liquidity & Treasury",
-    title: "Liquidity, Treasury & Financing Platforms",
-    desc: "Cash visibility, facility administration, and banking connectivity solutions.",
+    "short": "Liquidity & Treasury",
+    "title": "Liquidity, Treasury & Financing Platforms"
   },
   {
-    short: "Accounting & Loan GL",
-    title: "Accounting, G/L & Loan Management Systems",
-    desc: "Institutional partnership accounting, portfolio, and private credit loan platforms.",
+    "short": "Margin & Collateral",
+    "title": "Margin, Collateral & Capital Efficiency"
   },
   {
-    short: "Data & Intelligence",
-    title: "Data Aggregation & Intelligence Layer",
-    desc: "Enterprise data warehouses, golden-source reconciliation, and API integration layers.",
+    "short": "Investor Analytics",
+    "title": "Fund/Investor Data & Analytics Providers"
   },
   {
-    short: "Investor Analytics",
-    title: "Fund & Investor Data Analytics",
-    desc: "LP reporting portals, performance attribution, and executive dashboards.",
+    "short": "Credit & Collateral",
+    "title": "Credit, Collateral & Portfolio Monitoring"
   },
   {
-    short: "Credit & Collateral",
-    title: "Credit, Collateral & Portfolio Monitoring",
-    desc: "Covenant tracking, borrowing-base validation, and borrower financial ingestion.",
+    "short": "Accounting & Loan GL",
+    "title": "Accounting, G/L, Partnership Accounting & Loan Management Systems"
   },
   {
-    short: "Operating Advisors",
-    title: "Specialist Operating Advisors",
-    desc: "Vetted domain specialists brought in seamlessly when engagements require niche depth.",
+    "short": "Data & Intelligence",
+    "title": "Data Aggregation & Intelligence Layer"
   },
+  {
+    "short": "Operating Advisors",
+    "title": "Specialist Operating Advisors"
+  }
+];
+
+const PARTNER_BENEFITS: [string, string][] = [
+  [
+    "Specialized Expertise",
+    "Access to leading capabilities across key functional areas."
+  ],
+  [
+    "Faster Solutions",
+    "Leverage proven partners to accelerate execution."
+  ],
+  [
+    "Increased Value",
+    "Deliver broader solutions that create lasting impact."
+  ],
+  [
+    "Mutual Growth",
+    "Strengthen outcomes for clients and partners alike."
+  ]
+];
+
+const PARTNER_VALUES: [string, string][] = [
+  [
+    "Expanded Capabilities",
+    "Access specialized technology, data, and operational solutions through our partner ecosystem."
+  ],
+  [
+    "Trusted Relationships",
+    "Collaborate with vetted partners who share our commitment to excellence."
+  ],
+  [
+    "Client-Centric Solutions",
+    "Design solutions tailored to client needs, powered by the right partner expertise."
+  ],
+  [
+    "Scalable Impact",
+    "Scale solutions efficiently with partners that grow alongside our clients."
+  ],
+  [
+    "Stronger Together",
+    "Aligned goals. Shared values. Better decisions. Lasting value."
+  ]
 ];
 
 interface InsightArticle {
@@ -1239,111 +1651,12 @@ function FourPillarsVisual({
 }
 
 /** Dedicated Governed AI & Automation Workflow Schematic for Advisory Services -> Automation & AI */
-function AiGovernanceVisual({ isMobile }: { isMobile: boolean }) {
-  const stages = [
-    {
-      num: "01",
-      title: "Document & Data Ingestion",
-      detail: "Loan notices, borrower financials, cash files, and admin feeds parsed with lineage.",
-    },
-    {
-      num: "02",
-      title: "Exception & Break Triage",
-      detail: "Automated tie-outs surface NAV, accrual, and cash discrepancies before close.",
-    },
-    {
-      num: "03",
-      title: "Governed Sign-Off",
-      detail: "Controller human-in-the-loop approval with immutable LP- and SEC-ready audit trails.",
-    },
-  ];
-
-  return (
-    <div
-      style={{
-        backgroundColor: BRAND.navy,
-        color: BRAND.white,
-        borderRadius: "6px",
-        padding: isMobile ? "16px" : "20px",
-        marginBottom: "20px",
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          justifyContent: "space-between",
-          alignItems: "center",
-          gap: "8px",
-          borderBottom: `1px solid ${BRAND.navySoft}`,
-          paddingBottom: "10px",
-          marginBottom: "14px",
-        }}
-      >
-        <span style={{ fontSize: "11.5px", fontWeight: 700, letterSpacing: "0.08em" }}>
-          GOVERNED AI CONTROL ARCHITECTURE
-        </span>
-        <span style={{ fontSize: "11px", color: BRAND.blueLight }}>
-          Human-in-the-Loop · Auditable
-        </span>
-      </div>
-
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
-          gap: "12px",
-        }}
-      >
-        {stages.map((s) => (
-          <div
-            key={s.num}
-            style={{
-              backgroundColor: BRAND.navyMuted,
-              border: `1px solid ${BRAND.navySoft}`,
-              borderTop: `3px solid ${BRAND.blueMid}`,
-              borderRadius: "4px",
-              padding: "14px",
-            }}
-          >
-            <div
-              style={{
-                fontSize: "10px",
-                fontWeight: 700,
-                fontFamily: "monospace",
-                color: BRAND.blueLight,
-                marginBottom: "5px",
-              }}
-            >
-              STAGE {s.num}
-            </div>
-            <div
-              style={{
-                fontFamily: SERIF,
-                fontSize: "14.5px",
-                fontWeight: 700,
-                color: BRAND.white,
-                marginBottom: "6px",
-              }}
-            >
-              {s.title}
-            </div>
-            <p style={{ fontSize: "12px", lineHeight: 1.5, color: "#CBD5E1", margin: 0 }}>
-              {s.detail}
-            </p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function TechLoopVisual() {
   const steps = [
-    { x: 260, y: 40, title: "DECIDE", sub: ["Smarter decisions", "with governed insights"] },
+    { x: 260, y: 40, title: "DECIDE", sub: ["Smarter decisions", "with AI insights"] },
     { x: 436, y: 126, title: "ACT", sub: ["Automate & execute", "with confidence"] },
-    { x: 260, y: 212, title: "MEASURE", sub: ["Monitor controls &", "continuously improve"] },
-    { x: 84, y: 126, title: "INTEGRATE", sub: ["Unify systems &", "golden-source data"] },
+    { x: 260, y: 212, title: "MEASURE", sub: ["Monitor, learn, and", "continuously improve"] },
+    { x: 84, y: 126, title: "INTEGRATE", sub: ["Unify systems", "and data"] },
   ];
   return (
     <div
@@ -1451,87 +1764,6 @@ function TechLoopVisual() {
   );
 }
 
-const CONTROL_VIEWS: Record<string, { title: string; measures: { k: string; v: string }[] }> = {
-  "operating-model": {
-    title: "MIDDLE & BACK OFFICE READINESS SCORECARD",
-    measures: [
-      { k: "NAV Accuracy", v: "Accuracy of published NAV" },
-      { k: "Reconciliation Coverage", v: "Share of reconciliations automated" },
-      { k: "Break Resolution", v: "Time to clear exceptions" },
-      { k: "Close Timeliness", v: "Close delivered to calendar" },
-    ],
-  },
-  "fund-accounting": {
-    title: "NAV CLOSE CONTROL VIEW",
-    measures: [
-      { k: "Reporting Timeliness", v: "On-time LP and close delivery" },
-      { k: "Reconciliation Breaks", v: "Daily exception triage" },
-      { k: "Data Quality", v: "Validated across administrator and GL" },
-    ],
-  },
-  treasury: {
-    title: "TREASURY & LIQUIDITY CONTROL VIEW",
-    measures: [
-      { k: "Cash Position", v: "Multi-entity daily visibility" },
-      { k: "Facility Utilization", v: "Drawn versus available, by facility" },
-      { k: "Covenant Headroom", v: "Monitored against each agreement" },
-    ],
-  },
-  "fund-admin": {
-    title: "ADMINISTRATOR OVERSIGHT SCORECARD",
-    measures: [
-      { k: "SLA Adherence", v: "Measured against contracted service levels" },
-      { k: "Deliverable Timeliness", v: "NAV packages and investor reporting" },
-      { k: "Issue Resolution", v: "Escalations tracked to closure" },
-    ],
-  },
-};
-
-/** What each control view measures. Deliberately shows no figures: the mock-up has no verified results to quote. */
-function ExecutiveDashboardPreview({ capabilityId }: { capabilityId: string }) {
-  const view = CONTROL_VIEWS[capabilityId];
-  if (!view) return null;
-  return (
-    <div
-      style={{
-        backgroundColor: BRAND.navy,
-        color: BRAND.white,
-        borderRadius: "6px",
-        padding: "18px",
-        marginBottom: "20px",
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          borderBottom: `1px solid ${BRAND.navySoft}`,
-          paddingBottom: "10px",
-          marginBottom: "14px",
-        }}
-      >
-        <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.06em" }}>{view.title}</span>
-        <span style={{ fontSize: "11px", color: BRAND.blueLight }}>What We Measure</span>
-      </div>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: `repeat(${view.measures.length}, 1fr)`,
-          gap: "12px",
-        }}
-      >
-        {view.measures.map((m) => (
-          <div key={m.k} style={{ backgroundColor: BRAND.navyMuted, padding: "12px", borderRadius: "4px" }}>
-            <div style={{ fontFamily: SERIF, fontSize: "16px", fontWeight: 700, lineHeight: 1.25 }}>{m.k}</div>
-            <div style={{ fontSize: "11px", color: BRAND.blueLight, marginTop: "4px" }}>{m.v}</div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function CapabilityIcon({ id }: { id: string }) {
   const stroke = BRAND.blue;
   return (
@@ -1590,70 +1822,15 @@ function CapabilityIcon({ id }: { id: string }) {
   );
 }
 
-function ApproachVisual() {
-  return (
-    <svg
-      viewBox="0 0 920 156"
-      role="img"
-      aria-label="Three-phase transformation methodology diagram: Diagnose, Design, Deliver"
-      style={{
-        width: "100%",
-        height: "auto",
-        display: "block",
-        borderRadius: "6px",
-        border: `1px solid ${BRAND.border}`,
-        marginBottom: "24px",
-      }}
-    >
-      <rect width="920" height="156" fill={BRAND.grayBg} />
-      <line x1="120" y1="68" x2="800" y2="68" stroke={BRAND.borderStrong} strokeWidth="2" />
-      {[
-        { x: 150, num: "01", title: "Diagnose", sub: "Bottlenecks, Risk & TOM" },
-        { x: 460, num: "02", title: "Design", sub: "Workflows, Systems & IC/OC Report" },
-        { x: 770, num: "03", title: "Deliver", sub: "SLAs, Controls & Scale" },
-      ].map((node) => (
-        <g key={node.num} transform={`translate(${node.x}, 68)`}>
-          <circle r="24" fill={BRAND.navy} />
-          <circle r="19" fill="none" stroke={BRAND.blueLight} strokeWidth="1.2" />
-          <text
-            x="0"
-            y="5"
-            textAnchor="middle"
-            fill={BRAND.white}
-            fontSize="13"
-            fontFamily={SERIF}
-            fontWeight="700"
-          >
-            {node.num}
-          </text>
-          <text
-            x="0"
-            y="48"
-            textAnchor="middle"
-            fill={BRAND.navy}
-            fontSize="13"
-            fontFamily={SERIF}
-            fontWeight="700"
-          >
-            {node.title}
-          </text>
-          <text x="0" y="66" textAnchor="middle" fill={BRAND.muted} fontSize="11" fontFamily={SANS}>
-            {node.sub}
-          </text>
-        </g>
-      ))}
-    </svg>
-  );
-}
-
 function PartnerEcosystemVisual() {
   const nodes = [
-    { x: 280, y: 46, label: "Liquidity & Treasury", dark: true },
-    { x: 466, y: 112, label: "Investor Analytics", dark: false },
-    { x: 466, y: 218, label: "Credit & Collateral", dark: true },
-    { x: 280, y: 284, label: "Accounting & Loan GL", dark: false },
-    { x: 94, y: 218, label: "Data & Intelligence", dark: true },
-    { x: 94, y: 112, label: "Operating Advisors", dark: false },
+    { x: 280, y: 40, label: "Liquidity & Treasury", dark: true },
+    { x: 436, y: 90, label: "Margin & Collateral", dark: false },
+    { x: 470, y: 196, label: "Investor Analytics", dark: true },
+    { x: 366, y: 284, label: "Credit & Collateral", dark: false },
+    { x: 194, y: 284, label: "Accounting & Loan GL", dark: true },
+    { x: 90, y: 196, label: "Data & Intelligence", dark: false },
+    { x: 124, y: 90, label: "Operating Advisors", dark: true },
   ];
 
   return (
@@ -1753,65 +1930,6 @@ function PartnerEcosystemVisual() {
   );
 }
 
-function EngagementReadinessVisual() {
-  return (
-    <div
-      style={{
-        backgroundColor: BRAND.navy,
-        color: BRAND.white,
-        borderRadius: "6px",
-        padding: "20px",
-        marginBottom: "18px",
-      }}
-    >
-      <div
-        style={{
-          fontSize: "10.5px",
-          fontWeight: 700,
-          letterSpacing: "0.12em",
-          textTransform: "uppercase",
-          color: BRAND.blueLight,
-          marginBottom: "8px",
-        }}
-      >
-        Direct Principal Engagement
-      </div>
-      <div
-        style={{
-          fontFamily: SERIF,
-          fontSize: "17px",
-          fontWeight: 700,
-          marginBottom: "14px",
-          lineHeight: 1.35,
-        }}
-      >
-        Every inquiry is reviewed directly by Continuum&apos;s Founder or a Senior Advisor.
-      </div>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
-        {[
-          { k: "Confidential", v: "NDA-ready discovery" },
-          { k: "New York, NY", v: "Where we are based" },
-        ].map((item) => (
-          <div
-            key={item.k}
-            style={{
-              backgroundColor: BRAND.navyMuted,
-              border: `1px solid ${BRAND.navySoft}`,
-              borderRadius: "4px",
-              padding: "10px 12px",
-            }}
-          >
-            <div style={{ fontSize: "13px", fontWeight: 700, color: BRAND.white }}>{item.k}</div>
-            <div style={{ fontSize: "11px", color: "#CBD5E1", marginTop: "2px" }}>{item.v}</div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* ==================== MAIN COMPONENT ==================== */
-
 export default function ContinuumRedesignMockup() {
   const [page, setPage] = useState<PageId>("home");
   const [viewport, setViewport] = useState<ViewportMode>("desktop");
@@ -1824,7 +1942,7 @@ export default function ContinuumRedesignMockup() {
     }
   });
   const [introKey, setIntroKey] = useState<number>(0);
-  const [selectedServiceId, setSelectedServiceId] = useState<string>(CAPABILITIES[0].id);
+  const [selectedServiceId, setSelectedServiceId] = useState<string>(SERVICES[0].id);
   const [selectedMemberIdx, setSelectedMemberIdx] = useState<number>(0);
   const [activePillar, setActivePillar] = useState<PillarKey>("data");
   const [insightFilter, setInsightFilter] = useState<InsightCategory>("All");
@@ -1834,7 +1952,7 @@ export default function ContinuumRedesignMockup() {
   const [formName, setFormName] = useState("");
   const [formEmail, setFormEmail] = useState("");
   const [formFirm, setFormFirm] = useState("");
-  const [formTopic, setFormTopic] = useState("Operating Model Transformation");
+  const [formTopic, setFormTopic] = useState(SERVICES[0].title);
   const [formMessage, setFormMessage] = useState("");
   const [formSubmitted, setFormSubmitted] = useState(false);
 
@@ -1919,7 +2037,6 @@ export default function ContinuumRedesignMockup() {
   const navItems: { id: PageId; label: string }[] = [
     { id: "home", label: "Home" },
     { id: "services", label: "Advisory Services" },
-    { id: "approach", label: "Approach" },
     { id: "partnerships", label: "Strategic Partnerships" },
     { id: "team", label: "Team" },
     { id: "insights", label: "Insights" },
@@ -1935,8 +2052,7 @@ export default function ContinuumRedesignMockup() {
   const activeInsight =
     filteredInsights.find((a) => a.id === selectedInsightId) || filteredInsights[0];
 
-  const activeCapability =
-    CAPABILITIES.find((c) => c.id === selectedServiceId) || CAPABILITIES[0];
+  const activeService = SERVICES.find((c) => c.id === selectedServiceId) || SERVICES[0];
 
   return (
     <div style={containerStyle}>
@@ -2249,7 +2365,7 @@ export default function ContinuumRedesignMockup() {
                         display: "inline-block",
                       }}
                     />
-                    Private Markets Advisory
+                    Private Markets Operating Model Transformation
                   </div>
                   <h1
                     style={{
@@ -2261,7 +2377,7 @@ export default function ContinuumRedesignMockup() {
                       fontWeight: 700,
                     }}
                   >
-                    Transforming the Operating Infrastructure Behind Private Markets.
+                    Transforming the infrastructure behind private markets.
                   </h1>
                   <p
                     style={{
@@ -2271,12 +2387,10 @@ export default function ContinuumRedesignMockup() {
                       margin: "0 0 24px 0",
                     }}
                   >
-                    Continuum Alternative Services aligns{" "}
-                    <strong style={{ color: BRAND.navy }}>
-                      Data, Processes, Technology, and People
-                    </strong>{" "}
-                    so private equity sponsors and private credit managers can build scalable,
-                    controlled, institutional-grade operating platforms.
+                    Continuum Alternative Services helps private equity and private credit managers
+                    build scalable, controlled and institutional operating platforms across fund
+                    accounting, operations, treasury, technology, data and third-party service
+                    providers.
                   </p>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
                     <button
@@ -2319,46 +2433,30 @@ export default function ContinuumRedesignMockup() {
               </div>
             </section>
 
-            {/* Credibility Strip */}
+            {/* Positioning statement from the current homepage */}
             <section
               style={{
                 width: "100%",
                 backgroundColor: BRAND.navy,
                 color: BRAND.white,
-                paddingTop: isMobile ? "22px" : "24px",
-                paddingBottom: isMobile ? "22px" : "24px",
+                paddingTop: isMobile ? "24px" : "30px",
+                paddingBottom: isMobile ? "24px" : "30px",
               }}
             >
-              <div
-                style={{
-                  ...innerStyle,
-                  display: "grid",
-                  gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(4, 1fr)",
-                  gap: "20px",
-                }}
-              >
-                {[
-                  { k: "20+ Years", v: "Private Markets Leadership" },
-                  { k: "Senior-Led", v: "Direct Practitioner Execution" },
-                  { k: "Independent", v: "Vendor- & Admin-Agnostic" },
-                  { k: "PE & Credit", v: "Institutional Fund Focus" },
-                ].map((stat) => (
-                  <div key={stat.k}>
-                    <div
-                      style={{
-                        fontFamily: SERIF,
-                        fontSize: "18px",
-                        fontWeight: 700,
-                        color: BRAND.white,
-                      }}
-                    >
-                      {stat.k}
-                    </div>
-                    <div style={{ fontSize: "12px", color: "#CBD5E1", marginTop: "3px" }}>
-                      {stat.v}
-                    </div>
-                  </div>
-                ))}
+              <div style={innerStyle}>
+                <p
+                  style={{
+                    fontFamily: SERIF,
+                    fontSize: isMobile ? "16px" : "19px",
+                    lineHeight: 1.5,
+                    margin: 0,
+                    maxWidth: "980px",
+                  }}
+                >
+                  Continuum looks across the operating platform, not individual functions in
+                  isolation, to identify dependencies, eliminate friction and build infrastructure
+                  capable of supporting growth, complexity and institutional requirements.
+                </p>
               </div>
             </section>
 
@@ -2385,7 +2483,7 @@ export default function ContinuumRedesignMockup() {
                         margin: 0,
                       }}
                     >
-                      End-to-End Operational &amp; Technology Advisory
+                      Across the Private Markets Operating Platform
                     </h2>
                   </div>
                   <button
@@ -2400,7 +2498,7 @@ export default function ContinuumRedesignMockup() {
                       padding: 0,
                     }}
                   >
-                    View all 8 practice areas →
+                    View all advisory services →
                   </button>
                 </div>
 
@@ -2411,7 +2509,7 @@ export default function ContinuumRedesignMockup() {
                     gap: "18px",
                   }}
                 >
-                  {CAPABILITIES.map((cap) => (
+                  {HOME_CAPABILITIES.map((cap) => (
                     <div
                       key={cap.id}
                       onClick={() => navigate("services", cap.id)}
@@ -2475,7 +2573,7 @@ export default function ContinuumRedesignMockup() {
                         </p>
                       </div>
                       <div style={{ fontSize: "12px", fontWeight: 600, color: BRAND.blue }}>
-                        Explore capability →
+                        View service →
                       </div>
                     </div>
                   ))}
@@ -2502,7 +2600,7 @@ export default function ContinuumRedesignMockup() {
                     margin: "0 0 20px 0",
                   }}
                 >
-                  Built Around the Private Markets Operating Lifecycle
+                  Built Around the Private Markets Operating Platform
                 </h2>
                 <div
                   style={{
@@ -2543,9 +2641,6 @@ export default function ContinuumRedesignMockup() {
                         }}
                       >
                         {stage.label}
-                      </div>
-                      <div style={{ fontSize: "11.5px", color: BRAND.muted, lineHeight: 1.4 }}>
-                        {stage.detail}
                       </div>
                     </div>
                   ))}
@@ -2697,7 +2792,7 @@ export default function ContinuumRedesignMockup() {
                       padding: 0,
                     }}
                   >
-                    Meet all 6 principals →
+                    Meet the team →
                   </button>
                 </div>
                 <div
@@ -2886,8 +2981,7 @@ export default function ContinuumRedesignMockup() {
                     Building an Institutional Operating Platform?
                   </h2>
                   <p style={{ fontSize: "14px", color: "#CBD5E1", margin: 0 }}>
-                    Speak directly with our senior principals about your fund operations, treasury,
-                    or technology roadmap.
+                    Talk to Continuum about your fund operations, treasury or technology.
                   </p>
                 </div>
                 <button
@@ -2924,7 +3018,7 @@ export default function ContinuumRedesignMockup() {
                   margin: "0 0 10px 0",
                 }}
               >
-                Eight Practice Areas Across the Private Markets Platform
+                Advisory Services Across the Private Markets Platform
               </h1>
               <p
                 style={{
@@ -2935,7 +3029,7 @@ export default function ContinuumRedesignMockup() {
                   margin: "0 0 22px 0",
                 }}
               >
-                Select a capability below to see its target outcomes and deliverables.
+                Select a service to see its capabilities.
               </p>
 
               <div
@@ -2947,12 +3041,13 @@ export default function ContinuumRedesignMockup() {
                 }}
               >
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                  {CAPABILITIES.map((cap) => {
-                    const active = cap.id === activeCapability.id;
+                  {SERVICES.map((svc) => {
+                    const active = svc.id === activeService.id;
                     return (
                       <button
-                        key={cap.id}
-                        onClick={() => setSelectedServiceId(cap.id)}
+                        key={svc.id}
+                        onClick={() => setSelectedServiceId(svc.id)}
+                        aria-pressed={active}
                         style={{
                           textAlign: "left",
                           padding: "12px 14px",
@@ -2973,7 +3068,7 @@ export default function ContinuumRedesignMockup() {
                             color: BRAND.blue,
                           }}
                         >
-                          {cap.num}
+                          {svc.num}
                         </span>
                         <span
                           style={{
@@ -2982,7 +3077,7 @@ export default function ContinuumRedesignMockup() {
                             color: BRAND.navy,
                           }}
                         >
-                          {cap.title}
+                          {svc.title}
                         </span>
                       </button>
                     );
@@ -2995,6 +3090,7 @@ export default function ContinuumRedesignMockup() {
                     borderRadius: "6px",
                     padding: isMobile ? "20px" : "28px",
                     backgroundColor: BRAND.grayBg,
+                    minWidth: 0,
                   }}
                 >
                   <div
@@ -3012,124 +3108,252 @@ export default function ContinuumRedesignMockup() {
                         justifyContent: "center",
                       }}
                     >
-                      <CapabilityIcon id={activeCapability.id} />
+                      <CapabilityIcon id={activeService.id} />
                     </div>
                     <div style={{ ...eyebrowStyle, marginBottom: 0 }}>
-                      Capability {activeCapability.num}
+                      {activeService.fullTitle || activeService.title}
                     </div>
                   </div>
                   <h2
                     style={{
                       fontFamily: SERIF,
-                      fontSize: "24px",
+                      fontSize: isMobile ? "21px" : "25px",
+                      lineHeight: 1.25,
                       color: BRAND.navy,
-                      margin: "0 0 10px 0",
+                      margin: "0 0 12px 0",
                     }}
                   >
-                    {activeCapability.title}
+                    {activeService.headline}
                   </h2>
-                  <p
-                    style={{
-                      fontSize: "14px",
-                      lineHeight: 1.65,
-                      color: BRAND.ink,
-                      margin: "0 0 20px 0",
-                    }}
-                  >
-                    {activeCapability.summary}
-                  </p>
+                  {activeService.intro.map((para) => (
+                    <p
+                      key={para}
+                      style={{
+                        fontSize: "14.5px",
+                        lineHeight: 1.65,
+                        color: BRAND.ink,
+                        margin: "0 0 12px 0",
+                        maxWidth: "820px",
+                      }}
+                    >
+                      {para}
+                    </p>
+                  ))}
 
-                  {activeCapability.id === "ai-automation" && (
-                    <AiGovernanceVisual isMobile={isMobile} />
+                  {activeService.benefits && (
+                    <div
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(4, 1fr)",
+                        gap: "12px",
+                        margin: "8px 0 4px 0",
+                      }}
+                    >
+                      {activeService.benefits.map(([title, text]) => (
+                        <div
+                          key={title}
+                          style={{
+                            backgroundColor: BRAND.navy,
+                            color: BRAND.white,
+                            borderRadius: "4px",
+                            padding: "12px 14px",
+                          }}
+                        >
+                          <div style={{ fontFamily: SERIF, fontSize: "15px", fontWeight: 700 }}>{title}</div>
+                          <div style={{ fontSize: "12px", color: "#CBD5E1", marginTop: "3px" }}>{text}</div>
+                        </div>
+                      ))}
+                    </div>
                   )}
-                  {activeCapability.id === "technology-data" && <TechLoopVisual />}
-                  {!isMobile && <ExecutiveDashboardPreview capabilityId={activeCapability.id} />}
 
+                  {activeService.id === "technology-data" && (
+                    <div style={{ marginTop: "12px" }}>
+                      <TechLoopVisual />
+                    </div>
+                  )}
+
+                  <div style={{ ...eyebrowStyle, margin: "22px 0 12px 0" }}>{activeService.capsHeading}</div>
                   <div
                     style={{
                       display: "grid",
-                      gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
-                      gap: "18px",
+                      gridTemplateColumns: isMobile
+                        ? "1fr"
+                        : activeService.caps.length % 3 === 0
+                          ? "repeat(3, 1fr)"
+                          : "repeat(2, 1fr)",
+                      gap: "14px",
                     }}
                   >
-                    <div
-                      style={{
-                        backgroundColor: BRAND.white,
-                        border: `1px solid ${BRAND.border}`,
-                        borderRadius: "4px",
-                        padding: "16px",
-                      }}
-                    >
+                    {activeService.caps.map((cap, idx) => (
                       <div
+                        key={cap.title}
                         style={{
-                          fontSize: "12px",
-                          fontWeight: 700,
-                          textTransform: "uppercase",
-                          letterSpacing: "0.08em",
-                          color: BRAND.navy,
-                          marginBottom: "10px",
+                          backgroundColor: BRAND.white,
+                          border: `1px solid ${BRAND.border}`,
+                          borderTop: `2px solid ${BRAND.blue}`,
+                          borderRadius: "4px",
+                          padding: "16px",
                         }}
                       >
-                        Target Outcomes
+                        <div
+                          style={{
+                            fontFamily: "monospace",
+                            fontSize: "11px",
+                            color: BRAND.blue,
+                            marginBottom: "4px",
+                          }}
+                        >
+                          {String(idx + 1).padStart(2, "0")}
+                        </div>
+                        <h3
+                          style={{
+                            fontFamily: SERIF,
+                            fontSize: "16px",
+                            lineHeight: 1.3,
+                            color: BRAND.navy,
+                            margin: "0 0 8px 0",
+                          }}
+                        >
+                          {cap.title}
+                        </h3>
+                        {cap.desc && (
+                          <p
+                            style={{
+                              fontSize: "13px",
+                              lineHeight: 1.6,
+                              color: BRAND.muted,
+                              margin: cap.bullets.length ? "0 0 8px 0" : 0,
+                            }}
+                          >
+                            {cap.desc}
+                          </p>
+                        )}
+                        {cap.bullets.length > 0 && (
+                          <ul
+                            style={{
+                              margin: 0,
+                              paddingLeft: "18px",
+                              fontSize: "13px",
+                              lineHeight: 1.55,
+                              color: BRAND.muted,
+                            }}
+                          >
+                            {cap.bullets.map((b) => (
+                              <li key={b} style={{ marginBottom: "4px" }}>
+                                {b}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </div>
-                      <ul
-                        style={{
-                          margin: 0,
-                          paddingLeft: "18px",
-                          fontSize: "13px",
-                          lineHeight: 1.6,
-                          color: BRAND.muted,
-                        }}
-                      >
-                        {activeCapability.outcomes.map((o) => (
-                          <li key={o} style={{ marginBottom: "6px" }}>
-                            {o}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div
-                      style={{
-                        backgroundColor: BRAND.white,
-                        border: `1px solid ${BRAND.border}`,
-                        borderRadius: "4px",
-                        padding: "16px",
-                      }}
-                    >
-                      <div
-                        style={{
-                          fontSize: "12px",
-                          fontWeight: 700,
-                          textTransform: "uppercase",
-                          letterSpacing: "0.08em",
-                          color: BRAND.navy,
-                          marginBottom: "10px",
-                        }}
-                      >
-                        Key Deliverables
-                      </div>
-                      <ul
-                        style={{
-                          margin: 0,
-                          paddingLeft: "18px",
-                          fontSize: "13px",
-                          lineHeight: 1.6,
-                          color: BRAND.muted,
-                        }}
-                      >
-                        {activeCapability.deliverables.map((d) => (
-                          <li key={d} style={{ marginBottom: "6px" }}>
-                            {d}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                    ))}
                   </div>
+
+                  {activeService.process && (
+                    <>
+                      <div style={{ ...eyebrowStyle, margin: "26px 0 12px 0" }}>
+                        {activeService.processHeading}
+                      </div>
+                      <ol
+                        style={{
+                          listStyle: "none",
+                          margin: 0,
+                          padding: 0,
+                          display: "grid",
+                          gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(6, 1fr)",
+                          gap: "10px",
+                        }}
+                      >
+                        {activeService.process.map(([step, text], idx) => (
+                          <li
+                            key={step}
+                            style={{
+                              backgroundColor: BRAND.white,
+                              border: `1px solid ${BRAND.border}`,
+                              borderRadius: "4px",
+                              padding: "12px",
+                            }}
+                          >
+                            <div
+                              style={{
+                                width: "24px",
+                                height: "24px",
+                                borderRadius: "50%",
+                                backgroundColor: BRAND.navy,
+                                color: BRAND.white,
+                                fontSize: "12px",
+                                fontWeight: 700,
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                marginBottom: "8px",
+                              }}
+                            >
+                              {idx + 1}
+                            </div>
+                            <div
+                              style={{
+                                fontSize: "12px",
+                                fontWeight: 700,
+                                letterSpacing: "0.04em",
+                                textTransform: "uppercase",
+                                color: BRAND.navy,
+                                marginBottom: "4px",
+                              }}
+                            >
+                              {step}
+                            </div>
+                            <div style={{ fontSize: "12.5px", lineHeight: 1.5, color: BRAND.muted }}>{text}</div>
+                          </li>
+                        ))}
+                      </ol>
+                    </>
+                  )}
+
+                  {activeService.value && (
+                    <div
+                      style={{
+                        backgroundColor: BRAND.navy,
+                        color: BRAND.white,
+                        borderRadius: "6px",
+                        padding: "18px 20px",
+                        marginTop: "22px",
+                      }}
+                    >
+                      <div
+                        style={{
+                          fontSize: "12px",
+                          fontWeight: 700,
+                          letterSpacing: "0.08em",
+                          textTransform: "uppercase",
+                          color: BRAND.blueLight,
+                          marginBottom: "10px",
+                        }}
+                      >
+                        The Value We Deliver
+                      </div>
+                      <ul
+                        style={{
+                          margin: 0,
+                          paddingLeft: "18px",
+                          fontSize: "13.5px",
+                          lineHeight: 1.6,
+                          display: "grid",
+                          gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
+                          gap: "2px 28px",
+                        }}
+                      >
+                        {activeService.value.map((v) => (
+                          <li key={v}>{v}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
 
                   <div style={{ marginTop: "22px" }}>
                     <button
                       onClick={() => {
-                        setFormTopic(activeCapability.title);
+                        setFormTopic(activeService.title);
                         navigate("contact");
                       }}
                       style={{
@@ -3143,340 +3367,9 @@ export default function ContinuumRedesignMockup() {
                         cursor: "pointer",
                       }}
                     >
-                      Discuss {activeCapability.title} →
+                      Discuss {activeService.title} →
                     </button>
                   </div>
-                </div>
-              </div>
-            </div>
-          </main>
-        )}
-
-        {/* ==================== APPROACH PAGE ==================== */}
-        {page === "approach" && (
-          <main style={bandPad}>
-            <div style={innerStyle}>
-              <div style={eyebrowStyle}>Our Approach · Diagnose, Design, Deliver</div>
-              <h1
-                style={{
-                  fontFamily: SERIF,
-                  fontSize: isMobile ? "24px" : "30px",
-                  color: BRAND.navy,
-                  margin: "0 0 10px 0",
-                }}
-              >
-                Senior-Led, Outcome-Focused Transformation
-              </h1>
-              <p
-                style={{
-                  fontSize: "14px",
-                  color: BRAND.muted,
-                  maxWidth: "760px",
-                  lineHeight: 1.65,
-                  margin: "0 0 14px 0",
-                }}
-              >
-                We work at critical inflection points — during diligence, through post-close
-                execution, and as platforms mature — where operating risk, leverage, liquidity, and
-                systems complexity directly impact investment outcomes.
-              </p>
-              <div
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  backgroundColor: BRAND.blueSoft,
-                  color: BRAND.navy,
-                  border: `1px solid ${BRAND.border}`,
-                  borderRadius: "4px",
-                  padding: "6px 12px",
-                  fontSize: "12px",
-                  fontWeight: 700,
-                  letterSpacing: "0.04em",
-                  marginBottom: "22px",
-                }}
-              >
-                <span>Diagnose</span>
-                <span style={{ color: BRAND.blue }}>→</span>
-                <span>Design</span>
-                <span style={{ color: BRAND.blue }}>→</span>
-                <span>Deliver</span>
-              </div>
-
-              {!isMobile && <ApproachVisual />}
-
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
-                  gap: "18px",
-                  marginBottom: "36px",
-                }}
-              >
-                {APPROACH_PHASES.map((p) => (
-                  <div
-                    key={p.phase}
-                    style={{
-                      border: `1px solid ${BRAND.border}`,
-                      borderTop: `3px solid ${BRAND.navy}`,
-                      borderRadius: "4px",
-                      padding: "22px",
-                      backgroundColor: BRAND.white,
-                      display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "space-between",
-                      gap: "14px",
-                    }}
-                  >
-                    <div>
-                      <div
-                        style={{
-                          fontSize: "11px",
-                          fontWeight: 700,
-                          color: BRAND.blue,
-                          textTransform: "uppercase",
-                          letterSpacing: "0.1em",
-                          marginBottom: "6px",
-                        }}
-                      >
-                        {p.phase} · {p.shorthand} · {p.duration}
-                      </div>
-                      <h2
-                        style={{
-                          fontFamily: SERIF,
-                          fontSize: "18px",
-                          color: BRAND.navy,
-                          margin: "0 0 10px 0",
-                        }}
-                      >
-                        {p.title}
-                      </h2>
-                      <p
-                        style={{
-                          fontSize: "13px",
-                          lineHeight: 1.6,
-                          color: BRAND.muted,
-                          margin: "0 0 14px 0",
-                        }}
-                      >
-                        {p.description}
-                      </p>
-                      <ul
-                        style={{
-                          margin: 0,
-                          paddingLeft: "18px",
-                          fontSize: "12.5px",
-                          lineHeight: 1.6,
-                          color: BRAND.ink,
-                        }}
-                      >
-                        {p.bullets.map((b) => (
-                          <li key={b} style={{ marginBottom: "5px" }}>
-                            {b}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div
-                      style={{
-                        backgroundColor: BRAND.grayBg,
-                        border: `1px solid ${BRAND.border}`,
-                        borderLeft: `3px solid ${BRAND.blue}`,
-                        borderRadius: "4px",
-                        padding: "10px 12px",
-                      }}
-                    >
-                      <div
-                        style={{
-                          fontSize: "10.5px",
-                          fontWeight: 700,
-                          textTransform: "uppercase",
-                          letterSpacing: "0.08em",
-                          color: BRAND.navy,
-                          marginBottom: "6px",
-                        }}
-                      >
-                        Phase Deliverables
-                      </div>
-                      <ul
-                        style={{
-                          margin: 0,
-                          paddingLeft: "16px",
-                          fontSize: "12px",
-                          lineHeight: 1.55,
-                          color: BRAND.muted,
-                        }}
-                      >
-                        {p.deliverables.map((d) => (
-                          <li key={d} style={{ marginBottom: "3px" }}>
-                            {d}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Mission & Values */}
-              <div
-                style={{
-                  borderTop: `1px solid ${BRAND.border}`,
-                  paddingTop: "32px",
-                }}
-              >
-                <div style={eyebrowStyle}>Mission &amp; Values</div>
-                <h2
-                  style={{
-                    fontFamily: SERIF,
-                    fontSize: isMobile ? "22px" : "26px",
-                    color: BRAND.navy,
-                    margin: "0 0 18px 0",
-                  }}
-                >
-                  What We Stand For
-                </h2>
-
-                <div
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: isMobile ? "1fr" : "repeat(5, 1fr)",
-                    gap: "12px",
-                    marginBottom: "28px",
-                  }}
-                >
-                  {CORE_VALUES.map((val, idx) => (
-                    <div
-                      key={val.title}
-                      style={{
-                        backgroundColor: BRAND.grayBg,
-                        border: `1px solid ${BRAND.border}`,
-                        borderTop: `3px solid ${BRAND.blue}`,
-                        borderRadius: "4px",
-                        padding: "16px 14px",
-                      }}
-                    >
-                      <div
-                        style={{
-                          fontSize: "10px",
-                          fontWeight: 700,
-                          fontFamily: "monospace",
-                          color: BRAND.blue,
-                          marginBottom: "6px",
-                        }}
-                      >
-                        0{idx + 1}
-                      </div>
-                      <div
-                        style={{
-                          fontFamily: SERIF,
-                          fontSize: "15px",
-                          fontWeight: 700,
-                          color: BRAND.navy,
-                          marginBottom: "6px",
-                        }}
-                      >
-                        {val.title}
-                      </div>
-                      <p style={{ fontSize: "12px", lineHeight: 1.55, color: BRAND.muted, margin: 0 }}>
-                        {val.detail}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-
-                <h3
-                  style={{
-                    fontFamily: SERIF,
-                    fontSize: isMobile ? "18px" : "20px",
-                    color: BRAND.navy,
-                    margin: "0 0 14px 0",
-                  }}
-                >
-                  How We Work With Clients
-                </h3>
-                <div
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
-                    gap: "14px",
-                    marginBottom: "28px",
-                  }}
-                >
-                  {ENGAGEMENT_MODELS.map((model) => (
-                    <div
-                      key={model.title}
-                      style={{
-                        backgroundColor: BRAND.white,
-                        border: `1px solid ${BRAND.border}`,
-                        borderRadius: "5px",
-                        padding: "18px",
-                      }}
-                    >
-                      <div
-                        style={{
-                          fontSize: "10.5px",
-                          fontWeight: 700,
-                          textTransform: "uppercase",
-                          letterSpacing: "0.08em",
-                          color: BRAND.blue,
-                          marginBottom: "6px",
-                        }}
-                      >
-                        {model.label}
-                      </div>
-                      <div
-                        style={{
-                          fontFamily: SERIF,
-                          fontSize: "16px",
-                          fontWeight: 700,
-                          color: BRAND.navy,
-                          marginBottom: "6px",
-                        }}
-                      >
-                        {model.title}
-                      </div>
-                      <p style={{ fontSize: "12.5px", lineHeight: 1.6, color: BRAND.muted, margin: 0 }}>
-                        {model.detail}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-
-                <div
-                  style={{
-                    backgroundColor: BRAND.navy,
-                    color: BRAND.white,
-                    borderRadius: "6px",
-                    padding: isMobile ? "20px" : "24px 28px",
-                  }}
-                >
-                  <div
-                    style={{
-                      fontSize: "10.5px",
-                      fontWeight: 700,
-                      letterSpacing: "0.12em",
-                      textTransform: "uppercase",
-                      color: BRAND.blueLight,
-                      marginBottom: "8px",
-                    }}
-                  >
-                    Our Mission
-                  </div>
-                  <p
-                    style={{
-                      fontFamily: SERIF,
-                      fontSize: isMobile ? "15.5px" : "18px",
-                      lineHeight: 1.55,
-                      color: BRAND.white,
-                      margin: 0,
-                    }}
-                  >
-                    Our mission is to provide a clear, structured, and practical approach to
-                    improving the operating infrastructure of private markets platforms, enabling
-                    clients to operate with greater control, efficiency, and confidence.
-                  </p>
                 </div>
               </div>
             </div>
@@ -3506,7 +3399,7 @@ export default function ContinuumRedesignMockup() {
                       margin: "0 0 12px 0",
                     }}
                   >
-                    Expanded Capabilities. Independent Execution.
+                    Strategic Partners. Expanded Capabilities. Greater Value.
                   </h1>
                   <p
                     style={{
@@ -3516,8 +3409,10 @@ export default function ContinuumRedesignMockup() {
                       margin: "0 0 16px 0",
                     }}
                   >
-                    By combining senior practitioner experience with a vetted ecosystem of
-                    technology, data, and operating partners, Continuum accelerates implementation.
+                    Our strategic partners provide specialized expertise across critical areas of the
+                    private markets operating platform. By combining deep practitioner experience
+                    with a trusted network of partners, we deliver a clear, independent view of
+                    operational models, technology, data, treasury, and financial infrastructure.
                   </p>
                   <div
                     style={{
@@ -3529,8 +3424,7 @@ export default function ContinuumRedesignMockup() {
                       lineHeight: 1.5,
                     }}
                   >
-                    One network, zero vendor lock-in: we advise objectively on selection, architecture,
-                    and integration.
+                    One network. More solutions. Better outcomes.
                   </div>
                 </div>
                 <PartnerEcosystemVisual />
@@ -3539,32 +3433,76 @@ export default function ContinuumRedesignMockup() {
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
+                  gridTemplateColumns: isMobile ? "1fr" : "repeat(4, 1fr)",
                   gap: "16px",
+                  marginBottom: "32px",
                 }}
               >
-                {PARTNER_CATEGORIES.map((cat) => (
+                {PARTNER_BENEFITS.map(([title, text]) => (
                   <div
-                    key={cat.title}
+                    key={title}
                     style={{
                       backgroundColor: BRAND.grayBg,
                       border: `1px solid ${BRAND.border}`,
                       borderRadius: "5px",
-                      padding: "20px",
+                      padding: "18px",
                     }}
                   >
                     <h3
-                      style={{
-                        fontFamily: SERIF,
-                        fontSize: "16px",
-                        color: BRAND.navy,
-                        margin: "0 0 8px 0",
-                      }}
+                      style={{ fontFamily: SERIF, fontSize: "16px", color: BRAND.navy, margin: "0 0 6px 0" }}
                     >
-                      {cat.title}
+                      {title}
                     </h3>
-                    <p style={{ fontSize: "13px", lineHeight: 1.6, color: BRAND.muted, margin: 0 }}>
-                      {cat.desc}
+                    <p style={{ fontSize: "13px", lineHeight: 1.55, color: BRAND.muted, margin: 0 }}>{text}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div style={eyebrowStyle}>Partner Categories</div>
+              <ul
+                style={{
+                  listStyle: "none",
+                  margin: "0 0 32px 0",
+                  padding: 0,
+                  display: "grid",
+                  gridTemplateColumns: isMobile ? "1fr" : "repeat(2, 1fr)",
+                  gap: "0 32px",
+                  borderTop: `1px solid ${BRAND.border}`,
+                }}
+              >
+                {PARTNER_CATEGORIES.map((cat) => (
+                  <li
+                    key={cat.title}
+                    style={{
+                      padding: "12px 0",
+                      borderBottom: `1px solid ${BRAND.border}`,
+                      fontSize: "14px",
+                      fontWeight: 600,
+                      color: BRAND.navy,
+                    }}
+                  >
+                    {cat.title}
+                  </li>
+                ))}
+              </ul>
+
+              <div style={eyebrowStyle}>Delivering Value Through Partnership</div>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: isMobile ? "1fr" : "repeat(5, 1fr)",
+                  gap: "20px",
+                }}
+              >
+                {PARTNER_VALUES.map(([title, text]) => (
+                  <div key={title} style={{ borderTop: `2px solid ${BRAND.blue}`, paddingTop: "12px" }}>
+                    <h3
+                      style={{ fontFamily: SERIF, fontSize: "15px", color: BRAND.navy, margin: "0 0 6px 0" }}
+                    >
+                      {title}
+                    </h3>
+                    <p style={{ fontSize: "12.5px", lineHeight: 1.55, color: BRAND.muted, margin: 0 }}>
+                      {text}
                     </p>
                   </div>
                 ))}
@@ -3597,7 +3535,7 @@ export default function ContinuumRedesignMockup() {
                   margin: "0 0 24px 0",
                 }}
               >
-                Select any principal below to view their full background and domain specialization.
+                Select a team member to read their full biography.
               </p>
 
               {/* 6-Principal Directory Grid with Real Cropped Headshots */}
@@ -3673,9 +3611,14 @@ export default function ContinuumRedesignMockup() {
                       ? `, ${TEAM_MEMBERS[selectedMemberIdx].credentials}`
                       : ""}
                   </h2>
-                  <p style={{ fontSize: "14px", lineHeight: 1.65, color: BRAND.ink, margin: 0 }}>
-                    {TEAM_MEMBERS[selectedMemberIdx].bio}
-                  </p>
+                  {TEAM_MEMBERS[selectedMemberIdx].bio.map((para) => (
+                    <p
+                      key={para}
+                      style={{ fontSize: "14px", lineHeight: 1.65, color: BRAND.ink, margin: "0 0 12px 0" }}
+                    >
+                      {para}
+                    </p>
+                  ))}
                 </div>
               </div>
             </div>
@@ -3987,8 +3930,6 @@ export default function ContinuumRedesignMockup() {
                     readiness.
                   </p>
 
-                  <EngagementReadinessVisual />
-
                   <div
                     style={{
                       borderTop: `1px solid ${BRAND.border}`,
@@ -4230,7 +4171,7 @@ export default function ContinuumRedesignMockup() {
                               backgroundColor: BRAND.white,
                             }}
                           >
-                            {CAPABILITIES.map((c) => (
+                            {SERVICES.map((c) => (
                               <option key={c.id} value={c.title}>
                                 {c.title}
                               </option>
