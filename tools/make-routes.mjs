@@ -36,7 +36,7 @@ for (const page of Object.values(routes.pages)) entries.push([page.path, page.ti
 for (const service of Object.values(routes.services)) {
   entries.push([
     `${routes.pages.services.path}/${service.slug}`,
-    `${service.title} | Continuum Alternative Services`,
+    `Continuum | ${service.title}`,
     service.description,
   ]);
 }

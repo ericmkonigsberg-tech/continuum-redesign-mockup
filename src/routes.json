@@ -1,21 +1,81 @@
 {
   "pages": {
-    "home": { "path": "", "title": "Continuum Alternative Services | Private Markets Operating Model Transformation", "description": "Continuum Alternative Services helps private equity and private credit managers build scalable, controlled and institutional operating platforms across fund accounting, operations, treasury, technology, data and third-party service providers." },
-    "services": { "path": "advisory-services", "title": "Advisory Services | Continuum Alternative Services", "description": "Advisory services across the private markets operating platform: AI modernization, fund administration, treasury, accounting and operations, technology, middle and back office, and investment and operating diligence." },
-    "partnerships": { "path": "strategic-partnerships", "title": "Strategic Partnerships | Continuum Alternative Services", "description": "Our strategic partners provide specialized expertise across critical areas of the private markets operating platform." },
-    "team": { "path": "team", "title": "Team | Continuum Alternative Services", "description": "The Continuum Alternative Services team: senior practitioners in private markets operations, accounting, treasury, technology and data." },
-    "insights": { "path": "insights", "title": "Insights | Continuum Alternative Services", "description": "White papers and use cases from Continuum Alternative Services on private markets operating models, fund administration, technology and AI." },
-    "contact": { "path": "contact", "title": "Contact | Continuum Alternative Services", "description": "Contact Continuum Alternative Services in New York about fund operations, treasury, technology and operating model transformation." },
-    "privacy": { "path": "privacy-policy", "title": "Privacy Policy | Continuum Alternative Services", "description": "How Continuum Alternative Services LLC handles information collected through this website." },
-    "terms": { "path": "terms-of-use", "title": "Terms of Use | Continuum Alternative Services", "description": "The terms that apply when you use the Continuum Alternative Services website." }
+    "home": {
+      "path": "",
+      "title": "Continuum Alternative Services | Private Markets Operating Model Transformation",
+      "description": "Continuum Alternative Services helps private equity and private credit managers build scalable, controlled and institutional operating platforms across fund accounting, operations, treasury, technology, data and third-party service providers."
+    },
+    "services": {
+      "path": "advisory-services",
+      "title": "Continuum | Advisory Services",
+      "description": "Advisory services across the private markets operating platform: AI modernization, fund administration, treasury, accounting and operations, technology, middle and back office, and investment and operating diligence."
+    },
+    "partnerships": {
+      "path": "strategic-partnerships",
+      "title": "Continuum | Strategic Partnerships",
+      "description": "Our strategic partners provide specialized expertise across critical areas of the private markets operating platform."
+    },
+    "team": {
+      "path": "team",
+      "title": "Continuum | Team",
+      "description": "The Continuum Alternative Services team: senior practitioners in private markets operations, accounting, treasury, technology and data."
+    },
+    "insights": {
+      "path": "insights",
+      "title": "Continuum | Insights",
+      "description": "White papers and use cases from Continuum Alternative Services on private markets operating models, fund administration, technology and AI."
+    },
+    "contact": {
+      "path": "contact",
+      "title": "Continuum | Contact",
+      "description": "Contact Continuum Alternative Services in New York about fund operations, treasury, technology and operating model transformation."
+    },
+    "privacy": {
+      "path": "privacy-policy",
+      "title": "Continuum | Privacy Policy",
+      "description": "How Continuum Alternative Services LLC handles information collected through this website."
+    },
+    "terms": {
+      "path": "terms-of-use",
+      "title": "Continuum | Terms of Use",
+      "description": "The terms that apply when you use the Continuum Alternative Services website."
+    }
   },
   "services": {
-    "ai-automation": { "slug": "ai-modernization", "title": "AI Modernization", "description": "We help private equity, private credit, and alternative investment managers identify, prioritize, and implement practical AI and automation solutions across their operating platforms." },
-    "fund-admin": { "slug": "fund-administration", "title": "Fund Administration", "description": "We help private equity and private credit firms strengthen fund administration operations to deliver accurate NAVs, timely reporting, and investor-ready information across complex fund structures." },
-    "treasury": { "slug": "treasury", "title": "Treasury", "description": "We help private equity and private credit firms build treasury operations that improve visibility, strengthen controls, and maximize liquidity across complex multi-entity structures." },
-    "fund-accounting": { "slug": "accounting-operations", "title": "Accounting & Operations", "description": "We partner with private markets firms to modernize accounting and operations from end to end, delivering accurate NAVs, timely reporting, and scalable processes across complex fund structures." },
-    "technology-data": { "slug": "technology", "title": "Technology", "description": "We design intelligent, integrated technology ecosystems that streamline operations, strengthen controls, and unlock the power of data and AI to drive smarter decisions and better outcomes." },
-    "operating-model": { "slug": "middle-back-office", "title": "Middle/Back Office", "description": "We design and optimize middle and back office operating models that bring structure, control, and scalability to private markets platforms." },
-    "investment-diligence": { "slug": "investment-operating-diligence", "title": "Investment & Operating Diligence", "description": "Our Investment & Operating Diligence gives private equity sponsors, investors, and deal teams a clear, independent view of operational quality, scalability, and risk across the full investment lifecycle." }
+    "ai-automation": {
+      "slug": "ai-modernization",
+      "title": "AI Modernization",
+      "description": "We help private equity, private credit, and alternative investment managers identify, prioritize, and implement practical AI and automation solutions across their operating platforms."
+    },
+    "fund-admin": {
+      "slug": "fund-administration",
+      "title": "Fund Administration",
+      "description": "We help private equity and private credit firms strengthen fund administration operations to deliver accurate NAVs, timely reporting, and investor-ready information across complex fund structures."
+    },
+    "treasury": {
+      "slug": "treasury",
+      "title": "Treasury",
+      "description": "We help private equity and private credit firms build treasury operations that improve visibility, strengthen controls, and maximize liquidity across complex multi-entity structures."
+    },
+    "fund-accounting": {
+      "slug": "accounting-operations",
+      "title": "Accounting & Operations",
+      "description": "We partner with private markets firms to modernize accounting and operations from end to end, delivering accurate NAVs, timely reporting, and scalable processes across complex fund structures."
+    },
+    "technology-data": {
+      "slug": "technology",
+      "title": "Technology",
+      "description": "We design intelligent, integrated technology ecosystems that streamline operations, strengthen controls, and unlock the power of data and AI to drive smarter decisions and better outcomes."
+    },
+    "operating-model": {
+      "slug": "middle-back-office",
+      "title": "Middle/Back Office",
+      "description": "We design and optimize middle and back office operating models that bring structure, control, and scalability to private markets platforms."
+    },
+    "investment-diligence": {
+      "slug": "investment-operating-diligence",
+      "title": "Investment & Operating Diligence",
+      "description": "Our Investment & Operating Diligence gives private equity sponsors, investors, and deal teams a clear, independent view of operational quality, scalability, and risk across the full investment lifecycle."
+    }
   }
 }
