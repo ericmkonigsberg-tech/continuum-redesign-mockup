@@ -1098,18 +1098,31 @@ const LOGO_URL = "/continuum-redesign-mockup/logo.png";
 const LOGO_ICON_URL = "/continuum-redesign-mockup/logo-icon.png";
 
 function ContinuumEmblem({ size = 34, inverted = false }: { size?: number; inverted?: boolean }) {
+  if (inverted) {
+    /* On dark bands: the same hexagon and arrows drawn in white, with the folds dimmer to keep some depth */
+    const opacity: Record<string, number> = { band: 1, arrow: 0.92, fold: 0.55 };
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox={`0 0 ${LOGO_SIZE} ${LOGO_SIZE}`}
+        role="img"
+        aria-label="Continuum logo"
+        style={{ display: "block", flexShrink: 0 }}
+      >
+        {LOGO_RIBBONS.flat().map((shape, i) => (
+          <path key={i} d={shape.d} fill="#fff" fillOpacity={opacity[shape.kind] ?? 1} />
+        ))}
+      </svg>
+    );
+  }
   return (
     <img
       src={LOGO_ICON_URL}
       alt="Continuum logo"
       width={size}
       height={size}
-      style={{
-        display: "block",
-        flexShrink: 0,
-        /* The logo has a white background, so on dark bands it sits in a small white tile */
-        borderRadius: inverted ? "4px" : 0,
-      }}
+      style={{ display: "block", flexShrink: 0 }}
     />
   );
 }
@@ -4391,7 +4404,7 @@ export default function ContinuumRedesignMockup() {
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-              <ContinuumEmblem size={34} inverted />
+              <ContinuumEmblem size={44} inverted />
               <span>
                 <strong style={{ color: BRAND.white }}>Continuum Alternative Services LLC</strong> ·
                 New York, NY ·{" "}
