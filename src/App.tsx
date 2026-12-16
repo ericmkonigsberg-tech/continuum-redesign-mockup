@@ -320,6 +320,8 @@ const APPROACH_PHASES = [
 
 interface TeamMember {
   name: string;
+  /** Professional designations; shown in the detail view only so the name lists stay consistent. */
+  credentials?: string;
   role: string;
   focus: string;
   initials: string;
@@ -336,7 +338,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     initials: "JW",
     accent: "#1D63B8",
     photoUrl:
-      "https://static.wixstatic.com/media/806fd1_0ac094a5f6e24829ac269a59b3158d8f~mv2.png/v1/crop/x_35,y_40,w_520,h_580/fill/w_240,h_240,al_c,q_85,enc_jpeg/headshot.jpg",
+      "/continuum-redesign-mockup/team/jim-wilk.jpg",
     bio: "Founder of Continuum Alternative Services with 20+ years in private markets operations and treasury. Advises private equity sponsors, private credit funds, and alternative investment managers on operating model transformation, NAV process acceleration, treasury optimization, administrator oversight, and technology modernization.",
   },
   {
@@ -346,7 +348,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     initials: "KA",
     accent: "#2563EB",
     photoUrl:
-      "https://static.wixstatic.com/media/806fd1_05a312b4b4614958becc1256479cbfb7~mv2.png/v1/crop/x_40,y_175,w_480,h_540/fill/w_240,h_240,al_c,q_85,enc_jpeg/headshot.jpg",
+      "/continuum-redesign-mockup/team/kelly-adams.jpg",
     bio: "40+ years across asset management, financial technology, and data architecture. Former Director and Global Head of Data Governance at Aflac Global Investments, with senior leadership roles at AIG ($350B portfolio), FX Concepts, Indus Valley Partners, Deutsche Bank, and Morgan Stanley.",
   },
   {
@@ -356,17 +358,18 @@ const TEAM_MEMBERS: TeamMember[] = [
     initials: "AA",
     accent: "#1A325C",
     photoUrl:
-      "https://static.wixstatic.com/media/806fd1_b1a9e4468d1f450bafe681d81f29453b~mv2.png/v1/crop/x_35,y_180,w_480,h_540/fill/w_240,h_240,al_c,q_85,enc_jpeg/headshot.jpg",
+      "/continuum-redesign-mockup/team/adam-alesandro.jpg",
     bio: "Founder and Principal of Elevenscale with 20+ years of alternative investment technology leadership across private equity, private credit, hedge funds, and fund administration. Previously held senior technology roles at Steadfast Financial, HedgeServ, and Stonegate Global Fund Services.",
   },
   {
-    name: "Eric Konigsberg, FRM, PRM, CPM",
+    name: "Eric Konigsberg",
+    credentials: "FRM, PRM, CPM",
     role: "Senior Advisor",
     focus: "Alternative Investments & Operating Strategy",
     initials: "EK",
     accent: "#1D63B8",
     photoUrl:
-      "https://static.wixstatic.com/media/806fd1_2011918c277341c7acf8a5d49e3c2bc0~mv2.png/v1/crop/x_25,y_30,w_395,h_445/fill/w_240,h_240,al_c,q_85,enc_jpeg/headshot.jpg",
+      "/continuum-redesign-mockup/team/eric-konigsberg.jpg",
     bio: "20+ years across asset management, alternative investments, investment risk, and operating transformation. Former Managing Director and COO of Rockefeller Asset Management ($16B+ division), with prior senior leadership roles at Fiera Capital and Larch Lane Advisors.",
   },
   {
@@ -376,17 +379,18 @@ const TEAM_MEMBERS: TeamMember[] = [
     initials: "ST",
     accent: "#233F70",
     photoUrl:
-      "https://static.wixstatic.com/media/806fd1_38ad975e0802434f8586f9d5cea381c9~mv2.png/v1/crop/x_35,y_175,w_485,h_545/fill/w_240,h_240,al_c,q_85,enc_jpeg/headshot.jpg",
+      "/continuum-redesign-mockup/team/stuart-thomson.jpg",
     bio: "30+ years in investment-management technology, portfolio accounting, and operations transformation. Previously led global multi-year platform implementations at SimCorp and held transformation leadership roles at OppenheimerFunds, EY, and Sapient Global Markets.",
   },
   {
-    name: "Michael F. James, MBA",
+    name: "Michael F. James",
+    credentials: "MBA",
     role: "Senior Advisor",
     focus: "Fund Accounting & Financial Operations",
     initials: "MJ",
     accent: "#1D63B8",
     photoUrl:
-      "https://static.wixstatic.com/media/806fd1_ac5e0f98a8874b2b8db42afa06d8a7f7~mv2.png/v1/crop/x_35,y_40,w_520,h_580/fill/w_240,h_240,al_c,q_85,enc_jpeg/headshot.jpg",
+      "/continuum-redesign-mockup/team/michael-james.jpg",
     bio: "Founder of Winstone Advisory with 20+ years in fund accounting and financial reporting. Spent 12+ years at FIS Global (Investran) as Principal and Head of Financial Reporting for Private Equity advising Bain Capital, Goldman Sachs, Apollo, KKR, Blackstone, and TPG; earlier at EY and KPMG.",
   },
 ];
@@ -624,27 +628,28 @@ const INSIGHTS: InsightArticle[] = [
   },
 ];
 
+/* Homepage engagement cards: real use cases from the Insights library (ids match INSIGHTS). */
 const CASE_VIGNETTES = [
   {
     tag: "Private Credit Manager",
-    metric: "Illustrative",
-    title: "Accelerated Quarterly NAV Close & Hardened Cash Controls",
+    insightId: "uc-private-credit-operating-model",
+    title: "Private Credit Operating Model Transformation",
     detail:
-      "Redesigned administrator oversight, automated daily cash and loan reconciliations, and established borrowing-base governance across a multi-strategy credit platform.",
+      "A six-week discovery assessment of the middle and back office, aimed at accelerating quarterly NAV and investor reporting across more than 20 funds and vehicles.",
   },
   {
-    tag: "Middle-Market PE Sponsor",
-    metric: "Illustrative",
-    title: "De-Risked Fund Administrator Transition",
+    tag: "Global Professional Services Firm",
+    insightId: "uc-fund-administration-platform",
+    title: "Institutional Fund Administration Platform Transformation",
     detail:
-      "Led vendor RFP, parallel close governance, and data migration.",
+      "Platform architecture, technology vendor RFPs, a daily private credit NAV operating model and complex client onboarding for a new fund administration business.",
   },
   {
-    tag: "Alternative Asset Manager",
-    metric: "Illustrative",
-    title: "Enterprise Data & Governed AI Roadmap",
+    tag: "Global Asset Manager",
+    insightId: "uc-global-asset-manager-coo",
+    title: "COO & Strategic Operations Consulting",
     detail:
-      "Unified portfolio, accounting, and treasury data feeds and deployed human-in-the-loop exception management for investor reporting.",
+      "Hands-on oversight of all non-investment functions, a front-to-back operating model redesign, administrator consolidation and new fund launches.",
   },
 ];
 
@@ -1279,7 +1284,7 @@ function AiGovernanceVisual({ isMobile }: { isMobile: boolean }) {
           GOVERNED AI CONTROL ARCHITECTURE
         </span>
         <span style={{ fontSize: "11px", color: BRAND.blueLight }}>
-          Human-in-the-Loop · Auditable · Vendor-Agnostic
+          Human-in-the-Loop · Auditable
         </span>
       </div>
 
@@ -1446,169 +1451,85 @@ function TechLoopVisual() {
   );
 }
 
+const CONTROL_VIEWS: Record<string, { title: string; measures: { k: string; v: string }[] }> = {
+  "operating-model": {
+    title: "MIDDLE & BACK OFFICE READINESS SCORECARD",
+    measures: [
+      { k: "NAV Accuracy", v: "Accuracy of published NAV" },
+      { k: "Reconciliation Coverage", v: "Share of reconciliations automated" },
+      { k: "Break Resolution", v: "Time to clear exceptions" },
+      { k: "Close Timeliness", v: "Close delivered to calendar" },
+    ],
+  },
+  "fund-accounting": {
+    title: "NAV CLOSE CONTROL VIEW",
+    measures: [
+      { k: "Reporting Timeliness", v: "On-time LP and close delivery" },
+      { k: "Reconciliation Breaks", v: "Daily exception triage" },
+      { k: "Data Quality", v: "Validated across administrator and GL" },
+    ],
+  },
+  treasury: {
+    title: "TREASURY & LIQUIDITY CONTROL VIEW",
+    measures: [
+      { k: "Cash Position", v: "Multi-entity daily visibility" },
+      { k: "Facility Utilization", v: "Drawn versus available, by facility" },
+      { k: "Covenant Headroom", v: "Monitored against each agreement" },
+    ],
+  },
+  "fund-admin": {
+    title: "ADMINISTRATOR OVERSIGHT SCORECARD",
+    measures: [
+      { k: "SLA Adherence", v: "Measured against contracted service levels" },
+      { k: "Deliverable Timeliness", v: "NAV packages and investor reporting" },
+      { k: "Issue Resolution", v: "Escalations tracked to closure" },
+    ],
+  },
+};
+
+/** What each control view measures. Deliberately shows no figures: the mock-up has no verified results to quote. */
 function ExecutiveDashboardPreview({ capabilityId }: { capabilityId: string }) {
-  if (capabilityId === "treasury") {
-    return (
+  const view = CONTROL_VIEWS[capabilityId];
+  if (!view) return null;
+  return (
+    <div
+      style={{
+        backgroundColor: BRAND.navy,
+        color: BRAND.white,
+        borderRadius: "6px",
+        padding: "18px",
+        marginBottom: "20px",
+      }}
+    >
       <div
         style={{
-          backgroundColor: BRAND.navy,
-          color: BRAND.white,
-          borderRadius: "6px",
-          padding: "18px",
-          marginBottom: "20px",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          borderBottom: `1px solid ${BRAND.navySoft}`,
+          paddingBottom: "10px",
+          marginBottom: "14px",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            borderBottom: `1px solid ${BRAND.navySoft}`,
-            paddingBottom: "10px",
-            marginBottom: "14px",
-          }}
-        >
-          <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.06em" }}>
-            TREASURY &amp; LIQUIDITY CONTROL VIEW
-          </span>
-          <span style={{ fontSize: "11px", color: BRAND.blueLight }}>Illustrative Institutional KPIs</span>
-        </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "12px" }}>
-          <div style={{ backgroundColor: BRAND.navyMuted, padding: "12px", borderRadius: "4px" }}>
-            <div style={{ fontSize: "10.5px", color: "#CBD5E1" }}>Total Cash Position</div>
-            <div style={{ fontFamily: SERIF, fontSize: "20px", fontWeight: 700, marginTop: "4px" }}>
-              $2.48B
-            </div>
-            <div style={{ fontSize: "11px", color: BRAND.blueLight, marginTop: "2px" }}>
-              Multi-entity live visibility
-            </div>
-          </div>
-          <div style={{ backgroundColor: BRAND.navyMuted, padding: "12px", borderRadius: "4px" }}>
-            <div style={{ fontSize: "10.5px", color: "#CBD5E1" }}>Facility Utilization</div>
-            <div style={{ fontFamily: SERIF, fontSize: "20px", fontWeight: 700, marginTop: "4px" }}>
-              38%
-            </div>
-            <div style={{ fontSize: "11px", color: BRAND.blueLight, marginTop: "2px" }}>
-              $1.24B drawn / $3.24B avail.
-            </div>
-          </div>
-          <div style={{ backgroundColor: BRAND.navyMuted, padding: "12px", borderRadius: "4px" }}>
-            <div style={{ fontSize: "10.5px", color: "#CBD5E1" }}>Covenant Headroom</div>
-            <div style={{ fontFamily: SERIF, fontSize: "20px", fontWeight: 700, marginTop: "4px" }}>
-              Compliant
-            </div>
-            <div style={{ fontSize: "11px", color: BRAND.blueLight, marginTop: "2px" }}>
-              2.1x leverage · 4.7x coverage
-            </div>
-          </div>
-        </div>
+        <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.06em" }}>{view.title}</span>
+        <span style={{ fontSize: "11px", color: BRAND.blueLight }}>What We Measure</span>
       </div>
-    );
-  }
-
-  if (capabilityId === "fund-accounting" || capabilityId === "fund-admin") {
-    return (
       <div
         style={{
-          backgroundColor: BRAND.navy,
-          color: BRAND.white,
-          borderRadius: "6px",
-          padding: "18px",
-          marginBottom: "20px",
+          display: "grid",
+          gridTemplateColumns: `repeat(${view.measures.length}, 1fr)`,
+          gap: "12px",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            borderBottom: `1px solid ${BRAND.navySoft}`,
-            paddingBottom: "10px",
-            marginBottom: "14px",
-          }}
-        >
-          <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.06em" }}>
-            NAV &amp; ADMINISTRATOR OVERSIGHT DASHBOARD
-          </span>
-          <span style={{ fontSize: "11px", color: BRAND.blueLight }}>Illustrative Control Scorecard</span>
-        </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "12px" }}>
-          <div style={{ backgroundColor: BRAND.navyMuted, padding: "12px", borderRadius: "4px" }}>
-            <div style={{ fontSize: "10.5px", color: "#CBD5E1" }}>Reporting Timeliness</div>
-            <div style={{ fontFamily: SERIF, fontSize: "20px", fontWeight: 700, marginTop: "4px" }}>
-              98.4%
-            </div>
-            <div style={{ fontSize: "11px", color: BRAND.blueLight, marginTop: "2px" }}>
-              On-time LP &amp; close delivery
-            </div>
+        {view.measures.map((m) => (
+          <div key={m.k} style={{ backgroundColor: BRAND.navyMuted, padding: "12px", borderRadius: "4px" }}>
+            <div style={{ fontFamily: SERIF, fontSize: "16px", fontWeight: 700, lineHeight: 1.25 }}>{m.k}</div>
+            <div style={{ fontSize: "11px", color: BRAND.blueLight, marginTop: "4px" }}>{m.v}</div>
           </div>
-          <div style={{ backgroundColor: BRAND.navyMuted, padding: "12px", borderRadius: "4px" }}>
-            <div style={{ fontSize: "10.5px", color: "#CBD5E1" }}>Open Reconciliation Breaks</div>
-            <div style={{ fontFamily: SERIF, fontSize: "20px", fontWeight: 700, marginTop: "4px" }}>
-              -42%
-            </div>
-            <div style={{ fontSize: "11px", color: BRAND.blueLight, marginTop: "2px" }}>
-              Daily exception triage
-            </div>
-          </div>
-          <div style={{ backgroundColor: BRAND.navyMuted, padding: "12px", borderRadius: "4px" }}>
-            <div style={{ fontSize: "10.5px", color: "#CBD5E1" }}>Data Quality Score</div>
-            <div style={{ fontFamily: SERIF, fontSize: "20px", fontWeight: 700, marginTop: "4px" }}>
-              99.2%
-            </div>
-            <div style={{ fontSize: "11px", color: BRAND.blueLight, marginTop: "2px" }}>
-              Validated across admin &amp; GL
-            </div>
-          </div>
-        </div>
+        ))}
       </div>
-    );
-  }
-
-  if (capabilityId === "operating-model") {
-    return (
-      <div
-        style={{
-          backgroundColor: BRAND.navy,
-          color: BRAND.white,
-          borderRadius: "6px",
-          padding: "18px",
-          marginBottom: "20px",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            borderBottom: `1px solid ${BRAND.navySoft}`,
-            paddingBottom: "10px",
-            marginBottom: "14px",
-          }}
-        >
-          <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.06em" }}>
-            MIDDLE &amp; BACK OFFICE READINESS SCORECARD
-          </span>
-          <span style={{ fontSize: "11px", color: BRAND.blueLight }}>Illustrative Target Benchmarks</span>
-        </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "10px" }}>
-          {[
-            { k: "99.6%", v: "NAV Accuracy" },
-            { k: "98.1%", v: "Auto-Rec Rate" },
-            { k: "96.7%", v: "Break Resolution" },
-            { k: "97.7%", v: "Close Timeliness" },
-          ].map((m) => (
-            <div key={m.v} style={{ backgroundColor: BRAND.navyMuted, padding: "10px", borderRadius: "4px" }}>
-              <div style={{ fontFamily: SERIF, fontSize: "18px", fontWeight: 700 }}>{m.k}</div>
-              <div style={{ fontSize: "10.5px", color: "#CBD5E1", marginTop: "2px" }}>{m.v}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  return null;
+    </div>
+  );
 }
 
 function CapabilityIcon({ id }: { id: string }) {
@@ -1664,75 +1585,6 @@ function CapabilityIcon({ id }: { id: string }) {
           <rect x="3" y="5" width="18" height="14" rx="1.5" />
           <path d="M3 10h18M7 15h4M15 15h2" />
         </>
-      )}
-    </svg>
-  );
-}
-
-function ServicesBannerVisual() {
-  return (
-    <svg
-      viewBox="0 0 920 156"
-      role="img"
-      aria-label="End-to-end private markets operating architecture schematic"
-      style={{
-        width: "100%",
-        height: "auto",
-        display: "block",
-        borderRadius: "6px",
-        border: `1px solid ${BRAND.border}`,
-        marginBottom: "24px",
-      }}
-    >
-      <rect width="920" height="156" fill={BRAND.navy} />
-      <g stroke={BRAND.navyMuted} strokeWidth="1">
-        <line x1="0" y1="39" x2="920" y2="39" />
-        <line x1="0" y1="78" x2="920" y2="78" />
-        <line x1="0" y1="117" x2="920" y2="117" />
-      </g>
-      <text
-        x="28"
-        y="34"
-        fill={BRAND.blueLight}
-        fontSize="10"
-        fontFamily={SANS}
-        fontWeight="700"
-        letterSpacing="1.6"
-      >
-        END-TO-END OPERATING ARCHITECTURE
-      </text>
-      <text x="28" y="60" fill={BRAND.white} fontSize="20" fontFamily={SERIF} fontWeight="700">
-        Aligned Controls Across Every Fund Function
-      </text>
-      {["Investments", "Operations", "Treasury", "Accounting", "Data & AI", "Oversight"].map(
-        (lbl, i) => {
-          const x = 28 + i * 146;
-          return (
-            <g key={lbl} transform={`translate(${x}, 82)`}>
-              <rect
-                width="134"
-                height="48"
-                rx="4"
-                fill={BRAND.navyMuted}
-                stroke={BRAND.blueMid}
-                strokeWidth="1"
-              />
-              <text
-                x="12"
-                y="20"
-                fill={BRAND.blueLight}
-                fontSize="9.5"
-                fontFamily="monospace"
-                fontWeight="700"
-              >
-                0{i + 1}
-              </text>
-              <text x="12" y="36" fill={BRAND.white} fontSize="11.5" fontFamily={SANS} fontWeight="600">
-                {lbl}
-              </text>
-            </g>
-          );
-        }
       )}
     </svg>
   );
@@ -1933,14 +1785,12 @@ function EngagementReadinessVisual() {
           lineHeight: 1.35,
         }}
       >
-        Every inquiry is reviewed directly by a Continuum Managing Director or Senior Advisor.
+        Every inquiry is reviewed directly by Continuum&apos;s Founder or a Senior Advisor.
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
         {[
-          { k: "24 Hours", v: "Principal response" },
           { k: "Confidential", v: "NDA-ready discovery" },
-          { k: "Vendor-Agnostic", v: "Objective advice" },
-          { k: "New York & US", v: "National coverage" },
+          { k: "New York, NY", v: "Where we are based" },
         ].map((item) => (
           <div
             key={item.k}
@@ -1965,7 +1815,14 @@ function EngagementReadinessVisual() {
 export default function ContinuumRedesignMockup() {
   const [page, setPage] = useState<PageId>("home");
   const [viewport, setViewport] = useState<ViewportMode>("desktop");
-  const [showIntro, setShowIntro] = useState<boolean>(true);
+  const [showIntro, setShowIntro] = useState<boolean>(() => {
+    // Play the logo intro once per browser session; "Replay Intro" still shows it on demand.
+    try {
+      return window.sessionStorage.getItem("cas-intro-seen") !== "1";
+    } catch {
+      return true;
+    }
+  });
   const [introKey, setIntroKey] = useState<number>(0);
   const [selectedServiceId, setSelectedServiceId] = useState<string>(CAPABILITIES[0].id);
   const [selectedMemberIdx, setSelectedMemberIdx] = useState<number>(0);
@@ -2178,7 +2035,14 @@ export default function ContinuumRedesignMockup() {
           <ContinuumIntroOverlay
             key={introKey}
             isMobile={isMobile}
-            onComplete={() => setShowIntro(false)}
+            onComplete={() => {
+              try {
+                window.sessionStorage.setItem("cas-intro-seen", "1");
+              } catch {
+                /* storage unavailable: the intro simply plays again next load */
+              }
+              setShowIntro(false);
+            }}
           />
         )}
 
@@ -2245,13 +2109,14 @@ export default function ContinuumRedesignMockup() {
             </button>
 
             {!isMobile ? (
-              <nav style={{ display: "flex", alignItems: "center", gap: "18px" }}>
+              <nav aria-label="Primary" style={{ display: "flex", alignItems: "center", gap: "18px" }}>
                 {navItems.map((item) => {
                   const active = page === item.id;
                   return (
                     <button
                       key={item.id}
                       onClick={() => navigate(item.id)}
+                      aria-current={active ? "page" : undefined}
                       style={{
                         background: "none",
                         border: "none",
@@ -2288,6 +2153,7 @@ export default function ContinuumRedesignMockup() {
             ) : (
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                aria-expanded={mobileMenuOpen}
                 style={{
                   backgroundColor: BRAND.grayBg,
                   border: `1px solid ${BRAND.border}`,
@@ -2690,7 +2556,7 @@ export default function ContinuumRedesignMockup() {
             {/* Representative Outcomes */}
             <section style={{ ...bandPad, backgroundColor: BRAND.white }}>
               <div style={innerStyle}>
-                <div style={eyebrowStyle}>Illustrative Engagements</div>
+                <div style={eyebrowStyle}>Selected Engagements</div>
                 <h2
                   style={{
                     fontFamily: SERIF,
@@ -2699,7 +2565,7 @@ export default function ContinuumRedesignMockup() {
                     margin: "0 0 24px 0",
                   }}
                 >
-                  Typical Engagements for Institutional Managers
+                  Recent Work for Institutional Managers
                 </h2>
                 <div
                   style={{
@@ -2716,6 +2582,8 @@ export default function ContinuumRedesignMockup() {
                         border: `1px solid ${BRAND.border}`,
                         borderRadius: "5px",
                         padding: "20px",
+                        display: "flex",
+                        flexDirection: "column",
                       }}
                     >
                       <div
@@ -2740,7 +2608,7 @@ export default function ContinuumRedesignMockup() {
                           {item.tag}
                         </span>
                         <span style={{ fontSize: "11px", fontWeight: 700, color: BRAND.navy }}>
-                          {item.metric}
+                          Use Case
                         </span>
                       </div>
                       <h3
@@ -2754,9 +2622,31 @@ export default function ContinuumRedesignMockup() {
                       >
                         {item.title}
                       </h3>
-                      <p style={{ fontSize: "13px", lineHeight: 1.6, color: BRAND.muted, margin: 0 }}>
+                      <p
+                        style={{ fontSize: "13px", lineHeight: 1.6, color: BRAND.muted, margin: "0 0 14px 0" }}
+                      >
                         {item.detail}
                       </p>
+                      <button
+                        onClick={() => {
+                          setSelectedInsightId(item.insightId);
+                          setInsightFilter("All");
+                          navigate("insights");
+                        }}
+                        style={{
+                          marginTop: "auto",
+                          alignSelf: "flex-start",
+                          background: "none",
+                          border: "none",
+                          padding: 0,
+                          color: BRAND.blue,
+                          fontSize: "12px",
+                          fontWeight: 600,
+                          cursor: "pointer",
+                        }}
+                      >
+                        Read the use case →
+                      </button>
                     </div>
                   ))}
                 </div>
@@ -2792,7 +2682,7 @@ export default function ContinuumRedesignMockup() {
                         margin: 0,
                       }}
                     >
-                      Practitioner-Led Across Every Engagement
+                      The Continuum Team
                     </h2>
                   </div>
                   <button
@@ -3043,11 +2933,8 @@ export default function ContinuumRedesignMockup() {
                   margin: "0 0 22px 0",
                 }}
               >
-                Select a capability below to inspect rebuilt executive visuals, target outcomes, and
-                deliverables.
+                Select a capability below to see its target outcomes and deliverables.
               </p>
-
-              {!isMobile && <ServicesBannerVisual />}
 
               <div
                 style={{
@@ -3628,8 +3515,7 @@ export default function ContinuumRedesignMockup() {
                     }}
                   >
                     By combining senior practitioner experience with a vetted ecosystem of
-                    technology, data, and operating partners, Continuum accelerates implementation
-                    while remaining strictly vendor-agnostic and aligned with client outcomes.
+                    technology, data, and operating partners, Continuum accelerates implementation.
                   </p>
                   <div
                     style={{
@@ -3781,6 +3667,9 @@ export default function ContinuumRedesignMockup() {
                     }}
                   >
                     {TEAM_MEMBERS[selectedMemberIdx].name}
+                    {TEAM_MEMBERS[selectedMemberIdx].credentials
+                      ? `, ${TEAM_MEMBERS[selectedMemberIdx].credentials}`
+                      : ""}
                   </h2>
                   <p style={{ fontSize: "14px", lineHeight: 1.65, color: BRAND.ink, margin: 0 }}>
                     {TEAM_MEMBERS[selectedMemberIdx].bio}
@@ -4155,9 +4044,13 @@ export default function ContinuumRedesignMockup() {
                         lineHeight: 1.6,
                       }}
                     >
-                      <strong>Inquiry received (Mock-up Preview).</strong> Thank you
-                      {formName ? `, ${formName}` : ""}. A Continuum principal will follow up
-                      regarding <em>{formTopic}</em>.
+                      <strong>Almost done{formName ? `, ${formName}` : ""}.</strong> Your email app should
+                      have opened with your request about <em>{formTopic}</em> ready to send. If it
+                      did not, email us at{" "}
+                      <a href={`mailto:${EMAIL_ADDRESS}`} style={{ color: BRAND.successInk, fontWeight: 600 }}>
+                        {EMAIL_ADDRESS}
+                      </a>
+                      .
                       <div style={{ marginTop: "12px" }}>
                         <button
                           onClick={() => setFormSubmitted(false)}
@@ -4180,6 +4073,19 @@ export default function ContinuumRedesignMockup() {
                     <form
                       onSubmit={(e: { preventDefault: () => void }) => {
                         e.preventDefault();
+                        // No form service is connected yet: open the visitor's email app with the request filled in.
+                        const subject = `Consultation request: ${formTopic}`;
+                        const body = [
+                          `Name: ${formName}`,
+                          `Work email: ${formEmail}`,
+                          `Firm / fund: ${formFirm}`,
+                          `Area of interest: ${formTopic}`,
+                          "",
+                          formMessage,
+                        ].join("\n");
+                        window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(
+                          subject,
+                        )}&body=${encodeURIComponent(body)}`;
                         setFormSubmitted(true);
                       }}
                       style={{ display: "flex", flexDirection: "column", gap: "12px" }}
@@ -4193,6 +4099,7 @@ export default function ContinuumRedesignMockup() {
                       >
                         <div>
                           <label
+                            htmlFor="cas-name"
                             style={{
                               display: "block",
                               fontSize: "12px",
@@ -4204,6 +4111,10 @@ export default function ContinuumRedesignMockup() {
                             Full Name
                           </label>
                           <input
+                            id="cas-name"
+                            type="text"
+                            autoComplete="name"
+                            required
                             value={formName}
                             onChange={(e: { target: { value: string } }) => setFormName(e.target.value)}
                             placeholder="Jane Doe"
@@ -4220,6 +4131,7 @@ export default function ContinuumRedesignMockup() {
                         </div>
                         <div>
                           <label
+                            htmlFor="cas-email"
                             style={{
                               display: "block",
                               fontSize: "12px",
@@ -4231,6 +4143,10 @@ export default function ContinuumRedesignMockup() {
                             Work Email
                           </label>
                           <input
+                            id="cas-email"
+                            type="email"
+                            autoComplete="email"
+                            required
                             value={formEmail}
                             onChange={(e: { target: { value: string } }) => setFormEmail(e.target.value)}
                             placeholder="jane@fund.com"
@@ -4256,6 +4172,7 @@ export default function ContinuumRedesignMockup() {
                       >
                         <div>
                           <label
+                            htmlFor="cas-firm"
                             style={{
                               display: "block",
                               fontSize: "12px",
@@ -4267,6 +4184,9 @@ export default function ContinuumRedesignMockup() {
                             Firm / Fund Name
                           </label>
                           <input
+                            id="cas-firm"
+                            type="text"
+                            autoComplete="organization"
                             value={formFirm}
                             onChange={(e: { target: { value: string } }) => setFormFirm(e.target.value)}
                             placeholder="Example Capital Partners"
@@ -4283,6 +4203,7 @@ export default function ContinuumRedesignMockup() {
                         </div>
                         <div>
                           <label
+                            htmlFor="cas-topic"
                             style={{
                               display: "block",
                               fontSize: "12px",
@@ -4294,6 +4215,7 @@ export default function ContinuumRedesignMockup() {
                             Area of Interest
                           </label>
                           <select
+                            id="cas-topic"
                             value={formTopic}
                             onChange={(e: { target: { value: string } }) => setFormTopic(e.target.value)}
                             style={{
@@ -4317,6 +4239,7 @@ export default function ContinuumRedesignMockup() {
 
                       <div>
                         <label
+                            htmlFor="cas-message"
                           style={{
                             display: "block",
                             fontSize: "12px",
@@ -4328,6 +4251,7 @@ export default function ContinuumRedesignMockup() {
                           How can we help?
                         </label>
                         <textarea
+                            id="cas-message"
                           rows={3}
                           value={formMessage}
                           onChange={(e: { target: { value: string } }) => setFormMessage(e.target.value)}
