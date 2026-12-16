@@ -1920,7 +1920,7 @@ export default function ContinuumRedesignMockup() {
     { id: "home", label: "Home" },
     { id: "services", label: "Advisory Services" },
     { id: "approach", label: "Approach" },
-    { id: "partnerships", label: "Partnerships" },
+    { id: "partnerships", label: "Strategic Partnerships" },
     { id: "team", label: "Team" },
     { id: "insights", label: "Insights" },
   ];
@@ -2772,7 +2772,7 @@ export default function ContinuumRedesignMockup() {
                         margin: 0,
                       }}
                     >
-                      White Papers &amp; Use Cases
+                      White Papers
                     </h2>
                   </div>
                   <button
@@ -2797,12 +2797,14 @@ export default function ContinuumRedesignMockup() {
                     gap: "16px",
                   }}
                 >
-                  {INSIGHTS.slice(0, 3).map((article) => (
+                  {INSIGHTS.filter((a) => a.category === "White Papers")
+                    .slice(0, 3)
+                    .map((article) => (
                     <div
                       key={article.id}
                       onClick={() => {
                         setSelectedInsightId(article.id);
-                        setInsightFilter("All");
+                        setInsightFilter("White Papers");
                         navigate("insights");
                       }}
                       style={{
@@ -2826,7 +2828,7 @@ export default function ContinuumRedesignMockup() {
                             marginBottom: "6px",
                           }}
                         >
-                          {article.category} · {article.date}
+                          {article.date}
                         </div>
                         <h3
                           style={{
