@@ -1207,8 +1207,8 @@ function ContinuumIntroOverlay({
           className="cas-intro-logo"
           src={LOGO_URL}
           alt=""
-          width={isMobile ? 168 : 220}
-          height={isMobile ? 168 : 220}
+          width={isMobile ? 140 : 164}
+          height={isMobile ? 140 : 164}
           style={{ display: "block", marginBottom: "14px" }}
         />
 
