@@ -10,5 +10,5 @@ Every page and advisory service has its own address (for example `/team/`, `/adv
 
 ## Still open before launch
 - The contact form opens the visitor's email program. Connect it to a form service once the host is chosen.
-- The Privacy Policy and Terms of Use carry a "Draft for legal review" notice until counsel approves them.
+- The Privacy Policy describes Wix hosting, Wix visitor analytics and Wix cookies. If the site is hosted elsewhere or uses a different analytics tool, update sections 2 and 4 and the "Last revised" date (LEGAL_REVISED in src/App.tsx). Neither legal page has been reviewed by counsel.
 - Content still open: Accounting & Operations page wording (from the website slides), the Insights PDFs at source, Brian Murphy's photo.
