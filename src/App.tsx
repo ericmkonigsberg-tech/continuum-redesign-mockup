@@ -1948,9 +1948,9 @@ function PartnerEcosystemVisual() {
     { lines: ["Data Aggregation", "& Intelligence", "Layer"], dark: true, icon: "nodes" },
     { lines: ["Specialist", "Operating", "Advisors"], dark: false, icon: "person" },
   ];
-  const CX = 330;
-  const CY = 318;
-  const RING = 218;
+  const CX = 372;
+  const CY = 366;
+  const RING = 262;
   const R = 82;
   const HUB = 112;
   const pale = "#EAF2FC";
@@ -2015,30 +2015,32 @@ function PartnerEcosystemVisual() {
 
   return (
     <svg
-      viewBox="0 0 660 640"
+      viewBox="0 0 744 724"
       role="img"
       aria-label="The Continuum logo at the centre of seven partner categories: liquidity, treasury and financing platforms; margin, collateral and capital efficiency; fund and investor data and analytics providers; credit, collateral and portfolio monitoring; accounting, general ledger, partnership accounting and loan management systems; data aggregation and intelligence layer; and specialist operating advisors."
       style={{ width: "100%", height: "auto", display: "block" }}
     >
-      {/* connectors */}
-      {nodes.map((n, i) => {
-        const a = (-90 + (i * 360) / nodes.length) * (Math.PI / 180);
-        const x1 = CX + Math.cos(a) * (HUB + 6);
-        const y1 = CY + Math.sin(a) * (HUB + 6);
-        const x2 = CX + Math.cos(a) * (RING - R);
-        const y2 = CY + Math.sin(a) * (RING - R);
-        return (
-          <g key={n.lines.join(" ")}>
-            <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#5B9BE6" strokeWidth="1.6" />
-            <circle cx={x1} cy={y1} r="3.6" fill="#5B9BE6" />
-          </g>
-        );
-      })}
       {/* hub */}
       <circle cx={CX} cy={CY} r={HUB + 16} fill="#F3F8FE" stroke="#D5E5F8" strokeWidth="1" />
       <circle cx={CX} cy={CY} r={HUB + 6} fill="none" stroke="#5B9BE6" strokeWidth="1.6" />
       <circle cx={CX} cy={CY} r={HUB} fill={BRAND.white} />
       <image href={LOGO_URL} x={CX - 92} y={CY - 92} width="184" height="184" />
+      {/* connectors: a line from the hub to each category, with a dot where it meets the circle */}
+      {nodes.map((n, i) => {
+        const a = (-90 + (i * 360) / nodes.length) * (Math.PI / 180);
+        const x1 = CX + Math.cos(a) * (HUB + 16);
+        const y1 = CY + Math.sin(a) * (HUB + 16);
+        const x2 = CX + Math.cos(a) * (RING - R - 5);
+        const y2 = CY + Math.sin(a) * (RING - R - 5);
+        const xd = CX + Math.cos(a) * (RING - R - 16);
+        const yd = CY + Math.sin(a) * (RING - R - 16);
+        return (
+          <g key={n.lines.join(" ")}>
+            <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#5B9BE6" strokeWidth="2" />
+            <circle cx={xd} cy={yd} r="4.5" fill="#2F7BDD" stroke={BRAND.white} strokeWidth="1.5" />
+          </g>
+        );
+      })}
       {/* categories */}
       {nodes.map((n, i) => {
         const a = (-90 + (i * 360) / nodes.length) * (Math.PI / 180);
