@@ -332,7 +332,7 @@ const SERVICES: Service[] = [
     "related": ["uc-service-platform-assessment", "uc-private-credit-operating-model"],
     "num": "04",
     "title": "Fund Accounting & NAV",
-    "headline": "Operational Excellence.",
+    "headline": "Operational Excellence. Accurate Records. Confident Decisions.",
     "intro": [
       "We partner with private markets firms to modernize accounting and operations from end to end, delivering accurate NAVs, timely reporting, and scalable processes across complex fund structures.",
       "By combining deep domain expertise with technology and AI-enabled automation, we help you strengthen controls, improve efficiency, and drive institutional confidence at every step of the lifecycle."
@@ -369,6 +369,23 @@ const SERVICES: Service[] = [
         "desc": "Leverage automation and AI to eliminate manual work, integrate systems (e.g., Hazeltree, Kyriba, GTreasury) and improve data quality.",
         "bullets": []
       }
+    ],
+    "processHeading": "Our Process: Disciplined. Data-Driven. Results-Focused.",
+    "process": [
+      ["Discover", "Evaluate current state across people, process, data, and technology."],
+      ["Analyze", "Identify gaps, risks, and inefficiencies impacting accuracy and scalability."],
+      ["Design", "Develop future-state operating model, controls, and close calendar optimization."],
+      ["Implement", "Execute solutions, automate workflows, and integrate systems with precision and control."],
+      ["Monitor", "Track KPIs, data quality, and process performance with real-time dashboards and alerts."],
+      ["Deliver Value", "Stronger controls, faster close, investor confidence, and scalable growth."]
+    ],
+    "value": [
+      "Accurate NAVs and financial statements",
+      "Faster close and reporting cycles",
+      "Stronger controls and audit readiness",
+      "Improved data quality and transparency",
+      "Operational efficiency and cost savings",
+      "Greater confidence from LPs and boards"
     ]
   },
   {
