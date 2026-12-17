@@ -6141,7 +6141,6 @@ export default function ContinuumRedesignMockup() {
                 flexWrap: "wrap",
               }}
             >
-              <ContinuumEmblem size={OPEN_LAYOUT ? 52 : 44} inverted />
               <span>
                 <strong style={{ color: BRAND.white, display: OPEN_LAYOUT ? "block" : undefined }}>
                   Continuum Alternative Services LLC
