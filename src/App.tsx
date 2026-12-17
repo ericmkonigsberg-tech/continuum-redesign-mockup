@@ -331,8 +331,8 @@ const SERVICES: Service[] = [
     "id": "fund-accounting",
     "related": ["uc-service-platform-assessment", "uc-private-credit-operating-model"],
     "num": "04",
-    "title": "Accounting & Operations",
-    "headline": "Operational Excellence.",
+    "title": "Fund Accounting & NAV",
+    "headline": "Operational Excellence. Accurate Records. Confident Decisions.",
     "intro": [
       "We partner with private markets firms to modernize accounting and operations from end to end, delivering accurate NAVs, timely reporting, and scalable processes across complex fund structures.",
       "By combining deep domain expertise with technology and AI-enabled automation, we help you strengthen controls, improve efficiency, and drive institutional confidence at every step of the lifecycle."
@@ -341,7 +341,7 @@ const SERVICES: Service[] = [
     "caps": [
       {
         "title": "Fund Accounting & NAV Oversight",
-        "desc": "Accurate NAVs across PE, credit, hedge and GP structures, with robust close calendars and controls.",
+        "desc": "Accurate NAVs across PE, credit, hedge, GP and BDC structures, with robust close calendars and controls.",
         "bullets": []
       },
       {
@@ -369,6 +369,23 @@ const SERVICES: Service[] = [
         "desc": "Leverage automation and AI to eliminate manual work, integrate systems (e.g., Hazeltree, Kyriba, GTreasury) and improve data quality.",
         "bullets": []
       }
+    ],
+    "processHeading": "Our Process: Disciplined. Data-Driven. Results-Focused.",
+    "process": [
+      ["Discover", "Evaluate current state across people, process, data, and technology."],
+      ["Analyze", "Identify gaps, risks, and inefficiencies impacting accuracy and scalability."],
+      ["Design", "Develop future-state operating model, controls, and close calendar optimization."],
+      ["Implement", "Execute solutions, automate workflows, and integrate systems with precision and control."],
+      ["Monitor", "Track KPIs, data quality, and process performance with real-time dashboards and alerts."],
+      ["Deliver Value", "Stronger controls, faster close, investor confidence, and scalable growth."]
+    ],
+    "value": [
+      "Accurate NAVs and financial statements",
+      "Faster close and reporting cycles",
+      "Stronger controls and audit readiness",
+      "Improved data quality and transparency",
+      "Operational efficiency and cost savings",
+      "Greater confidence from LPs and boards"
     ]
   },
   {
@@ -461,7 +478,7 @@ const SERVICES: Service[] = [
     "banded": true,
     "related": ["uc-private-credit-operating-model", "uc-global-asset-manager-coo"],
     "num": "06",
-    "title": "Middle/Back Office",
+    "title": "Operating Model Transformation",
     "fullTitle": "Middle/Back Office Operating Model & Institutional Readiness",
     "headline": "Building Institutional Infrastructure. Enabling Scalable Growth.",
     "intro": [
@@ -801,6 +818,20 @@ const TEAM_MEMBERS: TeamMember[] = [
     ],
   },
   {
+    name: "Brian Murphy",
+    role: "Founding Principal",
+    focus: "Private Markets Business Development & Strategic Partnerships",
+    initials: "BM",
+    accent: "#1F66C1",
+    photoUrl: BASE + "team/brian-murphy.jpg",
+    bio: [
+      "Brian Murphy is a Founding Principal of Continuum Alternative Services, leading client origination, strategic partnerships, and business development across private equity, private credit, and alternative investment markets.",
+      "With more than 30 years of industry experience, he has held senior leadership roles at SEI, Citco, Citi, Lehman Brothers, Goldman Sachs, Morgan Stanley, and J.P. Morgan, building long-standing relationships with many of the industry's leading asset managers.",
+      "Most recently, Brian led private markets business development for SEI Fund Administration, originating and onboarding mandates for many of the industry's largest sponsors while managing a client pipeline exceeding $200 billion in assets.",
+      "His deep market relationships and practical understanding of fund administration, financing, operations, and technology make him a trusted advisor to private markets firms seeking scalable growth and institutional solutions.",
+    ],
+  },
+  {
     name: "Kelly Adams",
     linkedinUrl: "https://www.linkedin.com/in/kelly-adams-17539b1/",
     role: "Senior Advisor",
@@ -816,23 +847,6 @@ const TEAM_MEMBERS: TeamMember[] = [
       "Previously, Kelly held senior technology leadership roles at AIG, where he oversaw global investment technology supporting a $350 billion asset portfolio and led major initiatives involving cloud-based data warehouses, data governance, front-office analytics, cybersecurity, and the migration of enterprise data infrastructure to Snowflake.",
       "Kelly combines deep technical expertise with extensive investment-industry experience across private credit, fixed income, equities, derivatives, structured products, and real estate. He is particularly skilled at translating complex technology and data challenges into practical operating solutions that connect investment, operations, accounting, risk, and reporting requirements.",
       "At Continuum, Kelly works with clients to modernize their data and technology environments, strengthen data governance, evaluate and integrate investment platforms, develop scalable data architectures, and identify opportunities to leverage AI across the private markets operating model."
-    ],
-  },
-  {
-    name: "Adam Alesandro",
-    role: "Strategic Technology Advisor",
-    focus: "Technology, Data & AI",
-    initials: "AA",
-    accent: "#1A325C",
-    photoUrl:
-      BASE + "team/adam-alesandro.jpg",
-    bio: [
-      "Adam Alesandro is a Strategic Technology Advisor to Continuum Alternative Services and Founder and Principal of Elevenscale, where he focuses on technology strategy, platform architecture, data infrastructure, engineering, automation, and AI-enabled solutions across private markets and alternative investment platforms.",
-      "Adam brings more than 20 years of alternative investment technology experience across private equity, private credit, hedge funds, and fund administration. Throughout his career, he has held senior technology leadership roles spanning technology strategy, platform development, systems architecture, data management, integrations, and application development.",
-      "Adam has held senior technology leadership roles at Steadfast Financial, HedgeServ, and Stonegate Global Fund Services and previously founded and led Signalbase, Inc. His experience includes designing and modernizing technology platforms that support complex investment, operational, accounting, data, and reporting requirements across alternative asset managers and service providers.",
-      "Adam combines deep technical and engineering expertise with extensive knowledge of alternative investment operating environments. He is particularly skilled at translating complex business and operational requirements into scalable technology architectures, integrated data solutions, automated workflows, and practical implementation strategies.",
-      "Through Continuum's strategic partnership with Elevenscale, Adam works with clients to evaluate and modernize their technology environments, design systems and data architectures, integrate investment and accounting platforms, automate workflows and exception management, and develop proprietary technology and AI-enabled solutions.",
-      "Together, Continuum and Elevenscale provide an integrated operating-model and technology perspective—helping private equity and private credit managers connect people, process, data, controls, systems, and service providers to design and implement more scalable private markets operating platforms."
     ],
   },
   {
@@ -1917,109 +1931,137 @@ function CapabilityIcon({ id }: { id: string }) {
 }
 
 function PartnerEcosystemVisual() {
-  const nodes = [
-    { x: 280, y: 40, label: "Liquidity & Treasury", dark: true },
-    { x: 436, y: 90, label: "Margin & Collateral", dark: false },
-    { x: 470, y: 196, label: "Investor Analytics", dark: true },
-    { x: 366, y: 284, label: "Credit & Collateral", dark: false },
-    { x: 194, y: 284, label: "Accounting & Loan GL", dark: true },
-    { x: 90, y: 196, label: "Data & Intelligence", dark: false },
-    { x: 124, y: 90, label: "Operating Advisors", dark: true },
+  /* Modelled on the graphic on the current site's Strategic Partners page:
+     the Continuum logo at the centre, the seven partner categories around it. */
+  const nodes: { lines: string[]; dark: boolean; icon: string }[] = [
+    { lines: ["Liquidity,", "Treasury &", "Financing Platforms"], dark: true, icon: "db" },
+    { lines: ["Margin, Collateral", "& Capital", "Efficiency"], dark: false, icon: "chart" },
+    { lines: ["Fund/Investor", "Data & Analytics", "Providers"], dark: true, icon: "panel" },
+    { lines: ["Credit, Collateral &", "Portfolio", "Monitoring"], dark: false, icon: "shield" },
+    { lines: ["Accounting, G/L,", "Partnership Accounting", "& Loan Management", "Systems"], dark: false, icon: "ledger" },
+    { lines: ["Data Aggregation", "& Intelligence", "Layer"], dark: true, icon: "nodes" },
+    { lines: ["Specialist", "Operating", "Advisors"], dark: false, icon: "person" },
   ];
+  const CX = 330;
+  const CY = 318;
+  const RING = 218;
+  const R = 82;
+  const HUB = 112;
+  const pale = "#EAF2FC";
+
+  const icon = (kind: string, stroke: string) => {
+    const p = { fill: "none", stroke, strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+    switch (kind) {
+      case "db":
+        return (
+          <g {...p}>
+            <ellipse cx="0" cy="-8" rx="11" ry="4.5" />
+            <path d="M-11 -8v16c0 2.5 4.9 4.5 11 4.5s11-2 11-4.5v-16" />
+            <path d="M-11 -2.5c0 2.5 4.9 4.5 11 4.5s11-2 11-4.5M-11 3c0 2.5 4.9 4.5 11 4.5s11-2 11-4.5" />
+          </g>
+        );
+      case "chart":
+        return (
+          <g {...p}>
+            <path d="M-11 12v-7M-3.5 12v-11M4 12v-9M11.5 12v-15" strokeWidth="3.4" />
+            <path d="M-12 -4l7-6 6 4 10-8M6 -14h5v5" />
+          </g>
+        );
+      case "panel":
+        return (
+          <g {...p}>
+            <rect x="-12" y="-11" width="24" height="22" rx="2" />
+            <path d="M-12 -5h24M-6 6v-4M0 6v-7M6 6v-5" />
+          </g>
+        );
+      case "shield":
+        return (
+          <g {...p}>
+            <path d="M0 -13l11 4v8c0 7-4.6 11.5-11 14-6.4-2.5-11-7-11-14v-8z" />
+            <path d="M-4.5 0l3.5 3.5 6-7" />
+          </g>
+        );
+      case "ledger":
+        return (
+          <g {...p}>
+            <rect x="-13" y="-11" width="26" height="22" rx="2" />
+            <path d="M-13 -4h26M-13 3.5h26M0 -11v22M-8.5 -7.5h4M-8.5 0h4M-8.5 7h4M4.5 -7.5h4M4.5 0h4M4.5 7h4" />
+          </g>
+        );
+      case "nodes":
+        return (
+          <g {...p}>
+            <circle cx="0" cy="-9" r="3.6" />
+            <circle cx="-10" cy="8" r="3.6" />
+            <circle cx="10" cy="8" r="3.6" />
+            <path d="M0 -5.4v6M0 0.6l-7.6 5M0 0.6l7.6 5" />
+          </g>
+        );
+      default:
+        return (
+          <g {...p}>
+            <circle cx="0" cy="-6" r="6" />
+            <path d="M-12 12c0-6.5 5.4-10 12-10s12 3.5 12 10z" />
+          </g>
+        );
+    }
+  };
 
   return (
     <svg
-      viewBox="0 0 560 330"
+      viewBox="0 0 660 640"
       role="img"
-      aria-label="Continuum independent partner ecosystem hub-and-spoke diagram"
-      style={{
-        width: "100%",
-        height: "auto",
-        display: "block",
-        borderRadius: "6px",
-        border: OPEN_LAYOUT ? "none" : `1px solid ${BRAND.border}`,
-        backgroundColor: OPEN_LAYOUT ? "transparent" : BRAND.grayBg,
-      }}
+      aria-label="The Continuum logo at the centre of seven partner categories: liquidity, treasury and financing platforms; margin, collateral and capital efficiency; fund and investor data and analytics providers; credit, collateral and portfolio monitoring; accounting, general ledger, partnership accounting and loan management systems; data aggregation and intelligence layer; and specialist operating advisors."
+      style={{ width: "100%", height: "auto", display: "block" }}
     >
-      <rect width="560" height="330" fill={OPEN_LAYOUT ? "transparent" : BRAND.grayBg} />
-      <circle
-        cx="280"
-        cy="165"
-        r="118"
-        fill="none"
-        stroke={BRAND.borderStrong}
-        strokeWidth="1"
-        strokeDasharray="4 4"
-      />
-      {nodes.map((n) => (
-        <line
-          key={n.label}
-          x1="280"
-          y1="165"
-          x2={n.x}
-          y2={n.y}
-          stroke={BRAND.blueMid}
-          strokeWidth="1.4"
-          opacity="0.6"
-        />
-      ))}
-      <circle cx="280" cy="165" r="50" fill={BRAND.navy} />
-      <circle cx="280" cy="165" r="44" fill="none" stroke={BRAND.blueLight} strokeWidth="1.2" />
-      <polygon
-        points="280,130 296,139 296,157 280,166 264,157 264,139"
-        fill="none"
-        stroke={BRAND.blueLight}
-        strokeWidth="1.6"
-      />
-      <text
-        x="280"
-        y="182"
-        textAnchor="middle"
-        fill={BRAND.white}
-        fontSize="10.5"
-        fontFamily={SERIF}
-        fontWeight="700"
-        letterSpacing="0.8"
-      >
-        CONTINUUM
-      </text>
-      <text
-        x="280"
-        y="194"
-        textAnchor="middle"
-        fill={BRAND.blueLight}
-        fontSize="7.5"
-        fontFamily={SANS}
-        fontWeight="700"
-        letterSpacing="1"
-      >
-        PARTNER HUB
-      </text>
-      {nodes.map((n) => (
-        <g key={n.label} transform={`translate(${n.x}, ${n.y})`}>
-          <rect
-            x="-76"
-            y="-20"
-            width="152"
-            height="40"
-            rx="4"
-            fill={n.dark ? BRAND.navy : BRAND.white}
-            stroke={n.dark ? BRAND.navy : BRAND.blue}
-            strokeWidth="1.2"
-          />
-          <text
-            x="0"
-            y="4"
-            textAnchor="middle"
-            fill={n.dark ? BRAND.white : BRAND.navy}
-            fontSize="11"
-            fontFamily={SANS}
-            fontWeight="600"
-          >
-            {n.label}
-          </text>
-        </g>
-      ))}
+      {/* connectors */}
+      {nodes.map((n, i) => {
+        const a = (-90 + (i * 360) / nodes.length) * (Math.PI / 180);
+        const x1 = CX + Math.cos(a) * (HUB + 6);
+        const y1 = CY + Math.sin(a) * (HUB + 6);
+        const x2 = CX + Math.cos(a) * (RING - R);
+        const y2 = CY + Math.sin(a) * (RING - R);
+        return (
+          <g key={n.lines.join(" ")}>
+            <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#5B9BE6" strokeWidth="1.6" />
+            <circle cx={x1} cy={y1} r="3.6" fill="#5B9BE6" />
+          </g>
+        );
+      })}
+      {/* hub */}
+      <circle cx={CX} cy={CY} r={HUB + 16} fill="#F3F8FE" stroke="#D5E5F8" strokeWidth="1" />
+      <circle cx={CX} cy={CY} r={HUB + 6} fill="none" stroke="#5B9BE6" strokeWidth="1.6" />
+      <circle cx={CX} cy={CY} r={HUB} fill={BRAND.white} />
+      <image href={LOGO_URL} x={CX - 92} y={CY - 92} width="184" height="184" />
+      {/* categories */}
+      {nodes.map((n, i) => {
+        const a = (-90 + (i * 360) / nodes.length) * (Math.PI / 180);
+        const x = CX + Math.cos(a) * RING;
+        const y = CY + Math.sin(a) * RING;
+        const ink = n.dark ? BRAND.white : BRAND.navy;
+        const first = n.lines.length === 4 ? -6 : 4;
+        return (
+          <g key={n.lines.join(" ")} transform={`translate(${x}, ${y})`}>
+            <circle r={R + 5} fill={n.dark ? "#DCE8F8" : "#F3F8FE"} />
+            <circle r={R} fill={n.dark ? BRAND.navy : pale} stroke={n.dark ? BRAND.navy : "#D5E5F8"} strokeWidth="1" />
+            <g transform={`translate(0, ${n.lines.length === 4 ? -44 : -36})`}>{icon(n.icon, n.dark ? BRAND.white : BRAND.blue)}</g>
+            {n.lines.map((line, k) => (
+              <text
+                key={line}
+                x="0"
+                y={first + k * 16.5}
+                textAnchor="middle"
+                fill={ink}
+                fontSize="13.5"
+                fontFamily={SERIF}
+                fontWeight="500"
+              >
+                {line}
+              </text>
+            ))}
+          </g>
+        );
+      })}
     </svg>
   );
 }
@@ -3775,7 +3817,7 @@ export default function ContinuumRedesignMockup() {
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: isMobile ? "1fr" : "280px 1fr",
+                  gridTemplateColumns: isMobile || mediumScreen ? "1fr" : "280px 1fr",
                   gap: "24px",
                   alignItems: "start",
                 }}
@@ -5030,7 +5072,7 @@ export default function ContinuumRedesignMockup() {
                 {/* Who: always visible beside the biography */}
                 <div
                   style={{
-                    width: isMobile ? "100%" : "360px",
+                    width: isMobile ? "100%" : mediumScreen ? "280px" : "360px",
                     flexShrink: 0,
                     display: "grid",
                     gridTemplateColumns: isMobile ? "1fr 1fr" : "1fr",
@@ -6141,7 +6183,6 @@ export default function ContinuumRedesignMockup() {
                 flexWrap: "wrap",
               }}
             >
-              <ContinuumEmblem size={OPEN_LAYOUT ? 52 : 44} inverted />
               <span>
                 <strong style={{ color: BRAND.white, display: OPEN_LAYOUT ? "block" : undefined }}>
                   Continuum Alternative Services LLC
