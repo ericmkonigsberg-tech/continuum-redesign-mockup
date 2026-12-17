@@ -51,7 +51,7 @@ function readLocation(): { page: PageId; serviceId?: string } {
       : undefined;
   return { page, serviceId };
 }
-type PillarKey = "data" | "processes" | "technology" | "people";
+type PillarKey = "data" | "processes" | "technology" | "people" | "providers";
 type InsightCategory = "All" | "White Papers" | "Use Cases";
 
 /** Makes a clickable card reachable and operable from the keyboard. */
@@ -701,7 +701,7 @@ const HOME_CAPABILITIES: { id: string; num: string; title: string; summary: stri
 
 const FOUR_PILLARS: Record<
   PillarKey,
-  { label: string; headline: string; detail: string }
+  { label: string; headline: string; detail: string; caption?: string }
 > = {
   data: {
     label: "Data",
@@ -726,6 +726,13 @@ const FOUR_PILLARS: Record<
     headline: "Organizational Readiness",
     detail:
       "Team structure, roles, and capabilities to support growth and institutional expectations.",
+  },
+  providers: {
+    label: "Service Providers",
+    caption: "3rd Party Service Providers",
+    headline: "Out-source & Co-Source",
+    detail:
+      "New provider selection and ongoing mark-to-market of current providers: services, technology, coverage model, fees and contract terms.",
   },
 };
 
@@ -1535,11 +1542,12 @@ function FourPillarsVisual({
   activePillar: PillarKey;
   onSelectPillar: (p: PillarKey) => void;
 }) {
-  const nodes: { key: PillarKey; cx: number; cy: number; label: string }[] = [
-    { key: "data", cx: 210, cy: 62, label: "DATA" },
-    { key: "processes", cx: 358, cy: 210, label: "PROCESSES" },
-    { key: "technology", cx: 210, cy: 358, label: "TECHNOLOGY" },
-    { key: "people", cx: 62, cy: 210, label: "PEOPLE" },
+  const nodes: { key: PillarKey; cx: number; cy: number; lines: string[] }[] = [
+    { key: "data", cx: 210, cy: 62, lines: ["DATA"] },
+    { key: "processes", cx: 351, cy: 164, lines: ["PROCESSES"] },
+    { key: "technology", cx: 297, cy: 330, lines: ["TECHNOLOGY"] },
+    { key: "providers", cx: 123, cy: 330, lines: ["SERVICE", "PROVIDERS"] },
+    { key: "people", cx: 69, cy: 164, lines: ["PEOPLE"] },
   ];
 
   const activeData = FOUR_PILLARS[activePillar];
@@ -1553,10 +1561,20 @@ function FourPillarsVisual({
         padding: 0,
       }}
     >
+      <div
+        style={{
+          fontSize: OPEN_LAYOUT ? "13px" : "11.5px",
+          color: BRAND.muted,
+          textAlign: OPEN_LAYOUT ? "center" : "left",
+          marginBottom: "6px",
+        }}
+      >
+        Click nodes to inspect
+      </div>
       <svg
-        viewBox="0 0 420 420"
+        viewBox="0 0 420 424"
         role="img"
-        aria-label="Interactive four-pillar diagram: Data, Processes, Technology, and People orbiting a connected operating intelligence hub"
+        aria-label="Interactive diagram: Data, Processes, Technology, Service Providers and People around a connected operating hub"
         style={{ width: "100%", maxWidth: "350px", height: "auto", display: "block", margin: "0 auto" }}
       >
         <circle
@@ -1570,10 +1588,11 @@ function FourPillarsVisual({
           opacity="0.7"
         />
         {[
-          [104, 104],
-          [316, 104],
-          [316, 316],
-          [104, 316],
+          [298, 89],
+          [353, 256],
+          [210, 360],
+          [67, 256],
+          [122, 89],
         ].map(([x, y], i) => (
           <circle key={i} cx={x} cy={y} r="5.5" fill={BRAND.blue} />
         ))}
@@ -1647,7 +1666,7 @@ function FourPillarsVisual({
               key={node.key}
               onClick={() => onSelectPillar(node.key)}
               {...pressable(() => onSelectPillar(node.key))}
-              aria-label={`Show the ${node.key} pillar`}
+              aria-label={`Show ${FOUR_PILLARS[node.key].label}`}
               style={{ cursor: "pointer" }}
             >
               <circle
@@ -1659,7 +1678,7 @@ function FourPillarsVisual({
                 strokeWidth={isSelected ? "2.4" : "1.5"}
               />
               <g
-                transform={`translate(${node.cx - 12}, ${node.cy - 28})`}
+                transform={`translate(${node.cx - 12}, ${node.cy - (node.lines.length > 1 ? 34 : 28)})`}
                 fill="none"
                 stroke={isSelected ? BRAND.blueLight : BRAND.navy}
                 strokeWidth="1.7"
@@ -1682,6 +1701,12 @@ function FourPillarsVisual({
                 {node.key === "technology" && (
                   <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.2 1.4 1.3 2.4h5c.1-1 .6-1.8 1.3-2.4A6 6 0 0 0 12 3z" />
                 )}
+                {node.key === "providers" && (
+                  <>
+                    <rect x="3.5" y="8" width="17" height="11.5" rx="1.8" />
+                    <path d="M9 8V6.2c0-.9.7-1.7 1.7-1.7h2.6c1 0 1.7.8 1.7 1.7V8M3.5 13h17M12 12v2.2" />
+                  </>
+                )}
                 {node.key === "people" && (
                   <>
                     <circle cx="12" cy="8" r="3" />
@@ -1691,21 +1716,24 @@ function FourPillarsVisual({
                   </>
                 )}
               </g>
-              <text
-                x={node.cx}
-                y={node.cy + 14}
-                textAnchor="middle"
-                fill={isSelected ? BRAND.white : BRAND.navy}
-                fontSize="10.5"
-                fontFamily={SANS}
-                fontWeight="700"
-                letterSpacing="0.8"
-              >
-                {node.label}
-              </text>
+              {node.lines.map((line, k) => (
+                <text
+                  key={line}
+                  x={node.cx}
+                  y={node.cy + (node.lines.length > 1 ? 6 : 14) + k * 12.5}
+                  textAnchor="middle"
+                  fill={isSelected ? BRAND.white : BRAND.navy}
+                  fontSize={node.lines.length > 1 ? "9.5" : "10.5"}
+                  fontFamily={SANS}
+                  fontWeight="700"
+                  letterSpacing="0.8"
+                >
+                  {line}
+                </text>
+              ))}
               <rect
                 x={node.cx - 14}
-                y={node.cy + 22}
+                y={node.cy + (node.lines.length > 1 ? 26 : 22)}
                 width="28"
                 height="2.5"
                 rx="1"
@@ -1744,9 +1772,8 @@ function FourPillarsVisual({
               color: BRAND.blue,
             }}
           >
-            {activeData.label} Pillar · {activeData.headline}
+            {activeData.caption ?? `${activeData.label} Pillar`} · {activeData.headline}
           </span>
-          <span style={{ fontSize: OPEN_LAYOUT ? "12px" : "10.5px", color: BRAND.muted }}>Click nodes to inspect</span>
         </div>
         <p style={{ fontSize: OPEN_LAYOUT ? "15px" : "12.5px", lineHeight: 1.55, color: BRAND.ink, margin: 0 }}>
           {activeData.detail}
@@ -2562,7 +2589,7 @@ export default function ContinuumRedesignMockup() {
 
   const navItems: { id: PageId; label: string }[] = [
     { id: "home", label: "Home" },
-    { id: "services", label: "Advisory Services" },
+    { id: "services", label: "Advisory/Consulting Services" },
     { id: "partnerships", label: "Strategic Partnerships" },
     { id: "team", label: "Team" },
     { id: "insights", label: "Insights" },
@@ -2776,7 +2803,7 @@ export default function ContinuumRedesignMockup() {
             </button>
 
             {!compactNav ? (
-              <nav aria-label="Primary" style={{ display: "flex", alignItems: "center", gap: OPEN_LAYOUT ? "26px" : "18px" }}>
+              <nav aria-label="Primary" style={{ display: "flex", alignItems: "center", gap: OPEN_LAYOUT ? "clamp(12px, 1.7vw, 26px)" : "18px" }}>
                 {navItems.map((item) => {
                   const active = page === item.id;
                   return (
@@ -2789,11 +2816,11 @@ export default function ContinuumRedesignMockup() {
                         border: "none",
                         borderBottom: active ? `2px solid ${BRAND.blue}` : "2px solid transparent",
                         padding: "6px 0",
-                        fontSize: OPEN_LAYOUT ? "15px" : "13px",
+                        fontSize: OPEN_LAYOUT ? "clamp(13px, 1.12vw, 15px)" : "13px",
+                        whiteSpace: "nowrap",
                         fontWeight: active ? 700 : 500,
                         color: active ? BRAND.navy : BRAND.muted,
                         cursor: "pointer",
-                        whiteSpace: "nowrap",
                       }}
                     >
                       {item.label}
@@ -2807,11 +2834,11 @@ export default function ContinuumRedesignMockup() {
                     color: BRAND.white,
                     border: "none",
                     borderRadius: OPEN_LAYOUT ? "999px" : "4px",
-                    padding: OPEN_LAYOUT ? "12px 22px" : "9px 14px",
-                    fontSize: OPEN_LAYOUT ? "14.5px" : "12.5px",
+                    padding: OPEN_LAYOUT ? "12px clamp(14px, 1.5vw, 22px)" : "9px 14px",
+                    fontSize: OPEN_LAYOUT ? "clamp(13px, 1.08vw, 14.5px)" : "12.5px",
+                    whiteSpace: "nowrap",
                     fontWeight: 600,
                     cursor: "pointer",
-                    whiteSpace: "nowrap",
                   }}
                 >
                   Schedule a Consultation
@@ -2910,7 +2937,7 @@ export default function ContinuumRedesignMockup() {
                   Transforming the infrastructure behind private markets.
                 </h1>
                 <p style={{ ...v2Lead, maxWidth: "820px", margin: "0 auto 30px auto" }}>
-                  Continuum Alternative Services helps private equity and private credit managers build
+                  Continuum Alternative Services is an advisory/consulting firm that helps private equity and private credit managers build
                   scalable, controlled and institutional operating platforms across fund accounting,
                   operations, treasury, technology, data and third-party service providers.
                 </p>
@@ -2919,7 +2946,7 @@ export default function ContinuumRedesignMockup() {
                     Schedule a Consultation
                   </button>
                   <button onClick={() => navigate("services")} style={v2Button(false)}>
-                    Explore Advisory Services →
+                    Explore Advisory/Consulting Services →
                   </button>
                 </div>
               </div>
@@ -3184,7 +3211,7 @@ export default function ContinuumRedesignMockup() {
                       margin: sp("0 0 24px 0"),
                     }}
                   >
-                    Continuum Alternative Services helps private equity and private credit managers
+                    Continuum Alternative Services is an advisory/consulting firm that helps private equity and private credit managers
                     build scalable, controlled and institutional operating platforms across fund
                     accounting, operations, treasury, technology, data and third-party service
                     providers.
@@ -3218,7 +3245,7 @@ export default function ContinuumRedesignMockup() {
                         cursor: "pointer",
                       }}
                     >
-                      Explore Advisory Services →
+                      Explore Advisory/Consulting Services →
                     </button>
                   </div>
                 </div>
