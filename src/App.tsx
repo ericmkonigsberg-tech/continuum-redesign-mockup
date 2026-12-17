@@ -93,6 +93,10 @@ const SERIF = '"Source Serif 4", Georgia, "Times New Roman", Times, serif';
 const SANS = 'Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 const LINKEDIN_URL = "https://www.linkedin.com/company/continuum-alternative-services-llc";
 const EMAIL_ADDRESS = "info@continuumaltservices.com";
+/* Contact form delivery (Web3Forms). The access key is a public identifier meant to sit in page code;
+   messages go to the email address the key was registered with. */
+const FORM_ENDPOINT = "https://api.web3forms.com/submit";
+const FORM_ACCESS_KEY = "503b067f-97cc-4bed-8f2e-2c8968f51501";
 
 interface ServiceCapability {
   title: string;
@@ -2090,7 +2094,7 @@ const LEGAL_PAGES: Record<"privacy" | "terms", { title: string; intro: string; s
   {
     "heading": "Information we collect",
     "paragraphs": [
-      "Information you send us. When you use the contact form or email us, we receive the details you provide: your name, email address, firm, the topic you select and the content of your message.",
+      "Information you send us. When you use the contact form or email us, we receive the details you provide: your name, email address, firm, the topic you select and the content of your message. Contact form messages are delivered to us by a form service, Web3Forms.",
       "Information collected automatically. Like most websites, the company that hosts this site keeps standard server logs. These can include your IP address, browser type, the pages requested and the date and time of each request.",
       "Analytics. This site is hosted on Wix, and we use Wix's built-in visitor analytics to understand how the site is used. It records information such as the pages viewed, the website that referred you, your approximate location (country or city, derived from your IP address), your device and browser type, and the date and length of your visit. We see this information as statistics and do not use it to identify individual visitors.",
       "Fonts. This site loads its typefaces from Google Fonts. To deliver them, your browser contacts Google's servers, and Google receives your IP address.",
@@ -2108,7 +2112,7 @@ const LEGAL_PAGES: Record<"privacy" | "terms", { title: string; intro: string; s
   {
     "heading": "How we share information",
     "paragraphs": [
-      "We share information only where needed: with service providers that host the website and provide its analytics (Wix), that manage cookie consent (Usercentrics) and that provide our email and business systems; with our professional advisers; where the law requires it or to protect our rights; and with a successor if our business is reorganised or sold.",
+      "We share information only where needed: with service providers that host the website and provide its analytics (Wix), that manage cookie consent (Usercentrics), that deliver contact form messages (Web3Forms) and that provide our email and business systems; with our professional advisers; where the law requires it or to protect our rights; and with a successor if our business is reorganised or sold.",
       "Service providers may use the information only to provide their services to us."
     ]
   },
@@ -2293,6 +2297,9 @@ export default function ContinuumRedesignMockup() {
   const [formFirm, setFormFirm] = useState("");
   const [formTopic, setFormTopic] = useState(SERVICES[0].title);
   const [formMessage, setFormMessage] = useState("");
+  const [formTrap, setFormTrap] = useState("");
+  const [formSending, setFormSending] = useState(false);
+  const [formError, setFormError] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
 
   // Small screens always get the mobile layout; the preview toggle is only for wider screens.
@@ -5881,16 +5888,14 @@ export default function ContinuumRedesignMockup() {
                         lineHeight: 1.6,
                       }}
                     >
-                      <strong>Almost done{formName ? `, ${formName}` : ""}.</strong> Your email app should
-                      have opened with your request about <em>{formTopic}</em> ready to send. If it
-                      did not, email us at{" "}
-                      <a href={`mailto:${EMAIL_ADDRESS}`} style={{ color: BRAND.successInk, fontWeight: 600 }}>
-                        {EMAIL_ADDRESS}
-                      </a>
-                      .
+                      <strong>Thank you{formName ? `, ${formName}` : ""}.</strong> We have received your
+                      request about <em>{formTopic}</em> and will reply to {formEmail || "your email address"}.
                       <div style={{ marginTop: "12px" }}>
                         <button
-                          onClick={() => setFormSubmitted(false)}
+                          onClick={() => {
+                            setFormMessage("");
+                            setFormSubmitted(false);
+                          }}
                           style={{
                             backgroundColor: BRAND.white,
                             border: `1px solid ${BRAND.successBorder}`,
@@ -5908,22 +5913,36 @@ export default function ContinuumRedesignMockup() {
                     </div>
                   ) : (
                     <form
-                      onSubmit={(e: { preventDefault: () => void }) => {
+                      onSubmit={async (e: { preventDefault: () => void }) => {
                         e.preventDefault();
-                        // No form service is connected yet: open the visitor's email app with the request filled in.
-                        const subject = `Consultation request: ${formTopic}`;
-                        const body = [
-                          `Name: ${formName}`,
-                          `Work email: ${formEmail}`,
-                          `Firm / fund: ${formFirm}`,
-                          `Area of interest: ${formTopic}`,
-                          "",
-                          formMessage,
-                        ].join("\n");
-                        window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(
-                          subject,
-                        )}&body=${encodeURIComponent(body)}`;
-                        setFormSubmitted(true);
+                        if (formSending) return;
+                        setFormSending(true);
+                        setFormError(false);
+                        try {
+                          const response = await fetch(FORM_ENDPOINT, {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json", Accept: "application/json" },
+                            body: JSON.stringify({
+                              access_key: FORM_ACCESS_KEY,
+                              subject: `Consultation request: ${formTopic}`,
+                              from_name: "Continuum website",
+                              name: formName,
+                              email: formEmail,
+                              "Firm / fund": formFirm,
+                              "Area of interest": formTopic,
+                              message: formMessage,
+                              // Hidden field people never see; automated submissions that fill it are discarded.
+                              ...(formTrap ? { botcheck: true } : {}),
+                            }),
+                          });
+                          const result = await response.json().catch(() => null);
+                          if (!response.ok || !result || result.success !== true) throw new Error("not sent");
+                          setFormSubmitted(true);
+                        } catch {
+                          setFormError(true);
+                        } finally {
+                          setFormSending(false);
+                        }
                       }}
                       style={{ display: "flex", flexDirection: "column", gap: "12px" }}
                     >
@@ -6106,9 +6125,41 @@ export default function ContinuumRedesignMockup() {
                         />
                       </div>
 
+                      <input
+                        type="checkbox"
+                        name="botcheck"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        aria-hidden="true"
+                        checked={formTrap !== ""}
+                        onChange={(e) => setFormTrap(e.target.checked ? "1" : "")}
+                        style={{ display: "none" }}
+                      />
+                      {formError && (
+                        <div
+                          role="alert"
+                          style={{
+                            backgroundColor: "#FDF2F2",
+                            border: "1px solid #E8B4B4",
+                            color: "#8A1F1F",
+                            padding: sp("12px 14px"),
+                            borderRadius: "4px",
+                            fontSize: fs("13px"),
+                            lineHeight: 1.55,
+                          }}
+                        >
+                          Your message could not be sent. Please try again, or email us at{" "}
+                          <a href={`mailto:${EMAIL_ADDRESS}`} style={{ color: "#8A1F1F", fontWeight: 600 }}>
+                            {EMAIL_ADDRESS}
+                          </a>
+                          .
+                        </div>
+                      )}
                       <button
                         type="submit"
+                        disabled={formSending}
                         style={{
+                          opacity: formSending ? 0.7 : 1,
                           backgroundColor: BRAND.navy,
                           color: BRAND.white,
                           border: "none",
@@ -6120,7 +6171,7 @@ export default function ContinuumRedesignMockup() {
                           alignSelf: "flex-start",
                         }}
                       >
-                        Request Consultation
+                        {formSending ? "Sending…" : "Request Consultation"}
                       </button>
                       <p style={{ fontSize: "12px", lineHeight: 1.5, color: BRAND.muted, margin: 0 }}>
                         We use the details you send only to respond to your enquiry. See our{" "}
