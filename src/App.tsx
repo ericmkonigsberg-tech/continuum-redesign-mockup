@@ -479,7 +479,6 @@ const SERVICES: Service[] = [
     "related": ["uc-private-credit-operating-model", "uc-global-asset-manager-coo"],
     "num": "06",
     "title": "Operating Model Transformation",
-    "fullTitle": "Middle/Back Office Operating Model & Institutional Readiness",
     "headline": "Building Institutional Infrastructure. Enabling Scalable Growth.",
     "intro": [
       "We design and optimize middle and back office operating models that bring structure, control, and scalability to private markets platforms.",
