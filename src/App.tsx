@@ -718,6 +718,39 @@ const PLATFORM_STAGES = [
   { step: "06", label: "Reporting & Oversight" },
 ];
 
+/** LinkedIn mark beside a team member's name, linking to their own profile. */
+function LinkedInLink({ member, size }: { member: { name: string; linkedinUrl?: string }; size: number }) {
+  if (!member.linkedinUrl) return null;
+  return (
+    <a
+      href={member.linkedinUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${member.name} on LinkedIn (opens in a new tab)`}
+      title={`${member.name} on LinkedIn`}
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: `${size}px`,
+        height: `${size}px`,
+        marginLeft: "12px",
+        borderRadius: "50%",
+        backgroundColor: BRAND.blueSoft,
+        verticalAlign: "middle",
+        flexShrink: 0,
+      }}
+    >
+      <svg width={size * 0.5} height={size * 0.5} viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          fill="#0A66C2"
+          d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"
+        />
+      </svg>
+    </a>
+  );
+}
+
 interface TeamMember {
   name: string;
   /** Professional designations; shown in the detail view only so the name lists stay consistent. */
@@ -727,6 +760,8 @@ interface TeamMember {
   initials: string;
   accent: string;
   photoUrl: string;
+  /** Personal LinkedIn profile; the icon is shown only for people who have supplied one. */
+  linkedinUrl?: string;
   /** Full biography as published on the current site, one entry per paragraph. */
   bio: string[];
 }
@@ -786,6 +821,7 @@ const TEAM_MEMBERS: TeamMember[] = [
   {
     name: "Eric Konigsberg",
     credentials: "FRM, PRM, CPM",
+    linkedinUrl: "https://www.linkedin.com/in/eric-konigsberg",
     role: "Senior Advisor",
     focus: "Alternative Investments & Operating Strategy",
     initials: "EK",
@@ -5073,6 +5109,7 @@ export default function ContinuumRedesignMockup() {
                         {TEAM_MEMBERS[selectedMemberIdx].credentials
                           ? `, ${TEAM_MEMBERS[selectedMemberIdx].credentials}`
                           : ""}
+                        <LinkedInLink member={TEAM_MEMBERS[selectedMemberIdx]} size={isMobile ? 34 : 40} />
                       </h2>
                       <div style={{ fontSize: "16px", fontWeight: 600, color: BRAND.blue }}>
                         {TEAM_MEMBERS[selectedMemberIdx].role}
@@ -5203,6 +5240,7 @@ export default function ContinuumRedesignMockup() {
                     {TEAM_MEMBERS[selectedMemberIdx].credentials
                       ? `, ${TEAM_MEMBERS[selectedMemberIdx].credentials}`
                       : ""}
+                    <LinkedInLink member={TEAM_MEMBERS[selectedMemberIdx]} size={30} />
                   </h2>
                   {TEAM_MEMBERS[selectedMemberIdx].bio.map((para) => (
                     <p
