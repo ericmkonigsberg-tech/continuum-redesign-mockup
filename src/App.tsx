@@ -718,9 +718,40 @@ const PLATFORM_STAGES = [
   { step: "06", label: "Reporting & Oversight" },
 ];
 
-/** LinkedIn mark beside a team member's name, linking to their own profile. */
+/**
+ * LinkedIn mark beside a team member's name, linking to their own profile.
+ * In the mock-up, people without a profile link yet get the same mark as a
+ * non-clickable placeholder; the production build shows the mark only where a link exists.
+ */
 function LinkedInLink({ member, size }: { member: { name: string; linkedinUrl?: string }; size: number }) {
-  if (!member.linkedinUrl) return null;
+  if (!member.linkedinUrl && !IS_MOCKUP) return null;
+  const badge: CSSProperties = {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    width: `${size}px`,
+    height: `${size}px`,
+    marginLeft: "12px",
+    borderRadius: "50%",
+    backgroundColor: BRAND.blueSoft,
+    verticalAlign: "middle",
+    flexShrink: 0,
+  };
+  const mark = (
+    <svg width={size * 0.5} height={size * 0.5} viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="#0A66C2"
+        d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"
+      />
+    </svg>
+  );
+  if (!member.linkedinUrl) {
+    return (
+      <span aria-hidden="true" data-linkedin-placeholder style={badge}>
+        {mark}
+      </span>
+    );
+  }
   return (
     <a
       href={member.linkedinUrl}
@@ -728,25 +759,9 @@ function LinkedInLink({ member, size }: { member: { name: string; linkedinUrl?: 
       rel="noopener noreferrer"
       aria-label={`${member.name} on LinkedIn (opens in a new tab)`}
       title={`${member.name} on LinkedIn`}
-      style={{
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        width: `${size}px`,
-        height: `${size}px`,
-        marginLeft: "12px",
-        borderRadius: "50%",
-        backgroundColor: BRAND.blueSoft,
-        verticalAlign: "middle",
-        flexShrink: 0,
-      }}
+      style={badge}
     >
-      <svg width={size * 0.5} height={size * 0.5} viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          fill="#0A66C2"
-          d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"
-        />
-      </svg>
+      {mark}
     </a>
   );
 }
@@ -769,6 +784,7 @@ interface TeamMember {
 const TEAM_MEMBERS: TeamMember[] = [
   {
     name: "Jim Wilk",
+    linkedinUrl: "https://www.linkedin.com/in/jim-wilk/",
     role: "Founder",
     focus: "Private Markets Operations, Accounting, Treasury & Technology",
     initials: "JW",
@@ -786,6 +802,7 @@ const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     name: "Kelly Adams",
+    linkedinUrl: "https://www.linkedin.com/in/kelly-adams-17539b1/",
     role: "Senior Advisor",
     focus: "Data Governance & Technology",
     initials: "KA",
