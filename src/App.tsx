@@ -819,6 +819,7 @@ const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     name: "Brian Murphy",
+    linkedinUrl: "https://www.linkedin.com/in/brian-murphy-7879187/",
     role: "Founding Principal",
     focus: "Private Markets Business Development & Strategic Partnerships",
     initials: "BM",
@@ -870,6 +871,7 @@ const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     name: "Stuart Thomson",
+    linkedinUrl: "https://www.linkedin.com/in/stuartdthomson/",
     role: "Senior Advisor",
     focus: "Investment Technology & Operations",
     initials: "ST",
@@ -888,6 +890,7 @@ const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     name: "Michael F. James",
+    linkedinUrl: "https://www.linkedin.com/in/michael-james-mba-nd/",
     credentials: "MBA",
     role: "Senior Advisor",
     focus: "Fund Accounting & Financial Operations",
