@@ -341,7 +341,7 @@ const SERVICES: Service[] = [
     "caps": [
       {
         "title": "Fund Accounting & NAV Oversight",
-        "desc": "Accurate NAVs across PE, credit, hedge and GP structures, with robust close calendars and controls.",
+        "desc": "Accurate NAVs across PE, credit, hedge, GP and BDC structures, with robust close calendars and controls.",
         "bullets": []
       },
       {
