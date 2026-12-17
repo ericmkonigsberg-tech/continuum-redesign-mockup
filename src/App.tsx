@@ -6070,17 +6070,28 @@ export default function ContinuumRedesignMockup() {
             style={{
               ...innerStyle,
               display: "flex",
-              flexDirection: isMobile ? "column" : "row",
-              alignItems: isMobile ? "flex-start" : "center",
+              flexDirection: isMobile || OPEN_LAYOUT ? "column" : "row",
+              alignItems: OPEN_LAYOUT ? "center" : isMobile ? "flex-start" : "center",
               justifyContent: "space-between",
-              flexWrap: OPEN_LAYOUT ? "wrap" : undefined,
-              gap: OPEN_LAYOUT ? "14px 24px" : "12px",
+              textAlign: OPEN_LAYOUT ? "center" : undefined,
+              gap: OPEN_LAYOUT ? "14px" : "12px",
             }}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: OPEN_LAYOUT ? "14px" : "10px", flexWrap: "wrap" }}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: OPEN_LAYOUT ? "column" : "row",
+                alignItems: "center",
+                gap: OPEN_LAYOUT ? "12px" : "10px",
+                flexWrap: "wrap",
+              }}
+            >
               <ContinuumEmblem size={OPEN_LAYOUT ? 52 : 44} inverted />
               <span>
-                <strong style={{ color: BRAND.white }}>Continuum Alternative Services LLC</strong> ·
+                <strong style={{ color: BRAND.white, display: OPEN_LAYOUT ? "block" : undefined }}>
+                  Continuum Alternative Services LLC
+                </strong>
+                {OPEN_LAYOUT ? "" : " · "}
                 New York, NY ·{" "}
                 <a
                   href={`mailto:${EMAIL_ADDRESS}`}
@@ -6099,7 +6110,7 @@ export default function ContinuumRedesignMockup() {
                 </a>
               </span>
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: OPEN_LAYOUT ? "center" : undefined, gap: OPEN_LAYOUT ? "6px 18px" : "14px", flexWrap: "wrap" }}>
               {(["privacy", "terms"] as const).map((id) => (
                 <button
                   key={id}
