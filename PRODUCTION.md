@@ -18,3 +18,7 @@ Every page and advisory service has its own address (for example `/team/`, `/adv
 The form posts to Web3Forms (`FORM_ENDPOINT` and `FORM_ACCESS_KEY` in `src/App.tsx`). Messages go to the email
 address the access key was registered with. To change where they go, register a new key at web3forms.com with
 that address and replace `FORM_ACCESS_KEY`. If sending fails, the page shows an error with the info@ address.
+
+## Layout
+
+The production build uses the Version 2 layout (`VITE_LAYOUT=open` in `.env.site` and `.env.sitepreview`), agreed with Jim and Brian on December 17, 2026. Remove that line to build the Version 1 layout.
