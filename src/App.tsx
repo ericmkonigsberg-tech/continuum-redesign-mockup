@@ -2094,7 +2094,8 @@ const LEGAL_PAGES: Record<"privacy" | "terms", { title: string; intro: string; s
       "Information collected automatically. Like most websites, the company that hosts this site keeps standard server logs. These can include your IP address, browser type, the pages requested and the date and time of each request.",
       "Analytics. This site is hosted on Wix, and we use Wix's built-in visitor analytics to understand how the site is used. It records information such as the pages viewed, the website that referred you, your approximate location (country or city, derived from your IP address), your device and browser type, and the date and length of your visit. We see this information as statistics and do not use it to identify individual visitors.",
       "Fonts. This site loads its typefaces from Google Fonts. To deliver them, your browser contacts Google's servers, and Google receives your IP address.",
-      "Cookies. Wix places cookies on your device to keep the site secure, to make it work properly and to measure visits for the analytics described above. This site does not use advertising cookies and does not track you across other websites. You can block or delete cookies in your browser settings; the site will still work, although some features may not."
+      "Cookies. Wix places cookies on your device to keep the site secure and to make it work properly. Cookies that measure visits for the analytics described above are set only if you accept them. This site does not use advertising cookies and does not track you across other websites.",
+      "Your cookie choices. When you first visit, a consent banner asks whether you accept non-essential cookies. You can accept or decline, and you can change your choice at any time. The banner is provided by Usercentrics, which records your choice so that we can honour it. You can also block or delete cookies in your browser settings; the site will still work, although some features may not."
     ]
   },
   {
@@ -2107,7 +2108,7 @@ const LEGAL_PAGES: Record<"privacy" | "terms", { title: string; intro: string; s
   {
     "heading": "How we share information",
     "paragraphs": [
-      "We share information only where needed: with service providers that host the website and provide its analytics (Wix) and that provide our email and business systems; with our professional advisers; where the law requires it or to protect our rights; and with a successor if our business is reorganised or sold.",
+      "We share information only where needed: with service providers that host the website and provide its analytics (Wix), that manage cookie consent (Usercentrics) and that provide our email and business systems; with our professional advisers; where the law requires it or to protect our rights; and with a successor if our business is reorganised or sold.",
       "Service providers may use the information only to provide their services to us."
     ]
   },
