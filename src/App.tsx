@@ -806,8 +806,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     focus: "Private Markets Business Development & Strategic Partnerships",
     initials: "BM",
     accent: "#1F66C1",
-    /* Photo to come from the firm's photos folder; the initials tile shows until then. */
-    photoUrl: "",
+    photoUrl: BASE + "team/brian-murphy.jpg",
     bio: [
       "Brian Murphy is a Founding Principal of Continuum Alternative Services, leading client origination, strategic partnerships, and business development across private equity, private credit, and alternative investment markets.",
       "With more than 30 years of industry experience, he has held senior leadership roles at SEI, Citco, Citi, Lehman Brothers, Goldman Sachs, Morgan Stanley, and J.P. Morgan, building long-standing relationships with many of the industry's leading asset managers.",
