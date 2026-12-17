@@ -2069,7 +2069,8 @@ function PartnerEcosystemVisual() {
   );
 }
 
-/* Privacy Policy and Terms of Use. DRAFTS: written to match what this site actually does, pending review by counsel. */
+/* Privacy Policy and Terms of Use, written to match what this site actually does. Update LEGAL_REVISED whenever either changes. */
+const LEGAL_REVISED = "December 17, 2026";
 interface LegalSection {
   heading: string;
   paragraphs: string[];
@@ -2092,8 +2093,9 @@ const LEGAL_PAGES: Record<"privacy" | "terms", { title: string; intro: string; s
     "paragraphs": [
       "Information you send us. When you use the contact form or email us, we receive the details you provide: your name, email address, firm, the topic you select and the content of your message.",
       "Information collected automatically. Like most websites, the company that hosts this site keeps standard server logs. These can include your IP address, browser type, the pages requested and the date and time of each request.",
+      "Analytics. This site is hosted on Wix, and we use Wix's built-in visitor analytics to understand how the site is used. It records information such as the pages viewed, the website that referred you, your approximate location (country or city, derived from your IP address), your device and browser type, and the date and length of your visit. We see this information as statistics and do not use it to identify individual visitors.",
       "Fonts. This site loads its typefaces from Google Fonts. To deliver them, your browser contacts Google's servers, and Google receives your IP address.",
-      "Cookies and tracking. This site does not use advertising cookies and does not track you across other websites."
+      "Cookies. Wix places cookies on your device to keep the site secure, to make it work properly and to measure visits for the analytics described above. This site does not use advertising cookies and does not track you across other websites. You can block or delete cookies in your browser settings; the site will still work, although some features may not."
     ]
   },
   {
@@ -2106,7 +2108,7 @@ const LEGAL_PAGES: Record<"privacy" | "terms", { title: string; intro: string; s
   {
     "heading": "How we share information",
     "paragraphs": [
-      "We share information only where needed: with service providers that host the website and provide our email and business systems; with our professional advisers; where the law requires it or to protect our rights; and with a successor if our business is reorganised or sold.",
+      "We share information only where needed: with service providers that host the website and provide its analytics (Wix) and that provide our email and business systems; with our professional advisers; where the law requires it or to protect our rights; and with a successor if our business is reorganised or sold.",
       "Service providers may use the information only to provide their services to us."
     ]
   },
@@ -5732,23 +5734,16 @@ export default function ContinuumRedesignMockup() {
               <p style={{ fontSize: "15px", lineHeight: 1.6, color: BRAND.muted, margin: "0 0 18px 0" }}>
                 {LEGAL_PAGES[page].intro}
               </p>
-              <div
-                role="note"
+              <p
                 style={{
-                  backgroundColor: BRAND.blueSoft,
-                  border: `1px solid ${BRAND.border}`,
-                  borderLeft: `3px solid ${BRAND.blue}`,
-                  borderRadius: "4px",
-                  padding: sp("12px 14px"),
                   fontSize: fs("13px"),
-                  lineHeight: 1.55,
+                  fontWeight: 600,
                   color: BRAND.navy,
-                  marginBottom: sp("28px"),
+                  margin: sp("0 0 28px 0"),
                 }}
               >
-                <strong>Draft for legal review.</strong> This page has not been reviewed by counsel and is not yet in
-                effect. The effective date will be added when it is approved.
-              </div>
+                Last revised: {LEGAL_REVISED}
+              </p>
               {LEGAL_PAGES[page].sections.map((section, index) => (
                 <section key={section.heading} style={{ marginBottom: "26px" }}>
                   <h2
