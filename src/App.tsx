@@ -1541,10 +1541,10 @@ function FourPillarsVisual({
   return (
     <div
       style={{
-        backgroundColor: OPEN_LAYOUT ? "transparent" : BRAND.grayBg,
-        border: OPEN_LAYOUT ? "none" : `1px solid ${BRAND.border}`,
+        backgroundColor: "transparent",
+        border: "none",
         borderRadius: "6px",
-        padding: OPEN_LAYOUT ? 0 : "18px",
+        padding: 0,
       }}
     >
       <svg
