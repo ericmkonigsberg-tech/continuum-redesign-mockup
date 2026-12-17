@@ -11,4 +11,4 @@ Every page and advisory service has its own address (for example `/team/`, `/adv
 ## Still open before launch
 - The contact form opens the visitor's email program. Connect it to a form service once the host is chosen.
 - The Privacy Policy and Terms of Use carry a "Draft for legal review" notice until counsel approves them.
-- Content decisions that are with Jim (Accounting & Operations wording, service names, Insights documents).
+- Content still open: Accounting & Operations page wording (from the website slides), the Insights PDFs at source, Brian Murphy's photo.

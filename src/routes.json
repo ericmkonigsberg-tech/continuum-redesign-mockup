@@ -8,7 +8,7 @@
     "services": {
       "path": "advisory-services",
       "title": "Continuum | Advisory Services",
-      "description": "Advisory services across the private markets operating platform: AI modernization, fund administration, treasury, accounting and operations, technology, middle and back office, and investment and operating diligence."
+      "description": "Advisory services across the private markets operating platform: AI modernization, fund administration, treasury, fund accounting and NAV, technology, operating model transformation, and investment and operating diligence."
     },
     "partnerships": {
       "path": "strategic-partnerships",
@@ -58,8 +58,8 @@
       "description": "We help private equity and private credit firms build treasury operations that improve visibility, strengthen controls, and maximize liquidity across complex multi-entity structures."
     },
     "fund-accounting": {
-      "slug": "accounting-operations",
-      "title": "Accounting & Operations",
+      "slug": "fund-accounting-nav",
+      "title": "Fund Accounting & NAV",
       "description": "We partner with private markets firms to modernize accounting and operations from end to end, delivering accurate NAVs, timely reporting, and scalable processes across complex fund structures."
     },
     "technology-data": {
@@ -68,8 +68,8 @@
       "description": "We design intelligent, integrated technology ecosystems that streamline operations, strengthen controls, and unlock the power of data and AI to drive smarter decisions and better outcomes."
     },
     "operating-model": {
-      "slug": "middle-back-office",
-      "title": "Middle/Back Office",
+      "slug": "operating-model-transformation",
+      "title": "Operating Model Transformation",
       "description": "We design and optimize middle and back office operating models that bring structure, control, and scalability to private markets platforms."
     },
     "investment-diligence": {
