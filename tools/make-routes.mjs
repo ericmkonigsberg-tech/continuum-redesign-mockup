@@ -43,6 +43,13 @@ for (const service of Object.values(routes.services)) {
     service.description,
   ]);
 }
+// Insight documents have their own pages in the mock-up only
+if (!isProduction) {
+  const insights = JSON.parse(readFileSync("src/insightContent.json", "utf8"));
+  for (const slug of Object.keys(insights)) {
+    entries.push([`${routes.pages.insights.path}/${slug}`, routes.pages.insights.title, routes.pages.insights.description]);
+  }
+}
 for (const [path, title, description] of entries) {
   const dir = path ? join(outDir, path) : outDir;
   mkdirSync(dir, { recursive: true });
