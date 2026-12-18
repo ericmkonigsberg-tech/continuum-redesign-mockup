@@ -15,12 +15,15 @@ const env = Object.fromEntries(
 );
 const siteUrl = env.VITE_SITE_URL;
 const isProduction = env.VITE_SITE_MODE === "production";
+// Hosts that serve files only by exact name get /team.html as well as /team/index.html
+const fileAddresses = env.VITE_PAGE_ADDRESSES === "files";
+const addressFor = (path) => siteUrl + (path ? path + (fileAddresses ? ".html" : "/") : "");
 const routes = JSON.parse(readFileSync("src/routes.json", "utf8"));
 const template = readFileSync(join(outDir, "index.html"), "utf8");
 const esc = (text) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 function pageHtml(path, title, description) {
-  const url = siteUrl + (path ? path + "/" : "");
+  const url = addressFor(path);
   let html = template;
   if (isProduction) html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
   return html
@@ -44,12 +47,13 @@ for (const [path, title, description] of entries) {
   const dir = path ? join(outDir, path) : outDir;
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "index.html"), pageHtml(path, title, description));
+  if (fileAddresses && path) writeFileSync(join(outDir, path + ".html"), pageHtml(path, title, description));
 }
 // Unknown addresses fall back to the homepage on hosts that serve 404.html
 writeFileSync(join(outDir, "404.html"), template);
 
 if (isProduction && env.VITE_ROBOTS.startsWith("index")) {
-  const urls = entries.map(([path]) => `  <url><loc>${siteUrl}${path ? path + "/" : ""}</loc></url>`).join("\n");
+  const urls = entries.map(([path]) => `  <url><loc>${addressFor(path)}</loc></url>`).join("\n");
   writeFileSync(
     join(outDir, "sitemap.xml"),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,

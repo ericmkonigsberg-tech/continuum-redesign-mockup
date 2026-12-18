@@ -5,6 +5,8 @@ import ROUTES from "./routes.json";
 /* Where the site is served from ("/" on its own domain) and whether this is the mock-up or the production build. */
 const BASE = import.meta.env.BASE_URL;
 const IS_MOCKUP = import.meta.env.VITE_SITE_MODE !== "production";
+/* Page addresses that name a file (/team.html). Set for hosts that will not open /team/index.html. */
+const FILE_ADDRESSES = import.meta.env.VITE_PAGE_ADDRESSES === "files";
 /* Version 2 of the mock-up uses the more open page layouts. */
 const OPEN_LAYOUT = import.meta.env.VITE_LAYOUT === "open";
 
@@ -37,12 +39,18 @@ const SERVICE_ROUTES = ROUTES.services as Record<string, { slug: string; title: 
 function pathFor(page: PageId, serviceId?: string): string {
   const pagePath = PAGE_ROUTES[page].path;
   const servicePath = page === "services" && serviceId && SERVICE_ROUTES[serviceId] ? `/${SERVICE_ROUTES[serviceId].slug}` : "";
-  return BASE + (pagePath ? `${pagePath}${servicePath}/` : "");
+  if (!pagePath) return BASE;
+  // Some hosts (Wix static hosting) serve files only by their exact name and do not open a folder's
+  // index.html, so those builds use addresses that name the file: /team.html, not /team/
+  return BASE + pagePath + servicePath + (FILE_ADDRESSES ? ".html" : "/");
 }
 
 function readLocation(): { page: PageId; serviceId?: string } {
   const path = window.location.pathname;
-  const rest = (path.startsWith(BASE) ? path.slice(BASE.length) : path.replace(/^\//, "")).replace(/\/+$/, "");
+  const rest = (path.startsWith(BASE) ? path.slice(BASE.length) : path.replace(/^\//, ""))
+    .replace(/\/+$/, "")
+    .replace(/(^|\/)index\.html$/, "")
+    .replace(/\.html$/, "");
   const [first = "", second] = rest.split("/");
   const page = (Object.keys(PAGE_ROUTES) as PageId[]).find((id) => PAGE_ROUTES[id].path === first) ?? "home";
   const serviceId =
