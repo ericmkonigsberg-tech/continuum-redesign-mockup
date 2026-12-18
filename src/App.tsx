@@ -1,12 +1,18 @@
 import { useCallback, useEffect, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { LOGO_RIBBONS, LOGO_SIZE } from "./logoShapes";
 import ROUTES from "./routes.json";
+import InsightArticle, { type InsightDoc } from "./InsightArticle";
 
 /* Where the site is served from ("/" on its own domain) and whether this is the mock-up or the production build. */
 const BASE = import.meta.env.BASE_URL;
 const IS_MOCKUP = import.meta.env.VITE_SITE_MODE !== "production";
 /* Page addresses that name a file (/team.html). Set for hosts that will not open /team/index.html. */
 const FILE_ADDRESSES = import.meta.env.VITE_PAGE_ADDRESSES === "files";
+/* Insight documents as pages on the site: mock-up only for now. The text is loaded when a page is
+   opened, and the production build leaves it out altogether. */
+const loadInsightDocs: null | (() => Promise<Record<string, InsightDoc>>) = IS_MOCKUP
+  ? () => import("./insightContent.json").then((m) => m.default as unknown as Record<string, InsightDoc>)
+  : null;
 /* Version 2 of the mock-up uses the more open page layouts. */
 const OPEN_LAYOUT = import.meta.env.VITE_LAYOUT === "open";
 
@@ -36,8 +42,9 @@ type ViewportMode = "desktop" | "mobile";
 const PAGE_ROUTES = ROUTES.pages as Record<PageId, { path: string; title: string; description: string }>;
 const SERVICE_ROUTES = ROUTES.services as Record<string, { slug: string; title: string; description: string }>;
 
-function pathFor(page: PageId, serviceId?: string): string {
+function pathFor(page: PageId, serviceId?: string, articleSlug?: string): string {
   const pagePath = PAGE_ROUTES[page].path;
+  if (page === "insights" && articleSlug) return `${BASE}${pagePath}/${articleSlug}${FILE_ADDRESSES ? ".html" : "/"}`;
   const servicePath = page === "services" && serviceId && SERVICE_ROUTES[serviceId] ? `/${SERVICE_ROUTES[serviceId].slug}` : "";
   if (!pagePath) return BASE;
   // Some hosts (Wix static hosting) serve files only by their exact name and do not open a folder's
@@ -45,7 +52,7 @@ function pathFor(page: PageId, serviceId?: string): string {
   return BASE + pagePath + servicePath + (FILE_ADDRESSES ? ".html" : "/");
 }
 
-function readLocation(): { page: PageId; serviceId?: string } {
+function readLocation(): { page: PageId; serviceId?: string; articleSlug?: string } {
   const path = window.location.pathname;
   const rest = (path.startsWith(BASE) ? path.slice(BASE.length) : path.replace(/^\//, ""))
     .replace(/\/+$/, "")
@@ -57,7 +64,8 @@ function readLocation(): { page: PageId; serviceId?: string } {
     page === "services" && second
       ? Object.keys(SERVICE_ROUTES).find((id) => SERVICE_ROUTES[id].slug === second)
       : undefined;
-  return { page, serviceId };
+  const articleSlug = IS_MOCKUP && page === "insights" && second ? second : undefined;
+  return { page, serviceId, articleSlug };
 }
 type PillarKey = "data" | "processes" | "technology" | "people" | "providers";
 type InsightCategory = "All" | "White Papers" | "Use Cases";
@@ -1202,6 +1210,9 @@ const INSIGHTS: InsightArticle[] = [
   },
 ];
 
+/** The page address of an insight document: its PDF's file name without ".pdf" */
+const insightSlug = (article: InsightArticle) => article.url.split("/").pop()!.replace(/\.pdf$/, "");
+
 /* Homepage engagement cards: real use cases from the Insights library (ids match INSIGHTS). */
 const CASE_VIGNETTES = [
   {
@@ -2298,6 +2309,12 @@ const LEGAL_PAGES: Record<"privacy" | "terms", { title: string; intro: string; s
 
 export default function ContinuumRedesignMockup() {
   const [page, setPage] = useState<PageId>(() => readLocation().page);
+  // The insight document open as its own page ("" on the Insights list); mock-up only
+  const [articleSlug, setArticleSlug] = useState<string>(() => readLocation().articleSlug ?? "");
+  const [insightDocs, setInsightDocs] = useState<Record<string, InsightDoc> | null>(null);
+  useEffect(() => {
+    if (articleSlug && !insightDocs && loadInsightDocs) loadInsightDocs().then(setInsightDocs);
+  }, [articleSlug, insightDocs]);
   const [viewport, setViewport] = useState<ViewportMode>("desktop");
   const [showIntro, setShowIntro] = useState<boolean>(() => {
     // Play the intro on each arrival at the site, but not when the page is simply reloaded.
@@ -2374,12 +2391,24 @@ export default function ContinuumRedesignMockup() {
 
   const navigate = (next: PageId, serviceId?: string) => {
     setPage(next);
+    setArticleSlug("");
     if (serviceId) setSelectedServiceId(serviceId);
     setMobileMenuOpen(false);
     const target = pathFor(next, serviceId);
     if (target !== window.location.pathname) window.history.pushState(null, "", target);
     setAddressTick((n) => n + 1);
     // Start each page at the top, as a normal page change would
+    window.scrollTo(0, 0);
+  };
+
+  // Opens an insight document as its own page (mock-up only)
+  const openArticle = (slug: string) => {
+    setPage("insights");
+    setArticleSlug(slug);
+    setMobileMenuOpen(false);
+    const target = pathFor("insights", undefined, slug);
+    if (target !== window.location.pathname) window.history.pushState(null, "", target);
+    setAddressTick((n) => n + 1);
     window.scrollTo(0, 0);
   };
 
@@ -2399,6 +2428,7 @@ export default function ContinuumRedesignMockup() {
     const onPopState = () => {
       const here = readLocation();
       setPage(here.page);
+      setArticleSlug(here.articleSlug ?? "");
       if (here.serviceId) setSelectedServiceId(here.serviceId);
       setMobileMenuOpen(false);
       setAddressTick((n) => n + 1);
@@ -5366,7 +5396,33 @@ export default function ContinuumRedesignMockup() {
         )}
 
         {/* ==================== INSIGHTS PAGE, VERSION 2 (open layout) ==================== */}
-        {page === "insights" && OPEN_LAYOUT && (
+        {/* ==================== INSIGHT DOCUMENT PAGE (mock-up only) ==================== */}
+        {page === "insights" && articleSlug && (() => {
+          const article = INSIGHTS.find((a) => insightSlug(a) === articleSlug);
+          if (!article) return null;
+          return (
+            <InsightArticle
+              title={article.title}
+              kind={article.category === "Use Cases" ? "Use Case" : "White Paper"}
+              date={article.date}
+              pdfUrl={article.url}
+              doc={insightDocs ? insightDocs[articleSlug] : null}
+              theme={{ ...BRAND, serif: SERIF }}
+              isMobile={isMobile}
+              open={OPEN_LAYOUT}
+              onBack={() => {
+                setSelectedInsightId(article.id);
+                navigate("insights");
+              }}
+              onContact={() => {
+                setFormTopic(article.title);
+                navigate("contact");
+              }}
+            />
+          );
+        })()}
+
+        {page === "insights" && !articleSlug && OPEN_LAYOUT && (
           <main>
             <section style={{ ...v2Band(BRAND.white), paddingBottom: isMobile ? "20px" : "32px", textAlign: "center" }}>
               <div style={innerStyle}>
@@ -5453,14 +5509,28 @@ export default function ContinuumRedesignMockup() {
                           </div>
                         )}
                         <div style={{ display: "flex", flexWrap: "wrap", gap: "10px 18px", alignItems: "center" }}>
-                          <a
-                            href={article.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            style={{ ...v2Button(true), padding: "10px 20px", fontSize: "14.5px", textDecoration: "none" }}
-                          >
-                            Open the PDF ↗
-                          </a>
+                          {IS_MOCKUP ? (
+                            <>
+                              <button
+                                onClick={() => openArticle(insightSlug(article))}
+                                style={{ ...v2Button(true), padding: "10px 20px", fontSize: "14.5px" }}
+                              >
+                                Read online →
+                              </button>
+                              <a href={article.url} target="_blank" rel="noopener noreferrer" style={{ ...v2TextButton, textDecoration: "none" }}>
+                                PDF ↗
+                              </a>
+                            </>
+                          ) : (
+                            <a
+                              href={article.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              style={{ ...v2Button(true), padding: "10px 20px", fontSize: "14.5px", textDecoration: "none" }}
+                            >
+                              Open the PDF ↗
+                            </a>
+                          )}
                           <button
                             aria-expanded={open}
                             onClick={() => setSelectedInsightId(open ? "" : article.id)}
@@ -5488,7 +5558,7 @@ export default function ContinuumRedesignMockup() {
         )}
 
         {/* ==================== INSIGHTS PAGE ==================== */}
-        {page === "insights" && !OPEN_LAYOUT && (
+        {page === "insights" && !articleSlug && !OPEN_LAYOUT && (
           <main style={bandPad}>
             <div style={innerStyle}>
               <div style={{ ...eyebrowStyle, ...openRow }}>Insights &amp; Research</div>
@@ -5709,6 +5779,23 @@ export default function ContinuumRedesignMockup() {
                         >
                           Open the PDF ↗
                         </a>
+                        {IS_MOCKUP && (
+                          <button
+                            onClick={() => openArticle(insightSlug(activeInsight))}
+                            style={{
+                              marginLeft: "18px",
+                              background: "none",
+                              border: "none",
+                              padding: 0,
+                              fontSize: "13px",
+                              fontWeight: 600,
+                              color: BRAND.blue,
+                              cursor: "pointer",
+                            }}
+                          >
+                            Read online →
+                          </button>
+                        )}
                       </>
                     ) : (
                       <>
