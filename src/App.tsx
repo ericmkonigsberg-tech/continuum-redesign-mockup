@@ -1210,6 +1210,10 @@ const INSIGHTS: InsightArticle[] = [
   },
 ];
 
+/* The document shown in the wide "Featured" card at the top of the Insights page (mock-up only).
+   Change this id to feature a different document. */
+const FEATURED_INSIGHT_ID = "wp-ai-private-credit";
+
 /** The page address of an insight document: its PDF's file name without ".pdf" */
 const insightSlug = (article: InsightArticle) => article.url.split("/").pop()!.replace(/\.pdf$/, "");
 
@@ -2636,13 +2640,112 @@ export default function ContinuumRedesignMockup() {
 
   const insightCategories: InsightCategory[] = ["All", "White Papers", "Use Cases"];
 
-  const filteredInsights =
-    insightFilter === "All"
-      ? INSIGHTS
-      : INSIGHTS.filter((a) => a.category === insightFilter);
+  const featuredInsight = IS_MOCKUP ? INSIGHTS.find((a) => a.id === FEATURED_INSIGHT_ID) : undefined;
+  // The featured card shows above the list unless a filter excludes its type
+  const showFeatured = !!featuredInsight && (insightFilter === "All" || featuredInsight.category === insightFilter);
+  const filteredInsights = (
+    insightFilter === "All" ? INSIGHTS : INSIGHTS.filter((a) => a.category === insightFilter)
+  ).filter((a) => !(showFeatured && a.id === FEATURED_INSIGHT_ID));
 
   const activeInsight =
     filteredInsights.find((a) => a.id === selectedInsightId) || filteredInsights[0];
+
+  const featuredCard = showFeatured && featuredInsight && (
+    <article
+      id={`cas-insight-${featuredInsight.id}`}
+      aria-label="Featured insight"
+      style={{
+        backgroundColor: BRAND.white,
+        border: `1px solid ${BRAND.border}`,
+        borderTop: `4px solid ${BRAND.navy}`,
+        borderRadius: OPEN_LAYOUT ? "14px" : "5px",
+        padding: isMobile ? "22px" : OPEN_LAYOUT ? "36px 40px" : "28px 30px",
+        marginBottom: isMobile ? "20px" : OPEN_LAYOUT ? "32px" : "24px",
+        display: "grid",
+        gridTemplateColumns: narrowScreen || isMobile ? "1fr" : "minmax(0, 1.25fr) minmax(0, 1fr)",
+        gap: isMobile ? "18px" : "44px",
+        alignItems: "start",
+        textAlign: "left",
+        scrollMarginTop: "24px",
+      }}
+    >
+      <div>
+        <div
+          style={{
+            fontSize: "12.5px",
+            fontWeight: 700,
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+            color: BRAND.blue,
+            marginBottom: "12px",
+          }}
+        >
+          Featured · {featuredInsight.category === "Use Cases" ? "Use Case" : "White Paper"} · {featuredInsight.date}
+        </div>
+        <h2
+          style={{
+            fontFamily: SERIF,
+            fontSize: isMobile ? "23px" : OPEN_LAYOUT ? "32px" : "26px",
+            lineHeight: 1.2,
+            color: BRAND.navy,
+            margin: "0 0 12px 0",
+          }}
+        >
+          {featuredInsight.title}
+        </h2>
+        <p style={{ fontSize: isMobile ? "15px" : OPEN_LAYOUT ? "17px" : "15px", lineHeight: 1.65, color: BRAND.muted, margin: "0 0 20px 0" }}>
+          {featuredInsight.summary}
+        </p>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "10px 18px", alignItems: "center" }}>
+          <button
+            onClick={() => openArticle(insightSlug(featuredInsight))}
+            style={{
+              padding: "11px 22px",
+              borderRadius: OPEN_LAYOUT ? "999px" : "4px",
+              border: "none",
+              backgroundColor: BRAND.navy,
+              color: BRAND.white,
+              fontSize: "15px",
+              fontWeight: 600,
+              cursor: "pointer",
+            }}
+          >
+            Read online →
+          </button>
+          <a
+            href={featuredInsight.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ fontSize: "15px", fontWeight: 600, color: BRAND.blue, textDecoration: "none" }}
+          >
+            PDF ↗
+          </a>
+        </div>
+      </div>
+      <div style={{ borderLeft: narrowScreen || isMobile ? "none" : `1px solid ${BRAND.border}`, paddingLeft: narrowScreen || isMobile ? 0 : "32px" }}>
+        <div
+          style={{
+            fontSize: "12px",
+            fontWeight: 700,
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+            color: BRAND.navy,
+            marginBottom: "10px",
+          }}
+        >
+          Key Points
+        </div>
+        <ul style={{ margin: 0, paddingLeft: "18px", fontSize: isMobile ? "14.5px" : "15px", lineHeight: 1.6, color: BRAND.muted }}>
+          {featuredInsight.points.map((point) => (
+            <li key={point} style={{ marginBottom: "8px" }}>
+              {point}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  );
+
 
   const activeService = SERVICES.find((c) => c.id === selectedServiceId) || SERVICES[0];
 
@@ -5460,6 +5563,7 @@ export default function ContinuumRedesignMockup() {
 
             <section style={{ ...v2Band(BRAND.grayBg), paddingTop: isMobile ? "28px" : "48px" }}>
               <div style={innerStyle}>
+                {featuredCard}
                 <div style={{ ...v2Grid(3), alignItems: "start" }}>
                   {filteredInsights.map((article) => {
                     const open = article.id === selectedInsightId;
@@ -5616,6 +5720,8 @@ export default function ContinuumRedesignMockup() {
                   );
                 })}
               </div>
+
+              {featuredCard}
 
               <div
                 style={{
