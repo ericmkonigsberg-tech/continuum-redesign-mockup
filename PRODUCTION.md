@@ -26,3 +26,7 @@ The production build uses the Version 2 layout (`VITE_LAYOUT=open` in `.env.site
 ## Page addresses
 
 The production build uses addresses that name a file, such as `/team.html` and `/advisory-services/treasury.html` (`VITE_PAGE_ADDRESSES=files` in `.env.site`). Wix static hosting serves files only by their exact name and does not open `/team/index.html` for `/team/`, so the folder-style addresses returned Wix's 404 page on refresh. On a host that does open a folder's `index.html`, remove that line to get `/team/` addresses again.
+
+## Insight pages
+
+Each insight document has its own page (`/insights/<document>.html` in production) as well as its PDF. The text lives in `content/insights/*.md`; after editing one, run `node tools/make-insights.mjs` and rebuild. The document in the Featured card on the Insights page is set by `FEATURED_INSIGHT_ID` in `src/App.tsx`.

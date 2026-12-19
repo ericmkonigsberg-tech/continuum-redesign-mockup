@@ -1,5 +1,7 @@
 ---
 id: wp-boutique-advisory
+title: The Case for Boutique, Specialist Advisory
+summary: Explains why private equity and credit platforms are moving from large, generalist consulting firms to senior-led specialist boutiques.
 subtitle: Why Private Equity Platforms Are Replacing Traditional Consulting Models
 ---
 

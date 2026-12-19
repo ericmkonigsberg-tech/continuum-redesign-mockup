@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 
 /* One shared page layout for every insight document (white papers and use cases).
    The text comes from src/insightContent.json, which tools/make-insights.mjs writes from
-   content/insights/*.md. Mock-up only: the production build does not include this page. */
+   content/insights/*.md. */
 
 export type InsightBlock =
   | { t: "h2" | "h3" | "p" | "note"; x: string }
@@ -181,7 +181,7 @@ export default function InsightArticle({ title, kind, date, pdfUrl, doc, theme, 
             </p>
           )}
           <a href={pdfUrl} target="_blank" rel="noopener noreferrer" style={{ ...button(false), marginTop: "6px" }}>
-            Download the PDF ↗
+            Open the PDF ↗
           </a>
         </header>
 
@@ -319,7 +319,7 @@ export default function InsightArticle({ title, kind, date, pdfUrl, doc, theme, 
                     Start a Conversation →
                   </button>
                   <a href={pdfUrl} target="_blank" rel="noopener noreferrer" style={button(false)}>
-                    Download the PDF ↗
+                    Open the PDF ↗
                   </a>
                 </div>
               </footer>

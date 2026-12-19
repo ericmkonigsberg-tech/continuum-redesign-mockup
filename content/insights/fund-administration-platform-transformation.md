@@ -1,5 +1,7 @@
 ---
 id: uc-fund-administration-platform
+title: Institutional Fund Administration Platform Transformation
+summary: Advisory to a global professional services organization building an institutional fund administration platform for private credit, private equity and real estate managers.
 subtitle: Architecting a Scalable Private Markets Platform, Enabling Daily NAV & Supporting Complex Client Onboarding
 fact: Client profile | Global professional services organization, alternative investment fund administration
 fact: Engagement | Platform architecture, technology RFPs, daily NAV target operating model, client onboarding

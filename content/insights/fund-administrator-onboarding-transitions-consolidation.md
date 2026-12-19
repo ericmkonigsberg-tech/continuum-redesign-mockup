@@ -1,5 +1,7 @@
 ---
 id: uc-fund-admin-transitions
+title: Fund Administrator Onboarding, Transitions & Consolidation
+summary: How Continuum acts as the independent execution lead when a manager onboards, changes or consolidates fund administrators.
 ---
 
 ## Situation

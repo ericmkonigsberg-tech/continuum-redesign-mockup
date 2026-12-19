@@ -1,5 +1,7 @@
 ---
 id: uc-fintech-platform-advisory
+title: Advisory to a Start-Up Fintech Outsourced Investment Operations Platform
+summary: Advisory support for the design, launch and positioning of a start-up fintech and outsourcing platform serving institutional alternative investment clients.
 ---
 
 ## Client
