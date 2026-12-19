@@ -1005,7 +1005,9 @@
     "t": "p",
     "x": "AI will not eliminate the complexity of private credit. It can make that complexity more visible, structured, and manageable. The winning operating model will combine authoritative data, deterministic calculations, AI-assisted interpretation, cross-functional workflow, and accountable human judgment. The opportunity is not simply to do today’s work faster; it is to redesign how credit information moves from executed agreement to trusted financial and investor outcomes."
    }
-  ]
+  ],
+  "title": "AI and the Future of Private Credit Operating Models",
+  "summary": "Argues that private credit has outgrown linear, headcount-driven operations, and that AI pays off only when embedded in a governed operating platform, not deployed as a standalone assistant."
  },
  "ai-value-gap-is-not-a-bubble": {
   "id": "wp-ai-not-a-bubble",
@@ -1132,7 +1134,9 @@
     "t": "p",
     "x": "Continuum delivers senior-led, independent advisory support with no vendor bias. Our work is built for decision-makers and measured by adoption, risk reduction, and financial impact."
    }
-  ]
+  ],
+  "title": "The AI Value Gap Is Not a Bubble: It's an Execution Problem",
+  "summary": "Makes the case that the gap between AI investment and realized returns reflects weak execution, not weak technology."
  },
  "case-for-boutique-specialist-advisory": {
   "id": "wp-boutique-advisory",
@@ -1341,7 +1345,9 @@
     "t": "p",
     "x": "It is: “Who has done this before—and can help us do it right?”"
    }
-  ]
+  ],
+  "title": "The Case for Boutique, Specialist Advisory",
+  "summary": "Explains why private equity and credit platforms are moving from large, generalist consulting firms to senior-led specialist boutiques."
  },
  "credit-technology-platform-diligence": {
   "id": "uc-credit-technology-diligence",
@@ -1435,7 +1441,9 @@
      "Actionable recommendations on strategic priorities, go-to-market implications, and value-creation levers"
     ]
    }
-  ]
+  ],
+  "title": "Commercial & Operating Diligence of Credit-Technology Platforms",
+  "summary": "Independent commercial, product and operating-model diligence for a global private equity sponsor on two technology-enabled service providers in the private credit ecosystem."
  },
  "fintech-outsourced-operations-platform-advisory": {
   "id": "uc-fintech-platform-advisory",
@@ -1544,7 +1552,9 @@
      "Phased launch and execution timeline"
     ]
    }
-  ]
+  ],
+  "title": "Advisory to a Start-Up Fintech Outsourced Investment Operations Platform",
+  "summary": "Advisory support for the design, launch and positioning of a start-up fintech and outsourcing platform serving institutional alternative investment clients."
  },
  "fund-administration-platform-transformation": {
   "id": "uc-fund-administration-platform",
@@ -1752,7 +1762,9 @@
     "t": "note",
     "x": "Anonymized case study reflecting advisory workstreams and design contributions. Recommendations and potential benefits are prospective; no completed implementation outcomes or realized savings are represented."
    }
-  ]
+  ],
+  "title": "Institutional Fund Administration Platform Transformation",
+  "summary": "Advisory to a global professional services organization building an institutional fund administration platform for private credit, private equity and real estate managers."
  },
  "fund-administrator-onboarding-transitions-consolidation": {
   "id": "uc-fund-admin-transitions",
@@ -1904,7 +1916,9 @@
      "Pre- and post-transaction remediation"
     ]
    }
-  ]
+  ],
+  "title": "Fund Administrator Onboarding, Transitions & Consolidation",
+  "summary": "How Continuum acts as the independent execution lead when a manager onboards, changes or consolidates fund administrators."
  },
  "global-asset-manager-coo-strategic-operations": {
   "id": "uc-global-asset-manager-coo",
@@ -2013,7 +2027,9 @@
      "Operational readiness framework for new fund launches"
     ]
    }
-  ]
+  ],
+  "title": "Global Asset Manager: COO & Strategic Operations Consulting",
+  "summary": "COO-level operational leadership and strategic consulting for a tier-one global asset manager's alternatives platform, spanning hedge funds and private and liquid credit."
  },
  "private-credit-operating-model-transformation": {
   "id": "uc-private-credit-operating-model",
@@ -2257,7 +2273,9 @@
     "t": "note",
     "x": "Case study based on a completed discovery assessment. Recommendations and potential benefits are prospective; no implementation outcomes or realized savings are represented."
    }
-  ]
+  ],
+  "title": "Private Credit Operating Model Transformation",
+  "summary": "A six-week discovery assessment of a private credit manager's middle and back office, aimed at accelerating quarterly NAV and investor reporting across more than 20 funds and vehicles."
  },
  "private-equity-service-platform-assessment": {
   "id": "uc-service-platform-assessment",
@@ -2351,7 +2369,9 @@
      "Enhanced KPI framework to improve transparency, accountability, and ongoing service management"
     ]
    }
-  ]
+  ],
+  "title": "Independent Operational & Accounting Assessment of a Private Equity Service Platform",
+  "summary": "An end-to-end operational and accounting assessment of an outsourced, technology-enabled service provider supporting a large institutional private credit program."
  },
  "senior-led-advisory-in-private-markets": {
   "id": "wp-senior-led-advisory",
@@ -2414,7 +2434,9 @@
     "t": "p",
     "x": "As private markets continue to institutionalize, advisory relationships must evolve. Senior-led, specialist advisory is no longer optional—it is foundational to operational durability and value creation. Continuum Alternative Services is designed to meet this need."
    }
-  ]
+  ],
+  "title": "Senior-Led Advisory in Private Markets",
+  "summary": "A short paper on the structural shift from traditional consulting models toward senior-led, specialist advisory focused on execution and accountability."
  },
  "why-continuum-can-transform-modern-private-markets": {
   "id": "wp-why-continuum",
@@ -2585,6 +2607,8 @@
     "t": "p",
     "x": "As private markets evolve, only firms with modern operating, treasury, and data infrastructures will meet growing industry expectations. Continuum Alternative Services provides the institutional uplift required to operate confidently in this new environment."
    }
-  ]
+  ],
+  "title": "Why Continuum Can Transform Modern Private Markets",
+  "summary": "Sets out why private markets need a new operating paradigm and how Continuum modernizes treasury, credit facility workflows, accounting infrastructure and technology integration."
  }
 }

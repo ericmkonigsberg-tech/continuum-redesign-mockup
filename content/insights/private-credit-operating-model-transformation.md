@@ -1,5 +1,7 @@
 ---
 id: uc-private-credit-operating-model
+title: Private Credit Operating Model Transformation
+summary: A six-week discovery assessment of a private credit manager's middle and back office, aimed at accelerating quarterly NAV and investor reporting across more than 20 funds and vehicles.
 subtitle: Accelerating NAV Reporting, Modernizing Data Architecture & Enabling AI-Driven Operational Efficiency
 fact: Client profile | Established private credit investment manager
 fact: Engagement | Strategic discovery and middle- and back-office operational assessment

@@ -8,11 +8,9 @@ const BASE = import.meta.env.BASE_URL;
 const IS_MOCKUP = import.meta.env.VITE_SITE_MODE !== "production";
 /* Page addresses that name a file (/team.html). Set for hosts that will not open /team/index.html. */
 const FILE_ADDRESSES = import.meta.env.VITE_PAGE_ADDRESSES === "files";
-/* Insight documents as pages on the site: mock-up only for now. The text is loaded when a page is
-   opened, and the production build leaves it out altogether. */
-const loadInsightDocs: null | (() => Promise<Record<string, InsightDoc>>) = IS_MOCKUP
-  ? () => import("./insightContent.json").then((m) => m.default as unknown as Record<string, InsightDoc>)
-  : null;
+/* Insight documents as pages on the site. The text is loaded only when one of those pages is opened. */
+const loadInsightDocs = (): Promise<Record<string, InsightDoc>> =>
+  import("./insightContent.json").then((m) => m.default as unknown as Record<string, InsightDoc>);
 /* Version 2 of the mock-up uses the more open page layouts. */
 const OPEN_LAYOUT = import.meta.env.VITE_LAYOUT === "open";
 
@@ -64,7 +62,7 @@ function readLocation(): { page: PageId; serviceId?: string; articleSlug?: strin
     page === "services" && second
       ? Object.keys(SERVICE_ROUTES).find((id) => SERVICE_ROUTES[id].slug === second)
       : undefined;
-  const articleSlug = IS_MOCKUP && page === "insights" && second ? second : undefined;
+  const articleSlug = page === "insights" && second ? second : undefined;
   return { page, serviceId, articleSlug };
 }
 type PillarKey = "data" | "processes" | "technology" | "people" | "providers";
@@ -1210,7 +1208,7 @@ const INSIGHTS: InsightArticle[] = [
   },
 ];
 
-/* The document shown in the wide "Featured" card at the top of the Insights page (mock-up only).
+/* The document shown in the wide "Featured" card at the top of the Insights page.
    Change this id to feature a different document. */
 const FEATURED_INSIGHT_ID = "wp-ai-private-credit";
 
@@ -2313,11 +2311,11 @@ const LEGAL_PAGES: Record<"privacy" | "terms", { title: string; intro: string; s
 
 export default function ContinuumRedesignMockup() {
   const [page, setPage] = useState<PageId>(() => readLocation().page);
-  // The insight document open as its own page ("" on the Insights list); mock-up only
+  // The insight document open as its own page ("" on the Insights list)
   const [articleSlug, setArticleSlug] = useState<string>(() => readLocation().articleSlug ?? "");
   const [insightDocs, setInsightDocs] = useState<Record<string, InsightDoc> | null>(null);
   useEffect(() => {
-    if (articleSlug && !insightDocs && loadInsightDocs) loadInsightDocs().then(setInsightDocs);
+    if (articleSlug && !insightDocs) loadInsightDocs().then(setInsightDocs);
   }, [articleSlug, insightDocs]);
   const [viewport, setViewport] = useState<ViewportMode>("desktop");
   const [showIntro, setShowIntro] = useState<boolean>(() => {
@@ -2405,7 +2403,7 @@ export default function ContinuumRedesignMockup() {
     window.scrollTo(0, 0);
   };
 
-  // Opens an insight document as its own page (mock-up only)
+  // Opens an insight document as its own page
   const openArticle = (slug: string) => {
     setPage("insights");
     setArticleSlug(slug);
@@ -2456,10 +2454,13 @@ export default function ContinuumRedesignMockup() {
   useEffect(() => {
     if (IS_MOCKUP) return;
     const onServicePage = page === "services" && window.location.pathname !== pathFor("services");
-    document.title = onServicePage
-      ? `Continuum | ${SERVICE_ROUTES[selectedServiceId]?.title ?? "Advisory Services"}`
-      : PAGE_ROUTES[page].title;
-  }, [page, selectedServiceId, addressTick]);
+    const openArticleTitle = page === "insights" && articleSlug ? INSIGHTS.find((a) => insightSlug(a) === articleSlug)?.title : undefined;
+    document.title = openArticleTitle
+      ? `Continuum | ${openArticleTitle}`
+      : onServicePage
+        ? `Continuum | ${SERVICE_ROUTES[selectedServiceId]?.title ?? "Advisory Services"}`
+        : PAGE_ROUTES[page].title;
+  }, [page, selectedServiceId, articleSlug, addressTick]);
 
   const replayIntro = () => {
     setPage("home");
@@ -2640,7 +2641,7 @@ export default function ContinuumRedesignMockup() {
 
   const insightCategories: InsightCategory[] = ["All", "White Papers", "Use Cases"];
 
-  const featuredInsight = IS_MOCKUP ? INSIGHTS.find((a) => a.id === FEATURED_INSIGHT_ID) : undefined;
+  const featuredInsight = INSIGHTS.find((a) => a.id === FEATURED_INSIGHT_ID);
   // The featured card shows above the list unless a filter excludes its type
   const showFeatured = !!featuredInsight && (insightFilter === "All" || featuredInsight.category === insightFilter);
   const filteredInsights = (
@@ -5499,7 +5500,7 @@ export default function ContinuumRedesignMockup() {
         )}
 
         {/* ==================== INSIGHTS PAGE, VERSION 2 (open layout) ==================== */}
-        {/* ==================== INSIGHT DOCUMENT PAGE (mock-up only) ==================== */}
+        {/* ==================== INSIGHT DOCUMENT PAGE ==================== */}
         {page === "insights" && articleSlug && (() => {
           const article = INSIGHTS.find((a) => insightSlug(a) === articleSlug);
           if (!article) return null;
@@ -5613,7 +5614,7 @@ export default function ContinuumRedesignMockup() {
                           </div>
                         )}
                         <div style={{ display: "flex", flexWrap: "wrap", gap: "10px 18px", alignItems: "center" }}>
-                          {IS_MOCKUP ? (
+                          {(
                             <>
                               <button
                                 onClick={() => openArticle(insightSlug(article))}
@@ -5625,15 +5626,6 @@ export default function ContinuumRedesignMockup() {
                                 PDF ↗
                               </a>
                             </>
-                          ) : (
-                            <a
-                              href={article.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              style={{ ...v2Button(true), padding: "10px 20px", fontSize: "14.5px", textDecoration: "none" }}
-                            >
-                              Open the PDF ↗
-                            </a>
                           )}
                           <button
                             aria-expanded={open}
@@ -5885,7 +5877,7 @@ export default function ContinuumRedesignMockup() {
                         >
                           Open the PDF ↗
                         </a>
-                        {IS_MOCKUP && (
+                        {(
                           <button
                             onClick={() => openArticle(insightSlug(activeInsight))}
                             style={{

@@ -1,5 +1,7 @@
 ---
 id: uc-service-platform-assessment
+title: Independent Operational & Accounting Assessment of a Private Equity Service Platform
+summary: An end-to-end operational and accounting assessment of an outsourced, technology-enabled service provider supporting a large institutional private credit program.
 ---
 
 ## Client

@@ -1,5 +1,7 @@
 ---
 id: wp-senior-led-advisory
+title: Senior-Led Advisory in Private Markets
+summary: A short paper on the structural shift from traditional consulting models toward senior-led, specialist advisory focused on execution and accountability.
 ---
 
 ## Executive Summary

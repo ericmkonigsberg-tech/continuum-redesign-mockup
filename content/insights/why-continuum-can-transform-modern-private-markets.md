@@ -1,5 +1,7 @@
 ---
 id: wp-why-continuum
+title: Why Continuum Can Transform Modern Private Markets
+summary: Sets out why private markets need a new operating paradigm and how Continuum modernizes treasury, credit facility workflows, accounting infrastructure and technology integration.
 ---
 
 ## Executive Summary

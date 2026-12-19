@@ -1,5 +1,7 @@
 ---
 id: uc-credit-technology-diligence
+title: Commercial & Operating Diligence of Credit-Technology Platforms
+summary: Independent commercial, product and operating-model diligence for a global private equity sponsor on two technology-enabled service providers in the private credit ecosystem.
 ---
 
 ## Client

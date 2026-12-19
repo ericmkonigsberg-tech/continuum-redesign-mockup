@@ -1,5 +1,7 @@
 ---
 id: uc-global-asset-manager-coo
+title: Global Asset Manager: COO & Strategic Operations Consulting
+summary: COO-level operational leadership and strategic consulting for a tier-one global asset manager's alternatives platform, spanning hedge funds and private and liquid credit.
 ---
 
 ## Client

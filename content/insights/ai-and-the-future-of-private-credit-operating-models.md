@@ -1,5 +1,7 @@
 ---
 id: wp-ai-private-credit
+title: AI and the Future of Private Credit Operating Models
+summary: Argues that private credit has outgrown linear, headcount-driven operations, and that AI pays off only when embedded in a governed operating platform, not deployed as a standalone assistant.
 subtitle: From fragmented processes to intelligent, exception-based operations
 ---
 

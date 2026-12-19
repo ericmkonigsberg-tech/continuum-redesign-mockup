@@ -1,5 +1,7 @@
 ---
 id: wp-ai-not-a-bubble
+title: The AI Value Gap Is Not a Bubble: It's an Execution Problem
+summary: Makes the case that the gap between AI investment and realized returns reflects weak execution, not weak technology.
 subtitle: It’s an Execution Problem
 ---
 
